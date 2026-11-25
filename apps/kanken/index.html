@@ -4,153 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>漢検チャレンジ</title>
-<meta name="description" content="きょうやることが決まっている、漢検の練習アプリ。">
+<meta name="description" content="きょうのミッションを、親子で楽しく続ける漢検の練習アプリ。">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main id="app">
 
-  <!-- はじめの設定 -->
-  <section id="s-setup" class="hidden">
-    <h1>漢検チャレンジ<small>まずは3つだけ えらんでね</small></h1>
-    <div class="card">
+  <section id="s-setup" class="screen hidden">
+    <header class="page-intro"><span class="kicker">はじめのじゅんび</span><h1>漢検チャレンジ<small>まずは 3つ えらんでね</small></h1></header>
+    <div class="card form-card">
       <label for="f-name">なまえ</label>
       <input type="text" id="f-name" placeholder="れい：たろう" maxlength="12">
-
       <label for="f-level">うける級</label>
       <select id="f-level"></select>
-
       <label for="f-learned">いま、どこまで書ける？</label>
       <select id="f-learned"></select>
-      <p class="hint">学校で ならいおわった学年を えらびます。まよったら ひとつ下に。</p>
-
+      <p class="hint">学校でならった学年をえらべます。まよったら、ひとつ下でもだいじょうぶ。</p>
       <label for="f-exam">けんていの日</label>
       <select id="f-exam"></select>
-      <div id="f-custom-wrap" class="hidden">
-        <input type="date" id="f-custom">
-      </div>
-
+      <div id="f-custom-wrap" class="hidden"><input type="date" id="f-custom"></div>
       <button class="btn big" id="b-start-plan">この計画ではじめる</button>
       <p class="msg" id="setup-msg"></p>
     </div>
   </section>
 
-  <!-- ホーム -->
-  <section id="s-home" class="hidden">
+  <section id="s-home" class="screen hidden">
     <div class="home-head">
-      <div>
-        <p class="eyebrow" id="home-date"></p>
-        <h1 id="home-title">きょうのミッション</h1>
-      </div>
+      <div><p class="eyebrow" id="home-date"></p><h1 id="home-title">きょうのミッション</h1></div>
       <button class="icon-btn" id="b-settings" title="設定" aria-label="設定">⚙</button>
     </div>
 
     <div class="card mission">
+      <div class="mission-topline"><span class="mission-tag">TODAY'S MISSION</span><span class="sparkle">✳</span></div>
+      <div class="mission-main">
+        <div class="mission-copy"><p class="mission-lead">きょうは これにチャレンジ！</p></div>
+        <svg class="mascot mascot-home" viewBox="0 0 120 130" role="img" aria-label="ふでまる。きょうもいっしょにがんばろう">
+          <ellipse cx="61" cy="119" rx="36" ry="7" fill="currentColor" opacity=".09"/>
+          <path d="M39 86 30 112q-2 8 6 8h48q8 0 6-8L81 86" fill="#bf7545" stroke="#75452f" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M47 93q14 9 28 0l8 25H39z" fill="#e7a26b"/>
+          <path d="M60 8c-9 18-25 25-32 42-11 27 4 47 32 47s43-20 32-47C85 33 69 26 60 8Z" fill="#315d4a" stroke="#244535" stroke-width="3"/>
+          <path d="M60 16c-6 15-17 24-22 39-7 20 2 34 22 34 20 0 29-14 22-34-5-15-16-24-22-39Z" fill="#44785f"/>
+          <path d="M41 63q19 10 38 0" fill="none" stroke="#e5ba76" stroke-width="3" stroke-linecap="round"/>
+          <g class="face face-normal"><ellipse cx="49" cy="57" rx="2.8" ry="4" fill="#28362d"/><ellipse cx="71" cy="57" rx="2.8" ry="4" fill="#28362d"/><path d="M54 69q6 5 12 0" fill="none" stroke="#28362d" stroke-width="2.5" stroke-linecap="round"/></g>
+          <g class="face face-happy"><path d="M45 58q4-7 8 0M67 58q4-7 8 0" fill="none" stroke="#28362d" stroke-width="2.8" stroke-linecap="round"/><path d="M53 68q7 9 14 0" fill="none" stroke="#28362d" stroke-width="2.5" stroke-linecap="round"/></g>
+          <g class="face face-sad"><path d="m46 54 6 3m16-3-6 3" stroke="#28362d" stroke-width="2.5" stroke-linecap="round"/><path d="M54 72q6-6 12 0" fill="none" stroke="#28362d" stroke-width="2.5" stroke-linecap="round"/></g>
+          <path d="M88 37 97 20q3-5 7-2l3 2q4 3 1 7L98 43" fill="#d69a62" stroke="#75452f" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="m94 29 8 5" stroke="#75452f" stroke-width="2"/>
+        </svg>
+      </div>
       <div class="mission-nums">
-        <div><span>新しい字</span><strong id="m-new">0</strong></div>
-        <div><span>ふくしゅう</span><strong id="m-review">0</strong></div>
-        <div><span>ぜんぶで</span><strong id="m-total">0</strong><small>問</small></div>
+        <div><span>あたらしい字</span><strong id="m-new">0</strong></div>
+        <div><span>おさらい</span><strong id="m-review">0</strong></div>
+        <div><span>ぜんぶで</span><strong id="m-total">0</strong><small>もん</small></div>
       </div>
-      <button class="btn big" id="b-start">はじめる</button>
-      <p class="done-note hidden" id="m-done">きょうの分は おわりました！ もう一度やってもOK</p>
+      <button class="btn big start-button" id="b-start">はじめる</button>
+      <p class="done-note hidden" id="m-done">きょうのぶんは おわったよ！もう一回やってもOK</p>
     </div>
 
-    <div class="card">
+    <div class="card progress-card">
       <div class="streak-row">
-        <div class="streak"><strong id="h-streak">0</strong><span>日 つづいてる</span></div>
-        <div class="until"><strong id="h-until">-</strong><span id="h-until-label">日後が けんてい</span></div>
+        <div class="streak"><span class="stat-icon">✦</span><strong id="h-streak">0</strong><span>日つづけてる</span></div>
+        <div class="until"><span class="stat-icon">▣</span><strong id="h-until">-</strong><span id="h-until-label">日あとに けんてい</span></div>
       </div>
-      <div class="cal" id="cal"></div>
-      <p class="hint" id="h-plan"></p>
+      <div class="calendar-wrap"><div class="section-label">まいにちの あしあと</div><div class="cal" id="cal"></div></div>
+      <p class="hint plan-hint" id="h-plan"></p>
     </div>
 
-    <div class="card">
-      <div class="gauge-head"><span>合格予想点</span><strong id="g-score">-</strong></div>
+    <div class="card score-card">
+      <div class="gauge-head"><span>合格よそう点</span><strong id="g-score">-</strong></div>
       <div class="gauge"><div class="gauge-fill" id="g-fill"></div><div class="gauge-line"></div></div>
-      <p class="hint">200点まんてん中、<b>140点</b>で合格のめやす。線がそこです。</p>
-      <button class="btn ghost small" id="b-copy">きょうの記録を1行コピー</button>
+      <div class="gauge-labels"><span>0点</span><span>合格めやす 140点</span><span>200点</span></div>
+      <p class="hint">コツコツ正解すると のびていくよ。</p>
+      <button class="btn ghost small" id="b-copy">きょうの記録をコピー</button>
       <p class="msg" id="copy-msg"></p>
     </div>
   </section>
 
-  <!-- 問題 -->
-  <section id="s-quiz" class="hidden">
-    <div class="quiz-top">
-      <button class="icon-btn" id="b-quit" aria-label="やめる">×</button>
-      <div class="bar"><div class="bar-fill" id="q-bar"></div></div>
-      <span class="count" id="q-count">1/1</span>
-    </div>
+  <section id="s-quiz" class="screen hidden">
+    <div class="quiz-top"><button class="icon-btn quit-btn" id="b-quit" aria-label="やめる">←</button><div class="bar"><div class="bar-fill" id="q-bar"></div></div><span class="count" id="q-count">1/1</span></div>
     <p class="combo hidden" id="q-combo"></p>
-
     <div class="card quiz">
       <p class="q-kind" id="q-kind"></p>
       <div class="q-body" id="q-body"></div>
       <div id="q-choices" class="choices"></div>
-
       <div id="q-write" class="hidden">
         <canvas id="q-canvas" width="440" height="440" aria-label="かくところ"></canvas>
-        <div class="write-tools">
-          <button class="btn ghost small" id="b-undo">↶ 一画もどす</button>
-          <button class="btn ghost small" id="b-clear">ぜんぶ消す</button>
-        </div>
+        <div class="write-tools"><button class="btn ghost small" id="b-undo">↶ ひと画もどす</button><button class="btn ghost small" id="b-clear">ぜんぶけす</button></div>
         <button class="btn" id="b-reveal">こたえを見る</button>
-        <div id="q-answer" class="hidden">
-          <p class="answer-big" id="q-answer-text"></p>
-          <p class="hint">書いた字と見くらべて、どちらかを おしてね。</p>
-          <div class="row">
-            <button class="btn ok" data-self="ok">○ 書けた</button>
-            <button class="btn ng" data-self="ng">× まちがい</button>
-          </div>
-        </div>
+        <div id="q-answer" class="hidden"><p class="answer-big" id="q-answer-text"></p><p class="hint">書いた字と見くらべて、どちらかおしてね。</p><div class="row"><button class="btn ok" data-self="ok">○ 書けた</button><button class="btn ng" data-self="ng">× まちがえた</button></div></div>
       </div>
-
       <div id="q-feedback" class="feedback hidden"></div>
+      <svg class="mascot mascot-correct" viewBox="0 0 120 130" aria-hidden="true">
+        <path d="M39 86 30 112q-2 8 6 8h48q8 0 6-8L81 86" fill="#bf7545" stroke="#75452f" stroke-width="3" stroke-linejoin="round"/><path d="M60 8c-9 18-25 25-32 42-11 27 4 47 32 47s43-20 32-47C85 33 69 26 60 8Z" fill="#315d4a" stroke="#244535" stroke-width="3"/><path d="M60 16c-6 15-17 24-22 39-7 20 2 34 22 34 20 0 29-14 22-34-5-15-16-24-22-39Z" fill="#44785f"/><path d="M41 63q19 10 38 0" fill="none" stroke="#e5ba76" stroke-width="3"/><g class="face face-normal"><ellipse cx="49" cy="57" rx="2.8" ry="4" fill="#28362d"/><ellipse cx="71" cy="57" rx="2.8" ry="4" fill="#28362d"/><path d="M54 69q6 5 12 0" fill="none" stroke="#28362d" stroke-width="2.5"/></g><g class="face face-happy"><path d="M45 58q4-7 8 0M67 58q4-7 8 0M53 68q7 9 14 0" fill="none" stroke="#28362d" stroke-width="2.8" stroke-linecap="round"/></g><g class="face face-sad"><path d="m46 54 6 3m16-3-6 3M54 72q6-6 12 0" fill="none" stroke="#28362d" stroke-width="2.5"/></g>
+      </svg>
     </div>
   </section>
 
-  <!-- おわり -->
-  <section id="s-done" class="hidden">
+  <section id="s-done" class="screen hidden">
     <div class="card done-card">
-      <p class="stamp" id="d-stamp">💮</p>
-      <h1 id="d-title">きょうの分、おわり！</h1>
-      <div class="mission-nums">
-        <div><span>といた</span><strong id="d-count">0</strong></div>
-        <div><span>せいかい</span><strong id="d-correct">0</strong></div>
-        <div><span>つづいた</span><strong id="d-streak">0</strong><small>日</small></div>
-      </div>
-      <button class="btn" id="b-copy2">きょうの記録を1行コピー</button>
-      <p class="msg" id="copy-msg2"></p>
-      <button class="btn ghost" id="b-home">ホームにもどる</button>
+      <p class="stamp" id="d-stamp">✦</p>
+      <svg class="mascot mascot-done" viewBox="0 0 120 130" role="img" aria-label="ふでまる。おつかれさま">
+        <ellipse cx="61" cy="119" rx="36" ry="7" fill="currentColor" opacity=".09"/><path d="M39 86 30 112q-2 8 6 8h48q8 0 6-8L81 86" fill="#bf7545" stroke="#75452f" stroke-width="3" stroke-linejoin="round"/><path d="M47 93q14 9 28 0l8 25H39z" fill="#e7a26b"/><path d="M60 8c-9 18-25 25-32 42-11 27 4 47 32 47s43-20 32-47C85 33 69 26 60 8Z" fill="#315d4a" stroke="#244535" stroke-width="3"/><path d="M60 16c-6 15-17 24-22 39-7 20 2 34 22 34 20 0 29-14 22-34-5-15-16-24-22-39Z" fill="#44785f"/><path d="M41 63q19 10 38 0" fill="none" stroke="#e5ba76" stroke-width="3"/><g class="face face-normal"><ellipse cx="49" cy="57" rx="2.8" ry="4" fill="#28362d"/><ellipse cx="71" cy="57" rx="2.8" ry="4" fill="#28362d"/><path d="M54 69q6 5 12 0" fill="none" stroke="#28362d" stroke-width="2.5"/></g><g class="face face-happy"><path d="M45 58q4-7 8 0M67 58q4-7 8 0M53 68q7 9 14 0" fill="none" stroke="#28362d" stroke-width="2.8" stroke-linecap="round"/></g><g class="face face-sad"><path d="m46 54 6 3m16-3-6 3M54 72q6-6 12 0" fill="none" stroke="#28362d" stroke-width="2.5"/></g>
+      </svg>
+      <h1 id="d-title">きょうのぶん、おわり！</h1>
+      <div class="mission-nums"><div><span>といた</span><strong id="d-count">0</strong></div><div><span>せいかい</span><strong id="d-correct">0</strong></div><div><span>つづけた</span><strong id="d-streak">0</strong><small>日</small></div></div>
+      <button class="btn" id="b-copy2">きょうの記録をコピー</button><p class="msg" id="copy-msg2"></p><button class="btn ghost" id="b-home">ホームにもどる</button>
     </div>
   </section>
 
-  <!-- 設定 -->
-  <section id="s-settings" class="hidden">
-    <h1>設定<small>あとから変えられます</small></h1>
-    <div class="card">
-      <label for="s-level">うける級</label>
-      <select id="s-level"></select>
-      <label for="s-learned">いま、どこまで書ける？</label>
-      <select id="s-learned"></select>
-      <label for="s-exam">けんていの日</label>
-      <select id="s-exam"></select>
+  <section id="s-settings" class="screen hidden">
+    <header class="page-intro"><span class="kicker">いつでもへんこうできるよ</span><h1>設定<small>じぶんの計画をととのえよう</small></h1></header>
+    <div class="card form-card">
+      <label for="s-level">うける級</label><select id="s-level"></select>
+      <label for="s-learned">いま、どこまで書ける？</label><select id="s-learned"></select>
+      <label for="s-exam">けんていの日</label><select id="s-exam"></select>
       <div id="s-custom-wrap" class="hidden"><input type="date" id="s-custom"></div>
-      <button class="btn" id="b-save-plan">保存する</button>
-      <p class="msg" id="save-msg"></p>
+      <button class="btn" id="b-save-plan">ほぞんする</button><p class="msg" id="save-msg"></p>
     </div>
-    <div class="card">
-      <p class="hint">手書きだけでじっくり練習したいときは、<a href="../kanji/">漢字アプリ</a>もそのまま使えます。記録はこのアプリと同じところに貯まります。</p>
-      <button class="btn ghost" id="b-back">もどる</button>
-    </div>
+    <div class="card"><p class="hint">手で書く練習をじっくりしたいときは、<a href="../kanji/">漢字アプリ</a>もつかえます。記録は同じところにたまります。</p><button class="btn ghost" id="b-back">もどる</button></div>
   </section>
-
-  <p class="foot">漢検チャレンジ｜AI教育ラボ</p>
+  <p class="foot">漢検チャレンジ <span>•</span> きょうの一歩を、毎日の力に。</p>
 </main>
-
-<script src="../kanji/kanjiData.js"></script>
-<script src="../kanji/questionBank.js"></script>
-<script src="../kanji/db.js"></script>
-<script src="app.js"></script>
+<script src="../kanji/kanjiData.js"></script><script src="../kanji/questionBank.js"></script><script src="../kanji/db.js"></script><script src="app.js"></script>
 </body>
 </html>

@@ -95,13 +95,16 @@
   function loadData() {
     var boot = window.KanjiDB.getBootstrap({ learnerId: state.learnerId });
     state.learnerId = state.learnerId || (boot.learners[0] && boot.learners[0].id);
-    var rep = window.KanjiDB.getReports(state.learnerId, {});
+    // 進み具合は、漢字アプリと同じ保存場所から読む（書きこみは KanjiDB.recordAttempt にまかせる）
     state.progress = {};
-    (rep.progressRows || []).forEach(function (row) {
-      var it = row.item || row;
-      var pr = row.progress || row;
-      if (it && it.id) state.progress[it.id] = pr;
-    });
+    try {
+      var raw = JSON.parse(localStorage.getItem('kanji.lab.db.v1')) || {};
+      var pr = raw.progress || {};
+      Object.keys(pr).forEach(function (k) {
+        var p = pr[k];
+        if (p && p.learnerId === state.learnerId && p.itemId) state.progress[p.itemId] = p;
+      });
+    } catch (e) {}
     var lv = levelOf(state.plan.level);
     var all = boot.items.filter(function (it) {
       return lv.units.some(function (u) { return String(it.unit || '').indexOf(u + ' ') === 0; });
@@ -192,8 +195,9 @@
     var it = q.item;
     if (q.kind === 'read') {
       var ch = shuffle([it.reading].concat(others(it, 3, function (x) { return x.reading; })));
+      // ここで it.prompt は出さない（「『わるい』を漢字で書く」のように答えが入っているため）
       return { kind: 'read', label: 'よみ', body: '<p class="big-word">' + esc(it.answer) + '</p>'
-        + (it.prompt ? '<p class="sub">' + esc(it.prompt) + '</p>' : ''),
+        + '<p class="sub">なんと よむ？</p>',
         choices: ch, answer: it.reading, item: it };
     }
     if (q.kind === 'cloze') {
