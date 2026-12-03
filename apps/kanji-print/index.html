@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>漢字テスト印刷</title>
+<meta name="description" content="学年や漢検の級をえらぶと、A4で印刷できる漢字テストができます。答え合わせの紙も一緒に出ます。">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero no-print">
+  <p class="kicker">印刷して つかう</p>
+  <h1>漢字テスト印刷</h1>
+  <p class="lead">学年か漢検の級をえらぶだけ。A4たて1枚のテストと、答えの紙ができます。<br>作るたびに問題は入れかわります。</p>
+</header>
+
+<main>
+  <section class="panel no-print" id="setup">
+    <div class="field">
+      <label for="f-level">どこの漢字から出す？</label>
+      <select id="f-level"></select>
+      <p class="hint" id="level-note"></p>
+    </div>
+
+    <div class="field">
+      <label>出しかた</label>
+      <div class="seg" id="f-kind">
+        <button type="button" class="seg-btn on" data-kind="write">書く</button>
+        <button type="button" class="seg-btn" data-kind="read">読みを書く</button>
+        <button type="button" class="seg-btn" data-kind="choice">えらぶ</button>
+        <button type="button" class="seg-btn" data-kind="mix">まぜる</button>
+      </div>
+      <p class="hint" id="kind-note">文の〇〇に、漢字を書きます。</p>
+    </div>
+
+    <div class="field">
+      <label>問題の数</label>
+      <div class="seg" id="f-count">
+        <button type="button" class="seg-btn" data-count="5">5問</button>
+        <button type="button" class="seg-btn on" data-count="10">10問</button>
+        <button type="button" class="seg-btn" data-count="20">20問</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="check"><input type="checkbox" id="f-example" checked> 例文の中で出す</label>
+      <p class="hint">オフにすると「『にっき』を漢字で書きましょう」のかんたんな形に。例文には上の学年の漢字が混ざることがあるので、小1・小2はオフがすすめです。</p>
+    </div>
+
+    <div class="field">
+      <label class="check"><input type="checkbox" id="f-below"> 下の学年の漢字も まぜる</label>
+      <p class="hint">ふくしゅうに。チェックを外すと、えらんだ学年の漢字だけになります。</p>
+    </div>
+
+    <div class="field">
+      <label for="f-name">名前らん</label>
+      <input type="text" id="f-name" maxlength="20" placeholder="空のままでもOK">
+      <p class="hint">入れると、紙の上に名前が入ります。空なら書きこみ用の線になります。</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn big" id="b-make">問題を作る</button>
+      <button class="btn ghost" id="b-print" disabled>印刷する</button>
+    </div>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section class="sheet-wrap" id="out" aria-live="polite"></section>
+</main>
+
+<footer class="foot no-print">
+  <p>もっと練習したいときは <a href="../kanji/">漢字アプリ（画面に書く）</a>／<a href="../kanken/">漢検チャレンジ</a>。</p>
+</footer>
+
+<script src="../kanji/kanjiData.js"></script>
+<script src="../kanji/questionBank.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
