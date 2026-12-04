@@ -24,86 +24,142 @@ body{margin:0;background:#0f1a16;color:var(--ink);font-family:var(--body);overfl
 .stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;
   transform:translate(-50%,-50%) scale(var(--k));transform-origin:center center;
   background:var(--bg);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:76px 84px;
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:70px 84px;
   background:linear-gradient(90deg,rgba(57,127,167,.05) 1px,transparent 1px),
              linear-gradient(180deg,rgba(79,146,125,.05) 1px,transparent 1px),
              linear-gradient(180deg,#f4faf8 0,#fffdf8 45%,#eef7fa 100%);
   background-size:34px 34px,34px 34px,auto}
 .slide.on{display:flex}
 
-h1{font-family:var(--display);font-size:72px;font-weight:700;line-height:1.32;color:var(--ink-deep);margin:0}
-h2{font-family:var(--display);font-size:52px;font-weight:700;line-height:1.3;color:var(--ink-deep);margin:0}
-h3{font-family:var(--display);font-size:28px;font-weight:700;line-height:1.4;color:var(--sage);margin:0}
+h1{font-family:var(--display);font-size:74px;font-weight:700;line-height:1.3;color:var(--ink-deep);margin:0}
+h2{font-family:var(--display);font-size:50px;font-weight:700;line-height:1.3;color:var(--ink-deep);margin:0}
 p{margin:0;font-size:25px;line-height:1.8}
 .eyebrow{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:3px;color:var(--coral)}
-.lead{font-size:34px;line-height:1.7;color:var(--sage);font-weight:700}
-.note{font-size:20px;line-height:1.8;color:var(--muted)}
-.spacer{flex:1;min-height:10px}
-.gap-s{height:20px}.gap-m{height:40px}.gap-l{height:64px}
+.lead{font-family:var(--display);font-size:36px;line-height:1.6;color:var(--sage);font-weight:700}
+.note{font-size:20px;line-height:1.75;color:var(--muted)}
+.spacer{flex:1;min-height:8px}
+.gap-s{height:18px}.gap-m{height:36px}.gap-l{height:60px}
 .rule{width:96px;height:6px;border-radius:3px;background:var(--sun)}
 b{color:var(--ink-deep)}
-.num{font-family:var(--display);font-size:22px;font-weight:700;color:#fff;background:var(--sage);
-  width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}
-
-/* 見出しに番号を添える */
+.num{font-family:var(--display);font-size:24px;font-weight:700;color:#fff;background:var(--sage);
+  width:50px;height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center;flex:none}
 .head{display:flex;align-items:center;gap:20px}
+.rail{margin-left:auto;display:flex;gap:9px;align-items:center}
+.rail span{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:18px;font-weight:700;background:#dde8e3;color:#8ba195}
+.rail span.on{background:var(--sage);color:#fff;box-shadow:0 0 0 5px rgba(79,146,125,.17)}
+
+/* 図：流れ */
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex:6;min-height:0}
+.node{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.disc{width:152px;height:152px;border-radius:50%;background:var(--paper);border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--sage);box-shadow:0 14px 30px rgba(37,50,43,.09)}
+.disc svg{width:78px;height:78px}
+.node .lb{font-family:var(--display);font-size:26px;font-weight:700;color:var(--ink-deep);line-height:1.4}
+.node .sb{font-size:18px;color:var(--muted);line-height:1.55}
+.arw{flex:none;color:var(--sun);display:flex;align-items:center;margin-bottom:62px}
+.arw svg{width:42px;height:42px}
+.arw.mid{margin-bottom:0}
+.slide.dark .disc{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#bfe0d1;box-shadow:none}
+.slide.dark .node .lb{color:#fffdf8}
+.slide.dark .node .sb{color:#9fb6a9}
+
+/* 図：4つのタイル */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;flex:6;min-height:0}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 26px;
+  display:flex;flex-direction:column;justify-content:center;gap:16px;box-shadow:0 14px 30px rgba(37,50,43,.07)}
+.tile svg{width:66px;height:66px;color:var(--sage)}
+.tile .k{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:2px;color:var(--coral)}
+.tile .v{font-family:var(--display);font-size:31px;font-weight:700;color:var(--ink-deep);line-height:1.45}
+.tile.hot{background:var(--coral-soft);border-color:#f7c8bd;box-shadow:0 16px 34px rgba(237,112,94,.16)}
+.tile.hot svg{color:var(--coral)}
+
+/* 図：吹き出し */
+.bubbles{display:grid;gap:46px;flex:6;align-content:center}
+.bubble{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:28px;
+  padding:34px 44px;font-family:var(--display);font-size:42px;font-weight:700;color:var(--ink-deep);line-height:1.45;
+  box-shadow:0 16px 34px rgba(37,50,43,.08);max-width:1150px}
+.bubble::before{content:"";position:absolute;left:70px;bottom:-24px;border:12px solid transparent;border-top-color:var(--line);border-left-color:var(--line)}
+.bubble::after{content:"";position:absolute;left:73px;bottom:-19px;border:10px solid transparent;border-top-color:var(--paper);border-left-color:var(--paper)}
+.bubble.r{margin-left:auto}
+.bubble.r::before{left:auto;right:70px;border-left-color:transparent;border-right-color:var(--line)}
+.bubble.r::after{left:auto;right:73px;border-left-color:transparent;border-right-color:var(--paper)}
+
+/* 図：棒グラフ */
+.bars{display:grid;gap:30px;flex:6;align-content:center}
+.bar{display:flex;align-items:center;gap:24px}
+.bar .lbl{width:520px;font-family:var(--display);font-size:30px;font-weight:700;color:var(--ink-deep);line-height:1.4}
+.bar .trk{flex:1;height:46px;background:#e2ece8;border-radius:23px;overflow:hidden}
+.bar .fil{height:100%;border-radius:23px;background:linear-gradient(90deg,var(--sage),#7cbda6)}
+.bar .pct{width:120px;text-align:right;font-family:var(--display);font-size:42px;font-weight:700;color:var(--coral)}
+
+/* 図：ページ */
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:6;min-height:0}
+.pg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 26px;
+  box-shadow:0 14px 30px rgba(37,50,43,.09);display:flex;flex-direction:column;gap:13px}
+.pg .no{font-family:var(--display);font-size:17px;font-weight:700;color:#fff;background:var(--sky);
+  width:34px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center}
+.pg .tt{font-family:var(--display);font-size:27px;font-weight:700;color:var(--ink-deep);line-height:1.4}
+.pg .ln{height:9px;border-radius:5px;background:#e9efec}
+.pg .ln.s{width:62%}
+
+/* 図：10問のチップ */
+.chips{display:flex;flex-wrap:wrap;gap:13px;align-content:flex-start}
+.chip{font-family:var(--display);font-weight:700;font-size:23px;padding:13px 22px;border-radius:999px;border:2px solid}
+.chip.e{background:var(--sage-soft);border-color:#b7dccf;color:#2e6a57}
+.chip.m{background:var(--sky-soft);border-color:#bbd9ea;color:#2b668a}
+.chip.h{background:var(--coral-soft);border-color:#f7c8bd;color:#bd4835}
+
+/* 図：対比 */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;flex:6;min-height:0}
+.vsbox{border-radius:22px;padding:38px 32px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.vsbox svg{width:94px;height:94px}
+.vsbox .t{font-family:var(--display);font-size:33px;font-weight:700;line-height:1.45}
+.vsbox .s{font-size:20px;line-height:1.7;opacity:.9}
+.vsbox.bad{background:rgba(237,112,94,.14);border:2px solid rgba(237,112,94,.42);color:#ffd8cf}
+.vsbox.good{background:rgba(231,184,77,.17);border:2px solid rgba(231,184,77,.55);color:#ffefc6}
+.vsarw{color:var(--sun)}
+.vsarw svg{width:52px;height:52px}
+
+/* 図：プリント用紙 */
+.sheets{display:flex;gap:30px;align-items:center;flex:6;min-height:0}
+.sh{width:238px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 22px;
+  display:flex;flex-direction:column;gap:12px;box-shadow:0 16px 34px rgba(37,50,43,.11)}
+.sh .cap{font-family:var(--display);font-size:21px;font-weight:700;color:var(--sage)}
+.sh .nm{height:30px;border:1px dashed #cfd9d4;border-radius:6px}
+.sh .ln{height:9px;border-radius:5px;background:#e9efec}
+.sh .ln.s{width:58%}
+
+/* 図：ひとこと枠 */
+.callout{display:flex;align-items:center;gap:28px;background:var(--sun-soft);border:2px solid #ecd9a4;
+  border-radius:20px;padding:28px 36px}
+.callout svg{width:74px;height:74px;color:#c99a1c;flex:none}
+.callout .t{font-family:var(--display);font-size:31px;font-weight:700;color:#6b5410;line-height:1.5}
+.callout.sage{background:var(--sage-soft);border-color:#bddfd2}
+.callout.sage svg{color:var(--sage)}
+.callout.sage .t{color:#2e6a57}
+
+.two{display:flex;gap:30px;flex:6;min-height:0;align-items:stretch}
 
 /* カード */
-.row{display:flex;gap:24px;align-items:stretch}
-.row.fill{flex:6;min-height:0}
-.row.fill .card{justify-content:center}
-.card{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 28px;
-  display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px rgba(37,50,43,.06)}
-.card p{font-size:21px;line-height:1.75}
-.tag{font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:2px;color:var(--coral)}
-.stat{font-family:var(--display);font-size:52px;font-weight:700;color:var(--coral);line-height:1.1}
+.row{display:flex;gap:24px;align-items:stretch;flex:6;min-height:0}
+.card{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:34px 30px;
+  display:flex;flex-direction:column;gap:14px;box-shadow:0 14px 30px rgba(37,50,43,.07)}
+.card svg{width:64px;height:64px;color:var(--sage)}
+.card .v{font-family:var(--display);font-size:30px;font-weight:700;color:var(--ink-deep);line-height:1.4}
+.card p{font-size:21px;line-height:1.7;color:var(--muted);margin-top:auto}
 
-/* 声（引用） */
-.quote{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--coral);
-  border-radius:12px;padding:26px 30px;font-family:var(--display);font-size:34px;font-weight:700;
-  color:var(--ink-deep);line-height:1.5}
-
-/* 棒グラフ */
-.bar{display:flex;align-items:center;gap:22px}
-.bar .lbl{width:470px;font-size:27px;font-weight:700;color:var(--ink-deep);line-height:1.4}
-.bar .trk{flex:1;height:38px;background:#e2ece8;border-radius:19px;overflow:hidden}
-.bar .fil{height:100%;border-radius:19px;background:linear-gradient(90deg,var(--sage),#6fb49c)}
-.bar .pct{width:110px;text-align:right;font-family:var(--display);font-size:34px;font-weight:700;color:var(--coral)}
-
-/* 流れ */
-.step{display:flex;gap:20px;align-items:center}
-.step .t{font-size:30px;font-weight:700;color:var(--ink-deep);line-height:1.45}
-
-/* プロンプト */
-.promptbox{background:#1e2f28;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:12px;flex:1.1;min-height:0}
-.promptbox pre{margin:0;flex:1;min-height:0;overflow:auto;color:#e6f0ea;font-family:var(--body);font-size:20px;line-height:1.85;white-space:pre-wrap}
-.promptbox .hd{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.promptbox .hd span{font-family:var(--display);font-size:18px;font-weight:700;color:var(--sun)}
-.btn{font-family:var(--display);font-weight:700;font-size:17px;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;background:var(--sun);color:#4a3709}
+/* 実物 */
+.live{flex:6;min-height:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);position:relative}
+.live iframe{width:100%;height:100%;border:0;display:block}
+.live .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--paper);text-align:center;padding:30px}
+.live.ready .ph{display:none}
+.livebar{display:flex;gap:14px;align-items:center;margin-top:16px}
+.btn{font-family:var(--display);font-weight:700;font-size:18px;border:0;border-radius:999px;padding:11px 24px;cursor:pointer;background:var(--sun);color:#4a3709}
 .btn:hover{filter:brightness(1.06)}
 .btn.ghost{background:transparent;color:var(--sage);border:1px solid var(--sage)}
 .btn.coral{background:var(--coral);color:#fff}
 mark{background:var(--sun-soft);color:var(--ink-deep);padding:0 .15em;border-radius:3px}
-
-/* やってみる */
-.two{display:flex;gap:24px;flex:1;min-height:0}
-.work{flex:.9;min-height:0;background:var(--sun-soft);border:1px solid #ecd9a4;border-radius:14px;
-  padding:24px 28px;display:flex;flex-direction:column;gap:14px}
-.work h3{color:#8a6a12;font-size:26px}
-.work ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
-.work li{font-size:21px;line-height:1.65;padding-left:32px;position:relative}
-.work li::before{content:"";position:absolute;left:0;top:.6em;width:13px;height:13px;border-radius:50%;background:var(--sun)}
-.hint{font-size:18px;color:var(--muted);line-height:1.6}
-.timer{display:flex;align-items:center;gap:16px;margin-top:auto}
-.later{font-size:19px;color:#8a6a12;font-weight:700;line-height:1.6;margin-top:auto;padding-top:14px;border-top:1px dashed #ecd9a4}
-.clock{font-family:var(--display);font-size:38px;font-weight:700;color:var(--coral);min-width:130px}
-
-/* 実物 */
-.live{flex:1;min-height:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);position:relative}
-.live iframe{width:100%;height:100%;border:0;display:block}
-.live .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--paper);text-align:center;padding:30px}
-.live.ready .ph{display:none}
-.livebar{display:flex;gap:14px;align-items:center;margin-top:14px}
 
 /* 濃い背景 */
 .slide.dark{background:linear-gradient(160deg,#1f3a30 0%,#27483b 60%,#1b322a 100%)}
@@ -111,7 +167,15 @@ mark{background:var(--sun-soft);color:var(--ink-deep);padding:0 .15em;border-rad
 .slide.dark p{color:#d7e5dd}
 .slide.dark .lead{color:#bfe0d1}
 .slide.dark .note{color:#9fb6a9}
-.slide.dark .quote{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);border-left-color:var(--sun);color:#fffdf8}
+
+/* 渡すもの（引き出し） */
+.psheet{position:absolute;left:0;right:0;bottom:0;z-index:12;background:#1e2f28;color:#e6f0ea;
+  border-top:5px solid var(--sun);padding:20px 40px 26px;max-height:78%;display:none;flex-direction:column;gap:12px;
+  box-shadow:0 -20px 50px rgba(0,0,0,.35)}
+.psheet.on{display:flex}
+.psheet .hd{display:flex;align-items:center;gap:14px}
+.psheet .ti{font-family:var(--display);font-size:21px;font-weight:700;color:var(--sun);flex:1}
+.psheet pre{margin:0;overflow:auto;font-family:var(--body);font-size:21px;line-height:1.85;white-space:pre-wrap}
 
 /* まわり */
 .hud{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:14px;color:#cfe0d8;z-index:20}
@@ -124,7 +188,7 @@ body.clean .hud,body.clean .prog{display:none}
 .toc,.notes{position:fixed;z-index:40;background:#fffdf8;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4);display:none}
 .toc{left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,92vw);max-height:84vh;overflow:auto;border-radius:16px;padding:26px 30px}
 .toc.on,.notes.on{display:block}
-.toc h3{margin-bottom:12px;font-size:22px}
+.toc h3{margin:0 0 12px;font-family:var(--display);font-size:22px;color:var(--sage)}
 .toc ol{margin:0;padding-left:1.6em;font-size:18px;line-height:2}
 .toc a{color:var(--ink);text-decoration:none;cursor:pointer}
 .toc a:hover{color:var(--coral);text-decoration:underline}
@@ -136,11 +200,30 @@ body.clean .hud,body.clean .prog{display:none}
   body{background:#fff;overflow:visible}
   .stage{position:static;transform:none;width:1600px;height:900px;box-shadow:none;border-radius:0}
   .slide{position:relative;display:flex !important;page-break-after:always;width:1600px;height:900px}
-  .hud,.prog,.toc,.notes,.btn,.livebar{display:none !important}
+  .hud,.prog,.toc,.notes,.btn,.livebar,.psheet{display:none !important}
 }
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-paper" viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M17 15h14M17 23h14M17 31h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-cam" viewBox="0 0 48 48"><rect x="4" y="13" width="40" height="27" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M17 13l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="24" cy="27" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+<symbol id="i-ai" viewBox="0 0 48 48"><path d="M21 5l3.4 8.8L33 17l-8.6 3.2L21 29l-3.4-8.8L9 17l8.6-3.2z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M35 27l1.9 4.6L41 33l-4.1 1.4L35 39l-1.9-4.6L29 33l4.1-1.4z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></symbol>
+<symbol id="i-note" viewBox="0 0 48 48"><rect x="11" y="5" width="27" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M19 5v38" stroke="currentColor" stroke-width="2.6"/><path d="M25 16h8M25 24h8M25 32h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M19.5 17.5c0-3 2.1-4.8 4.8-4.8s4.8 1.9 4.8 4.5c0 3.5-4.6 3.7-4.6 7.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="24.3" cy="32" r="1.9" fill="currentColor"/></symbol>
+<symbol id="i-print" viewBox="0 0 48 48"><path d="M14 18V6h20v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><rect x="5" y="18" width="38" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="14" y="29" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+<symbol id="i-who" viewBox="0 0 48 48"><circle cx="24" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M9 42c0-8 6.7-12.5 15-12.5S39 34 39 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-shape" viewBox="0 0 48 48"><path d="M7 13h5M7 24h5M7 35h5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M19 13h22M19 24h22M19 35h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-stop" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12.5 12.5l23 23" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M15 24.5l6.4 6.4L33 19.3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M17.5 17.5l13 13M30.5 17.5l-13 13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="i-q" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M19 19.5c0-3 2.2-5 5-5s5 1.9 5 4.6c0 3.6-4.7 3.8-4.7 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24.3" cy="33" r="2" fill="currentColor"/></symbol>
+<symbol id="i-loop" viewBox="0 0 48 48"><path d="M40 22A16 16 0 1 0 37 33" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M40 8v14H26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 18l10 6-10 6z" fill="currentColor"/></symbol>
+<symbol id="i-app" viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 11h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="38" r="2" fill="currentColor"/><path d="M19 20h10M19 27h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-arw" viewBox="0 0 48 48"><path d="M17 10l15 14-15 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
 
 <div class="prog" id="prog"></div>
 
@@ -152,26 +235,36 @@ body.clean .hud,body.clean .prog{display:none}
   <div class="gap-m"></div>
   <h1>写真1枚から、<br>わが子専用の「復習ノート」と<br>「想定問題」を作る</h1>
   <div class="spacer"></div>
-  <div class="rule"></div>
-  <div class="gap-m"></div>
+  <div class="flow" style="flex:none">
+    <div class="node"><div class="disc"><svg><use href="#i-cam"/></svg></div></div>
+    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc"><svg><use href="#i-ai"/></svg></div></div>
+    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc"><svg><use href="#i-note"/></svg></div></div>
+    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc"><svg><use href="#i-quiz"/></svg></div></div>
+    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc"><svg><use href="#i-print"/></svg></div></div>
+  </div>
+  <div class="spacer"></div>
   <p class="lead">12月5日（土）21:30〜22:30</p>
-  <p class="note">録画しています。メモを取ることより、手を動かすことを優先してください。</p>
+  <p class="note">録画しています。メモは取らなくて大丈夫です。使う文は、全部チャットに貼ります。</p>
   <aside hidden>「今日は、家にある紙を、わが子用の教材に変えます。プリントでも、ノートでも、返ってきたテストでもかまいません。」
 
-録画が始まっているか、画面共有が見えているかを確認してから始める。</aside>
+録画が始まっているか、画面共有が見えているかを確認してから始める。
+「メモは要りません。使う文は全部チャットに貼ります」と最初に言う。</aside>
 </section>
 
 <!-- 2 -->
 <section class="slide" data-t="アンケートの結果">
   <p class="eyebrow">アンケート、ありがとうございました</p>
   <div class="gap-s"></div>
-  <h2>「見たいテーマ」は、3つに分かれました</h2>
-  <div style="display:grid;gap:26px;flex:6;align-content:center">
-    <div class="bar"><p class="lbl">受験や進路の調べものにAIを使う</p><div class="trk"><div class="fil" style="width:60%"></div></div><p class="pct">60%</p></div>
-    <div class="bar"><p class="lbl">NotebookLMで復習ノートを作る</p><div class="trk"><div class="fil" style="width:60%"></div></div><p class="pct">60%</p></div>
-    <div class="bar"><p class="lbl">写真を撮るだけで教材に変える</p><div class="trk"><div class="fil" style="width:50%"></div></div><p class="pct">50%</p></div>
+  <h2>見たいテーマは、この3つ</h2>
+  <div class="bars">
+    <div class="bar"><p class="lbl">受験や進路の調べもの</p><div class="trk"><div class="fil" style="width:60%"></div></div><p class="pct">60%</p></div>
+    <div class="bar"><p class="lbl">NotebookLMで復習ノート</p><div class="trk"><div class="fil" style="width:60%"></div></div><p class="pct">60%</p></div>
+    <div class="bar"><p class="lbl">写真を撮るだけで教材に</p><div class="trk"><div class="fil" style="width:50%"></div></div><p class="pct">50%</p></div>
   </div>
-  <div class="spacer"></div>
   <div class="livebar">
     <button class="btn ghost" data-open="https://dashboard-one-beta-35.vercel.app/seminar-survey.html">結果ページを開く</button>
     <p class="note">お名前は出していません。アンケートは随時募集しています。</p>
@@ -185,12 +278,17 @@ body.clean .hud,body.clean .prog{display:none}
 <section class="slide dark" data-t="3つは同じ話でした">
   <p class="eyebrow">この3つ、読んでいくと</p>
   <div class="gap-m"></div>
-  <h1>手元にある紙を、<br>AIに読ませて、<br>わが子用に作り直す</h1>
+  <h1>ぜんぶ、<br>同じ話でした</h1>
   <div class="spacer"></div>
-  <div class="rule"></div>
-  <div class="gap-m"></div>
-  <p class="lead">入口が違うだけで、ぜんぶ同じ話でした。</p>
-  <p class="note">ばらばらにやるより1本の流れにしたほうが使えるので、今日はこの順番でまるごとやります。</p>
+  <div class="flow" style="flex:none">
+    <div class="node"><div class="disc" style="color:#e7b84d"><svg><use href="#i-paper"/></svg></div><p class="lb">手元にある紙</p><p class="sb">プリント・ノート・テスト</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="color:#9fd3c0"><svg><use href="#i-ai"/></svg></div><p class="lb">AIに読ませる</p><p class="sb">今日の 1〜2</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="color:#ed705e"><svg><use href="#i-quiz"/></svg></div><p class="lb">わが子用に作り直す</p><p class="sb">今日の 3〜5</p></div>
+  </div>
+  <div class="spacer"></div>
+  <p class="lead">入口が違うだけ。だから今日は、まるごと1本でやります。</p>
   <aside hidden>今日のいちばん大事な一言。ゆっくり読む。
 
 「調べものも、復習ノートも、写真から教材にするのも、やっていることは同じでした。」</aside>
@@ -199,13 +297,11 @@ body.clean .hud,body.clean .prog{display:none}
 <!-- 4 -->
 <section class="slide" data-t="困っていたこと">
   <p class="eyebrow">困っていることで、いちばん多かったのが</p>
-  <div class="gap-m"></div>
-  <div style="display:grid;gap:22px;flex:6;align-content:center">
-    <p class="quote">「プロンプトの書き方が分からない」</p>
-    <p class="quote">「暴走されそうで、どう頼んでいいか分からない」</p>
+  <div class="bubbles">
+    <p class="bubble">プロンプトの書き方が分からない</p>
+    <p class="bubble r">暴走されそうで、どう頼んでいいか分からない</p>
   </div>
-  <div class="spacer"></div>
-  <p class="lead">なので、テーマより先に “頼み方” からやります。</p>
+  <p class="lead">なので、テーマより先に “頼み方” から。</p>
   <aside hidden>2つとも声に出して読む。「同じことを書いてくださった方が何人もいました」と添える。
 
 ここで「今日はそこから始めます」とつなぐ。</aside>
@@ -214,30 +310,42 @@ body.clean .hud,body.clean .prog{display:none}
 <!-- 5 -->
 <section class="slide" data-t="今日やること">
   <h2>今日やること</h2>
-  <div style="display:grid;gap:22px;flex:6;align-content:center">
-    <div class="step"><div class="num">1</div><p class="t">AIへの頼み方の型（暴走させない4つの書き方）</p></div>
-    <div class="step"><div class="num">2</div><p class="t">プリント・ノート・テストを、写真で読ませる</p></div>
-    <div class="step"><div class="num">3</div><p class="t">NotebookLMで復習ノートにまとめる</p></div>
-    <div class="step"><div class="num">4</div><p class="t">想定問題を作る＋間違いがないか確かめさせる</p></div>
-    <div class="step"><div class="num">5</div><p class="t">印刷できる形にして終わり</p></div>
+  <div class="flow">
+    <div class="node"><div class="disc"><svg><use href="#i-who"/></svg></div><p class="lb">1　頼み方の型</p><p class="sb">暴走させない4つ</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">2　写真で読ませる</p><p class="sb">プリント・ノート・テスト</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="color:var(--sky)"><svg><use href="#i-note"/></svg></div><p class="lb">3　復習ノート</p><p class="sb">NotebookLM</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="color:var(--coral)"><svg><use href="#i-quiz"/></svg></div><p class="lb">4　想定問題</p><p class="sb">＋自分で確かめさせる</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb">5　印刷</p><p class="sb">A4で出して終わり</p></div>
   </div>
-  <div class="spacer"></div>
-  <p class="note">中学の定期テストを主役にしますが、同じ手順を小学生のプリントでもお見せします。<br>2・3・4 は、実際の画面でそのままやってお見せします。見ているだけで大丈夫です。</p>
+  <p class="note">中学の定期テストを主役にしますが、同じ手順を小学生のプリントでもお見せします。<br>2・3・4 は実際の画面でそのままやります。見ているだけで大丈夫です。</p>
   <aside hidden>LINEに書いた5行そのまま。「お知らせしたとおりの順番でやります」と言う。
 
-紙を取りに行く人がいるので、ここで少し間を置く。</aside>
+この5つの絵が、このあと右上にずっと出ている。迷ったらここに戻る、と伝えておく。</aside>
 </section>
 
 <!-- 6 -->
 <section class="slide" data-t="1 頼み方の型">
-  <div class="head"><div class="num">1</div><h2>AIへの頼み方の型</h2></div>
+  <div class="head"><div class="num">1</div><h2>頼み方の型</h2>
+    <div class="rail"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
   <div class="gap-s"></div>
-  <p class="lead">この4つを書くと、暴走しません。</p>
+  <p class="lead">この4つを書くだけ。</p>
   <div class="gap-m"></div>
-  <div class="two">
-    <div class="promptbox">
-      <div class="hd"><span>【　】を、お子さんに合わせて書き替えます</span><button class="btn" data-copy>コピーする</button></div>
-<pre>あなたは【中学2年生】に【数学】をわかりやすく教える先生です。
+  <div class="tiles">
+    <div class="tile"><svg><use href="#i-who"/></svg><p class="k">誰として</p><p class="v">中2に数学を<br>教える先生</p></div>
+    <div class="tile"><svg><use href="#i-paper"/></svg><p class="k">何を材料に</p><p class="v">これから写真を<br>渡します</p></div>
+    <div class="tile"><svg><use href="#i-shape"/></svg><p class="k">どんな形で</p><p class="v">3行 → 5つ → 2つ</p></div>
+    <div class="tile hot"><svg><use href="#i-stop"/></svg><p class="k">何をしないか</p><p class="v">足さない<br>ごまかさない</p></div>
+  </div>
+  <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button>
+    <p class="note">替えるのは <mark>【学年】【教科】【渡すもの】【出してほしい形】</mark> の4か所だけ。</p></div>
+  <template class="ptpl" data-title="1　頼み方の型">【1　AIへの頼み方の型】
+そのままコピーして、【　】だけお子さんに合わせて書き替えてください。
+--------------------
+あなたは【中学2年生】に【数学】をわかりやすく教える先生です。
 これから【テスト範囲のプリントの写真】を渡します。
 
 次の形で出してください。
@@ -248,63 +356,59 @@ body.clean .hud,body.clean .prog{display:none}
 やってほしくないこと
 ・写真に書かれていないことを足さない
 ・読み取れないところは「写真から読み取れません」と書く
-・【中学2年生】が習っていない言葉を使わない</pre>
-    </div>
-    <div class="work" style="flex:.75">
-      <h3>この4つです</h3>
-      <ul>
-        <li><b>何者として</b>　先生なのか、親なのか</li>
-        <li><b>何を材料に</b>　これから写真を渡します</li>
-        <li><b>どんな形で</b>　3行→5つ→2つ</li>
-        <li><b>何をしないか</b>　足さない・ごまかさない</li>
-      </ul>
-      <p class="hint">替えるのは <mark>【学年】【教科】【渡すもの】【出してほしい形】</mark> の4か所だけ。あとは全部に使い回せます。</p>
-    </div>
-  </div>
-  <aside hidden>「暴走されそうで頼めない」への答えが、4つ目の「やってほしくないこと」。ここを強く言う。
+・【中学2年生】が習っていない言葉を使わない</template>
+  <aside hidden>「暴走されそうで頼めない」への答えが、4つ目（赤いタイル）。ここを強く言う。
 
-この1枚を書けるようになれば、今日のあとは全部これの応用です。</aside>
+ボタンを押すとコピーされるので、Zoomのチャットに貼る。オプチャにも同じものを貼る。
+この1枚が書ければ、今日のあとは全部これの応用です。</aside>
 </section>
 
 <!-- 7 -->
 <section class="slide" data-t="2 写真で読ませる">
-  <div class="head"><div class="num">2</div><h2>プリント・ノート・テストを、写真で読ませる</h2></div>
-  <div class="gap-m"></div>
-  <div class="two">
-    <div class="promptbox">
-      <div class="hd"><span>写真を貼ってから、この文を送ります</span><button class="btn" data-copy>コピーする</button></div>
-<pre>この写真は【子どもの学校のプリント】です。
+  <div class="head"><div class="num">2</div><h2>写真で読ませる</h2>
+    <div class="rail"><span>1</span><span class="on">2</span><span>3</span><span>4</span><span>5</span></div></div>
+  <div class="flow">
+    <div class="node"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">真上から1枚</p><p class="sb">プリント・ノート・テスト</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc"><svg><use href="#i-ai"/></svg></div><p class="lb">そのまま書き出させる</p><p class="sb">表は表のまま</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="color:var(--sage)"><svg><use href="#i-shape"/></svg></div><p class="lb">単元ごとに並べ直す</p><p class="sb">次の材料になる</p></div>
+  </div>
+  <div class="callout"><svg><use href="#i-q"/></svg><p class="t">読めなかったところは「？」のまま。<br>想像で埋めさせない ── これが無いと、それらしい嘘が混じります。</p></div>
+  <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button><p class="note">写真は1枚ずつ。まとめて渡すと混ざります。</p></div>
+  <template class="ptpl" data-title="2　写真で読ませる">【2　写真で読ませる】
+写真を貼ってから、この文を送ります。
+--------------------
+この写真は【子どもの学校のプリント】です。
 
 ① 書かれている文字を、できるだけそのまま書き出してください（表は表のまま）
 ② 読み取れなかったところは「？」のまま残してください。想像で埋めないでください
 ③ 書き出したあと、単元ごとに見出しを付けて並べ直してください
-④ 最後に「この範囲で問われていること」を5つにまとめてください</pre>
-    </div>
-    <div class="work">
-      <h3>画面でやります。ここを見てください</h3>
-      <ul>
-        <li>紙は<b>真上から</b>・1枚ずつ撮ります</li>
-        <li>写真を貼って、左の文を送ります</li>
-        <li>できたら<b>先頭の3行</b>を見る。写真のとおりですか</li>
-        <li><b>「？」は残っていますか</b>（残っていたら正解です）</li>
-      </ul>
-      <p class="hint">写真は1枚ずつ。まとめて渡すと混ざります。<br>「想像で埋めない」がないと、それらしい嘘が混じります。</p>
-      <p class="later">このあと、お手元の紙1枚で同じことができます。</p>
-    </div>
-  </div>
-  <aside hidden>まず自分の画面で実演（中学のプリント → 小学生のプリントに差し替え）。
-手を止めさせない。見てもらうだけでよい、と最初に言う。
-「あとでご自分の紙でできます」と伝えて、次へ進む。</aside>
+④ 最後に「この範囲で問われていること」を5つにまとめてください</template>
+  <aside hidden>まず中学のプリントで。そのあと小学生のプリントに差し替えて、同じ文で動くことを見せる。
+
+「？」が残った画面を必ず見せる。これが出るのが正解だと伝える。
+あとでご自分の紙でできます、と一言。</aside>
 </section>
 
 <!-- 8 -->
 <section class="slide" data-t="3 復習ノートにまとめる">
-  <div class="head"><div class="num">3</div><h2>NotebookLMで復習ノートにまとめる</h2></div>
+  <div class="head"><div class="num">3</div><h2>復習ノートにまとめる</h2>
+    <div class="rail"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+  <div class="gap-s"></div>
+  <p class="lead">さっきの書き出しを貼るだけで、この3ページに。</p>
   <div class="gap-m"></div>
-  <div class="two">
-    <div class="promptbox">
-      <div class="hd"><span>資料を入れてから、この文を送ります</span><button class="btn" data-copy>コピーする</button></div>
-<pre>入れた資料だけを使って、【中2数学・一次関数】の復習ノートを作ってください。
+  <div class="pages">
+    <div class="pg"><div class="no">1</div><p class="tt">絶対に落とせない5つ</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
+    <div class="pg"><div class="no">2</div><p class="tt">例題3つと、解き方の手順</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
+    <div class="pg"><div class="no">3</div><p class="tt">まちがえやすい型3つ</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
+  </div>
+  <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button>
+    <p class="note">音声解説はパソコンでは作れて、スマホのアプリでは作れないことがあります。<b>あなたの操作のせいではありません。</b></p></div>
+  <template class="ptpl" data-title="3　復習ノート（NotebookLM）">【3　復習ノートにまとめる（NotebookLM）】
+2で書き出した文を資料として入れてから、この文を送ります。
+--------------------
+入れた資料だけを使って、【中2数学・一次関数】の復習ノートを作ってください。
 
 ・1ページ目：この単元で絶対に落とせないこと5つ
 ・2ページ目：例題3つと、解き方の手順（式の変形を1行ずつ）
@@ -312,33 +416,40 @@ body.clean .hud,body.clean .prog{display:none}
 
 条件
 ・資料にない話は書かない。書けないときは「資料にありません」と書く
-・【中学2年生】が読める言葉で。むずかしい言葉には（）で言いかえを付ける</pre>
-    </div>
-    <div class="work">
-      <h3>画面でやります。ここを見てください</h3>
-      <ul>
-        <li>新しいノートに、<b>さっきの書き出しを貼ります</b></li>
-        <li>左の文を送ります。【　】はお子さんの学年・単元に</li>
-        <li>できたら<b>3ページに分かれているか</b>を見る</li>
-        <li><b>「資料にありません」</b>と書かれた項目はありますか</li>
-      </ul>
-      <p class="hint">音声解説はパソコンでは作れて、スマホのアプリでは作れないことがあります。<b>あなたの操作のせいではありません。</b></p>
-      <p class="later">このあと、さっきの書き出しで同じことができます。</p>
-    </div>
-  </div>
+・【中学2年生】が読める言葉で。むずかしい言葉には（ ）で言いかえを付ける</template>
   <aside hidden>資料の入れ方（＋ → テキストを貼り付け）で止まる人が多い。そこだけゆっくり見せる。
 
-「資料にありません」と正直に書いてくれるのが、いちばん大事な動き。</aside>
+「資料にありません」と書かれた項目が出たら、それを指して「これが正常です」と言う。</aside>
 </section>
 
 <!-- 9 -->
 <section class="slide" data-t="4 想定問題を作る">
-  <div class="head"><div class="num">4</div><h2>想定問題を作る＋間違いがないか確かめさせる</h2></div>
+  <div class="head"><div class="num">4</div><h2>想定問題を作る</h2>
+    <div class="rail"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
   <div class="gap-m"></div>
   <div class="two">
-    <div class="promptbox">
-      <div class="hd"><span>後半の「もう一度」が、いちばん大事なところ</span><button class="btn" data-copy>コピーする</button></div>
-<pre>入れた資料だけを使って、テストの想定問題を作ってください。
+    <div style="flex:1.05;display:flex;flex-direction:column;gap:22px">
+      <p class="lead" style="font-size:30px">むずかしさは、こちらで決めます</p>
+      <div class="chips">
+        <span class="chip e">かんたん</span><span class="chip e">かんたん</span><span class="chip e">かんたん</span>
+        <span class="chip m">ふつう</span><span class="chip m">ふつう</span><span class="chip m">ふつう</span><span class="chip m">ふつう</span><span class="chip m">ふつう</span>
+        <span class="chip h">むずかしい</span><span class="chip h">むずかしい</span>
+      </div>
+      <p class="note">1問ずつ「どの資料から作ったか」を書かせます。<br>まだ早ければ「むずかしい2問は外して」で作り直せます。</p>
+    </div>
+    <div style="flex:.95;display:flex;align-items:center">
+      <div class="callout sage" style="flex-direction:column;align-items:flex-start;gap:18px">
+        <svg><use href="#i-check"/></svg>
+        <p class="t">作り終わったら、もう一度、<br>資料と照らし合わせて確認させる。</p>
+        <p class="note" style="color:#3f7a66">ここが今日いちばん大事なところです。</p>
+      </div>
+    </div>
+  </div>
+  <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button></div>
+  <template class="ptpl" data-title="4　想定問題＋自己チェック">【4　想定問題を作る＋間違いがないか確かめさせる】
+3で作ったノートと同じところで、この文を送ります。後半の「もう一度」が、いちばん大事なところです。
+--------------------
+入れた資料だけを使って、テストの想定問題を作ってください。
 
 ・全10問。かんたん3問・ふつう5問・むずかしい2問
 ・1問ずつ「どの資料のどこから作ったか」を書く
@@ -347,20 +458,7 @@ body.clean .hud,body.clean .prog{display:none}
 作り終わったら、もう一度、自分が作った問題を資料と照らし合わせて
 ① 資料にない内容が混じっていないか
 ② 答えが合っているか
-を確認し、直したところを「直した点」として教えてください。</pre>
-    </div>
-    <div class="work">
-      <h3>画面でやります。ここを見てください</h3>
-      <ul>
-        <li>さっきのノートと<b>同じところで</b>、左の文を送ります</li>
-        <li>10問が出たら、<b>最後まで待ちます</b></li>
-        <li>1問ずつ<b>「どの資料から作ったか」</b>が書いてありますか</li>
-        <li><b>「直した点」が出るまで待つ</b></li>
-      </ul>
-      <p class="hint">出なかったら「自分で確認してください」ともう一度送ります。<br>むずかしい2問がまだ早ければ「2問は外して」で作り直せます。</p>
-      <p class="later">このあと、ご自分のノートで同じことができます。</p>
-    </div>
-  </div>
+を確認し、直したところを「直した点」として教えてください。</template>
   <aside hidden>待ち時間が出るので、その間にチャットの質問を拾う。
 
 アンケートの「内容が合っているか精査する方法も知りたい」への答えがここ。</aside>
@@ -369,42 +467,44 @@ body.clean .hud,body.clean .prog{display:none}
 <!-- 10 -->
 <section class="slide dark" data-t="「直した点」が出たら成功">
   <p class="eyebrow">ここまで来たら、今日のゴールです</p>
+  <div class="gap-s"></div>
+  <h2>AIは、自信満々に間違えます</h2>
   <div class="gap-m"></div>
-  <h1>「直した点」が出てきたら、<br>成功です</h1>
-  <div class="gap-l"></div>
-  <p class="quote">作り終わったら、もう一度、<br>資料と照らし合わせて確認してください</p>
-  <div class="spacer"></div>
-  <p class="lead">AIは、自信満々に間違えます。だから自分で確かめさせます。</p>
-  <p class="note">放っておけば、資料にない言葉や、計算が合っていない答えが、そのまま出てきます。<br>でも「確かめて」と言えば、自分で見つけて直せます。この一手間だけは省かないでください。</p>
+  <div class="vs">
+    <div class="vsbox bad"><svg><use href="#i-x"/></svg><p class="t">そのまま受け取る</p><p class="s">資料にない言葉。<br>合っていない答え。<br>気づかないまま印刷。</p></div>
+    <div class="vsarw"><svg><use href="#i-arw"/></svg></div>
+    <div class="vsbox good"><svg><use href="#i-check"/></svg><p class="t">「確かめて」と言う</p><p class="s">自分で見つけて、自分で直します。<br><b style="color:#fff">「直した点」が出たら成功。</b></p></div>
+  </div>
+  <p class="lead">ちがうのは、最後の一文を足すかどうかだけです。</p>
   <aside hidden>今日の山場。ゆっくり読む。
 
-「直した点」が出た人がいたら、その場で読み上げてもらう。生の例がいちばん効く。</aside>
+「直した点」が出た画面をその場で見せて、何が直ったかを読み上げる。生の例がいちばん効く。</aside>
 </section>
 
 <!-- 11 -->
 <section class="slide" data-t="5 印刷できる形にして終わり">
-  <div class="head"><div class="num">5</div><h2>印刷できる形にして終わり</h2></div>
+  <div class="head"><div class="num">5</div><h2>印刷できる形にして終わり</h2>
+    <div class="rail"><span>1</span><span>2</span><span>3</span><span>4</span><span class="on">5</span></div></div>
   <div class="gap-m"></div>
-  <div class="two">
-    <div class="promptbox" style="flex:1">
-      <div class="hd"><span>紙の形まで、指定してしまいます</span><button class="btn" data-copy>コピーする</button></div>
-<pre>この10問を、印刷して使える形にしてください。
+  <div class="sheets">
+    <div class="sh"><p class="cap">問題</p><div class="nm"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
+    <div class="sh"><p class="cap">答え</p><div class="nm"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div></div>
+    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:22px">
+      <div class="callout sage"><svg><use href="#i-loop"/></svg><p class="t">まちがえた問題は、また <b>2</b> へ。<br>同じ紙で、何回でも回せます。</p></div>
+      <p class="note">A4たて1枚・問題と答えは別ページ・名前と日付の欄・余白は広め。<br>毎回AIに頼まなくていいものは、アプリにしてしまったほうが早いです。</p>
+    </div>
+  </div>
+  <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button></div>
+  <template class="ptpl" data-title="5　印刷できる形にする">【5　印刷できる形にして終わり】
+紙の形まで、指定してしまいます。
+--------------------
+この10問を、印刷して使える形にしてください。
 
 ・A4たて1枚に収まる量にする
 ・問題のページと、答えのページを分ける
 ・いちばん上に、名前と日付を書く欄を作る
-・余白は広め、文字は大きめ（書き込めるように）</pre>
-    </div>
-    <div class="work" style="flex:1">
-      <h3>一周しました</h3>
-      <ul>
-        <li>写真 → 書き出し → ノート → 問題 → 印刷</li>
-        <li>まちがえた問題は、また <b>2</b> にもどります</li>
-        <li>同じ紙で、何回でも回せます</li>
-      </ul>
-      <p class="hint">毎回AIに頼まなくていいものは、アプリにしてしまったほうが早いです。<br>漢字テストは、次のページでお見せします。</p>
-    </div>
-  </div>
+・余白は広め、文字は大きめ（書き込めるように）</template>
   <aside hidden>ここまでで一周したことを確認する。
 時間が押していたら、このページは短く流してよい。</aside>
 </section>
@@ -414,14 +514,25 @@ body.clean .hud,body.clean .prog{display:none}
   <p class="eyebrow">アンケートのご希望から作りました</p>
   <div class="gap-s"></div>
   <h2>漢字テストは、アプリにしました</h2>
-  <p class="note" style="margin-top:8px">学年か漢検の級をえらぶだけ。A4の問題と答えが出て、作るたびに問題が入れかわります。小1から中3まで。</p>
   <div class="gap-s"></div>
   <div class="live" data-src="https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/">
-    <div class="ph"><p class="lead">押すと、ここで実物が動きます</p><button class="btn coral" data-load>ここに出す</button><p class="note">アプリの登録も、AIの契約も要りません。</p></div>
+    <div class="ph">
+      <svg style="width:96px;height:96px;color:var(--coral)"><use href="#i-app"/></svg>
+      <p class="lead">押すと、ここで実物が動きます</p>
+      <button class="btn coral" data-load>ここに出す</button>
+      <p class="note">学年か漢検の級をえらぶだけ。小1から中3まで。AIの契約も、アプリの登録も要りません。</p>
+    </div>
   </div>
-  <div class="livebar"><button class="btn ghost" data-open="https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/">別のタブで開く</button></div>
+  <div class="livebar"><button class="btn ghost" data-open="https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/">別のタブで開く</button>
+    <button class="btn" data-prompt>チャットに貼る文をコピー</button>
+    <p class="note">作るたびに問題が入れかわります。</p></div>
+  <template class="ptpl" data-title="漢字テスト印刷アプリのURL">【漢字テストが印刷できるアプリ】
+学年か漢検の級をえらぶだけ。A4の問題と答えが出ます。小1から中3まで。
+作るたびに問題が入れかわります。AIの契約も、アプリの登録も要りません。
+
+https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/</template>
   <aside hidden>学年をえらんで「問題を作る」まで、その場でやって見せる。
-URLをZoomのチャットに貼る。</aside>
+ボタンでURLがコピーされるので、Zoomのチャットとオプチャに貼る。</aside>
 </section>
 
 <!-- 13 -->
@@ -430,13 +541,13 @@ URLをZoomのチャットに貼る。</aside>
   <div class="gap-s"></div>
   <h2>このあと、資料ページに置いておきます</h2>
   <div class="gap-m"></div>
-  <div class="row fill">
-    <div class="card"><p class="stat">4枚</p><h3>今日使ったプロンプト</h3><p>頼み方の型／写真の書き出し／復習ノート／想定問題と自己チェック。【　】を書き替えるだけで使えます。</p></div>
-    <div class="card"><p class="stat">1本</p><h3>漢字テスト印刷アプリ</h3><p>小1から中3まで、A4の問題と答えが印刷できます。</p></div>
-    <div class="card"><p class="stat">録画</p><h3>今日のこの時間</h3><p>資料だけでなく、解説もそのまま残します。やりきれなかったところは、見返しながら続きができます。</p></div>
+  <div class="row">
+    <div class="card"><svg><use href="#i-shape"/></svg><p class="v">今日のプロンプト<br>4枚</p><p>頼み方／写真／復習ノート／想定問題。【　】を書き替えるだけ。</p></div>
+    <div class="card"><svg style="color:var(--coral)"><use href="#i-app"/></svg><p class="v">漢字テスト<br>印刷アプリ</p><p>小1から中3まで。A4の問題と答えが印刷できます。</p></div>
+    <div class="card"><svg style="color:var(--sky)"><use href="#i-play"/></svg><p class="v">今日の録画</p><p>資料だけでなく解説も残します。見返しながら続きができます。</p></div>
   </div>
   <div class="gap-m"></div>
-  <p class="note">会員サイトの「配布資料」と「使い方動画・アプリ」から開けます。URLはこのあとチャットにも貼ります。</p>
+  <p class="note">会員サイトの「配布資料」と「使い方動画・アプリ」から開けます。今日チャットに貼った文は、オプチャにも残しておきます。</p>
   <aside hidden>拾えなかった質問は、アーカイブの説明欄に書く、と伝える。</aside>
 </section>
 
@@ -444,16 +555,23 @@ URLをZoomのチャットに貼る。</aside>
 <section class="slide dark" data-t="終わり">
   <p class="eyebrow">ありがとうございました</p>
   <div class="gap-m"></div>
-  <h1>聞きたいこと、作ってほしいもの、<br>いつでも教えてください</h1>
+  <h1>今週のうちに、<br>1枚だけやってみてください</h1>
   <div class="gap-l"></div>
-  <p class="lead">アンケートは随時募集しています。あとからでも、何度でもどうぞ。</p>
-  <div class="livebar"><button class="btn" data-open="https://smanato.github.io/oyako-learning-atelier/survey/">アンケートを開く</button></div>
+  <p class="lead">1枚やれば、あとは同じことのくり返しです。</p>
   <div class="spacer"></div>
-  <p class="note">今週のうちに、1枚だけやってみてください。1枚やれば、あとは同じことのくり返しです。</p>
+  <p class="note">聞きたいこと、作ってほしいものは、いつでも教えてください。アンケートは随時募集しています。</p>
+  <div class="livebar"><button class="btn" data-open="https://smanato.github.io/oyako-learning-atelier/survey/">アンケートを開く</button></div>
   <aside hidden>アンケートのURLをZoomのチャットにも貼る。
 
 次にやりたいこととして挙がっているもの（エクセルの自動化／同じデザインで教材を作り続ける／AIと個人情報・お金）も、聞かれたら紹介する。</aside>
 </section>
+
+<div class="psheet" id="psheet">
+  <div class="hd"><span class="ti" id="pTitle"></span>
+    <button class="btn" id="pCopy">コピーする</button>
+    <button class="btn ghost" id="pClose" style="color:#cfe0d8;border-color:#5d7a6e">閉じる</button></div>
+  <pre id="pBody"></pre>
+</div>
 
 </div><!-- /stage -->
 
@@ -476,6 +594,9 @@ URLをZoomのチャットに貼る。</aside>
   var notes = document.getElementById('notes');
   var notesBody = document.getElementById('notesBody');
   var toc = document.getElementById('toc');
+  var psheet = document.getElementById('psheet');
+  var pTitle = document.getElementById('pTitle');
+  var pBody = document.getElementById('pBody');
 
   function fit(){
     var k = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
@@ -487,11 +608,35 @@ URLをZoomのチャットに貼る。</aside>
   function show(n){
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach(function(s, x){ s.classList.toggle('on', x === i); });
+    psheet.classList.remove('on');
     cnt.textContent = (i + 1) + ' / ' + slides.length;
     prog.style.width = ((i + 1) / slides.length * 100) + '%';
     var a = slides[i].querySelector('aside');
     notesBody.textContent = a ? a.textContent.trim() : '（このページのメモはありません）';
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function copyText(txt, btn, label){
+    var done = function(){ btn.textContent = 'コピーしました'; setTimeout(function(){ btn.textContent = label; }, 1800); };
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) { btn.textContent = '貼れません'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback);
+    else fallback();
+  }
+
+  function openPrompt(btn){
+    var tpl = slides[i].querySelector('template.ptpl');
+    if (!tpl) return;
+    var txt = tpl.content.textContent.trim();
+    pTitle.textContent = tpl.dataset.title || '渡すもの';
+    pBody.textContent = txt;
+    psheet.classList.add('on');
+    if (btn) copyText(txt, btn, btn.textContent);
   }
 
   document.addEventListener('keydown', function(e){
@@ -501,13 +646,15 @@ URLをZoomのチャットに貼る。</aside>
     else if (e.key === 'End') show(slides.length - 1);
     else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('on');
     else if (e.key === 'o' || e.key === 'O') toc.classList.toggle('on');
+    else if (e.key === 'p' || e.key === 'P') { if (psheet.classList.contains('on')) psheet.classList.remove('on'); else openPrompt(null); }
     else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('clean');
     else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
-    else if (e.key === 'Escape') { notes.classList.remove('on'); toc.classList.remove('on'); }
+    else if (e.key === 'Escape') { notes.classList.remove('on'); toc.classList.remove('on'); psheet.classList.remove('on'); }
   });
 
   document.addEventListener('click', function(e){
-    if (e.target.closest('button') || e.target.closest('.live') || e.target.closest('.toc') || e.target.closest('.notes')) return;
+    if (e.target.closest('button') || e.target.closest('.live') || e.target.closest('.toc')
+        || e.target.closest('.notes') || e.target.closest('.psheet')) return;
     var mid = window.innerWidth / 2;
     show(e.clientX < mid ? i - 1 : i + 1);
   });
@@ -536,39 +683,12 @@ URLをZoomのチャットに貼る。</aside>
     li.appendChild(a); list.appendChild(li);
   });
 
-  // プロンプトのコピー
-  document.addEventListener('click', function(e){
-    var b = e.target.closest('[data-copy]'); if (!b) return;
-    var pre = b.closest('.promptbox').querySelector('pre');
-    var done = function(){ var t = b.textContent; b.textContent = 'コピーしました'; setTimeout(function(){ b.textContent = t; }, 1600); };
-    function fallback(){
-      var r = document.createRange(); r.selectNodeContents(pre);
-      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      try { document.execCommand('copy'); done(); } catch (err) { b.textContent = '選んでCtrl+C'; }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(done, fallback);
-    else fallback();
-  });
+  document.getElementById('pClose').addEventListener('click', function(){ psheet.classList.remove('on'); });
+  document.getElementById('pCopy').addEventListener('click', function(){ copyText(pBody.textContent, this, 'コピーする'); });
 
-  // 手を動かす時間のタイマー
   document.addEventListener('click', function(e){
-    var b = e.target.closest('[data-min]'); if (!b) return;
-    var out = b.closest('.timer').querySelector('.clock');
-    if (!b.dataset.label) b.dataset.label = b.textContent;
-    if (b.tid) { clearInterval(b.tid); b.tid = null; b.textContent = b.dataset.label; out.textContent = ''; return; }
-    var end = Date.now() + Number(b.dataset.min) * 60000;
-    b.textContent = 'やめる';
-    function tick(){
-      var left = Math.max(0, Math.round((end - Date.now()) / 1000));
-      var s = String(left % 60); if (s.length < 2) s = '0' + s;
-      out.textContent = Math.floor(left / 60) + ':' + s;
-      if (left === 0) { clearInterval(b.tid); b.tid = null; b.textContent = b.dataset.label; out.textContent = 'おわり！'; }
-    }
-    tick(); b.tid = setInterval(tick, 500);
-  });
-
-  // 実物を出す
-  document.addEventListener('click', function(e){
+    var p = e.target.closest('[data-prompt]');
+    if (p) { openPrompt(p); return; }
     var b = e.target.closest('[data-load]');
     if (b) {
       var box = b.closest('.live');
