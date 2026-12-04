@@ -141,6 +141,20 @@ b{color:var(--ink-deep)}
 
 .two{display:flex;gap:30px;flex:6;min-height:0;align-items:stretch}
 
+/* 図：会話 */
+.chat{display:grid;gap:26px;flex:6;min-height:0;align-content:center}
+.turn{display:flex;gap:20px;align-items:flex-start;max-width:1210px}
+.turn .ava{width:62px;height:62px;border-radius:31px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:17px;font-weight:700}
+.turn .ava.me{background:var(--sun);color:#4a3709}
+.turn .ava.ai{background:var(--sage);color:#fff}
+.turn .say{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:24px 30px;
+  font-family:var(--display);font-size:30px;font-weight:700;color:var(--ink-deep);line-height:1.55;
+  box-shadow:0 12px 26px rgba(37,50,43,.07)}
+.turn.ai{margin-left:auto;flex-direction:row-reverse}
+.turn.ai .say{background:var(--sage-soft);border-color:#bddfd2;color:#1f5747;font-size:27px;font-weight:500}
+.turn.ai .say b{color:#1f5747}
+
 /* カード */
 .row{display:flex;gap:24px;align-items:stretch;flex:6;min-height:0}
 .card{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:34px 30px;
@@ -311,7 +325,7 @@ body.clean .hud,body.clean .prog{display:none}
 <section class="slide" data-t="今日やること">
   <h2>今日やること</h2>
   <div class="flow">
-    <div class="node"><div class="disc"><svg><use href="#i-who"/></svg></div><p class="lb">1　頼み方の型</p><p class="sb">暴走させない4つ</p></div>
+    <div class="node"><div class="disc"><svg><use href="#i-who"/></svg></div><p class="lb">1　頼み方</p><p class="sb">ふつうに話しかけるだけ</p></div>
     <div class="arw"><svg><use href="#i-arw"/></svg></div>
     <div class="node"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">2　写真で読ませる</p><p class="sb">プリント・ノート・テスト</p></div>
     <div class="arw"><svg><use href="#i-arw"/></svg></div>
@@ -328,39 +342,62 @@ body.clean .hud,body.clean .prog{display:none}
 </section>
 
 <!-- 6 -->
-<section class="slide" data-t="1 頼み方の型">
-  <div class="head"><div class="num">1</div><h2>頼み方の型</h2>
+<section class="slide" data-t="1 ふつうに話しかけるだけ">
+  <div class="head"><div class="num">1</div><h2>頼み方</h2>
     <div class="rail"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
   <div class="gap-s"></div>
-  <p class="lead">この4つを書くだけ。</p>
-  <div class="gap-m"></div>
-  <div class="tiles">
-    <div class="tile"><svg><use href="#i-who"/></svg><p class="k">誰として</p><p class="v">中2に数学を<br>教える先生</p></div>
-    <div class="tile"><svg><use href="#i-paper"/></svg><p class="k">何を材料に</p><p class="v">これから写真を<br>渡します</p></div>
-    <div class="tile"><svg><use href="#i-shape"/></svg><p class="k">どんな形で</p><p class="v">3行 → 5つ → 2つ</p></div>
-    <div class="tile hot"><svg><use href="#i-stop"/></svg><p class="k">何をしないか</p><p class="v">足さない<br>ごまかさない</p></div>
+  <p class="lead">正直に言うと、わたしも「型」では書いていません。</p>
+  <div class="chat">
+    <div class="turn"><div class="ava me">あなた</div>
+      <p class="say">子どもの数学のプリントなんだけど、<br>これ見て、何やってるか教えて。テストに出そうなとこも。</p></div>
+    <div class="turn ai"><div class="ava ai">AI</div>
+      <p class="say">このプリントは<b>中2・一次関数</b>の範囲です。<br>覚えることは5つ、つまずきやすいのは2つ ──</p></div>
   </div>
-  <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button>
-    <p class="note">替えるのは <mark>【学年】【教科】【渡すもの】【出してほしい形】</mark> の4か所だけ。</p></div>
-  <template class="ptpl" data-title="1　頼み方の型">【1　AIへの頼み方の型】
-そのままコピーして、【　】だけお子さんに合わせて書き替えてください。
---------------------
-あなたは【中学2年生】に【数学】をわかりやすく教える先生です。
-これから【テスト範囲のプリントの写真】を渡します。
+  <p class="lead" style="font-size:31px">話しかけるだけで、AIのほうが整えてくれます。</p>
+  <aside hidden>いちばんのつかみ。正直に言う。
 
-次の形で出してください。
-・はじめに、何の単元かを3行でまとめる
-・つぎに、覚えるべきことを箇条書きで5つまで
+「お知らせには『頼み方の型』と書きましたが、白状すると、わたし自身そんな書き方していません。
+ふつうに、人に話すみたいに頼んでいます。それで通じます。」
+
+アンケートの「プロンプトの書き方が分からない」への答えがここ。
+書き方は要りません、と先に言い切ってしまう。</aside>
+</section>
+
+<!-- 6b -->
+<section class="slide" data-t="1 これだけ言うと変わる">
+  <div class="head"><div class="num">1</div><h2>ただ、これだけ言うと変わります</h2>
+    <div class="rail"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
+  <div class="gap-m"></div>
+  <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+    <div class="tile"><svg><use href="#i-paper"/></svg><p class="k">材料を渡す</p><p class="v">「この写真を見て」<br>「この資料だけで」</p><p class="note">手ぶらで聞くと、作り話が混じります。</p></div>
+    <div class="tile"><svg><use href="#i-q"/></svg><p class="k">？ のままでいい</p><p class="v">「読めないところは<br>？ のままにして」</p><p class="note">埋めさせないと、嘘が止まります。</p></div>
+    <div class="tile hot"><svg><use href="#i-loop"/></svg><p class="k">ちがったら</p><p class="v">「そうじゃなくて、<br>◯◯にして」</p><p class="note">言い直せます。何度でも。</p></div>
+  </div>
+  <div class="callout"><svg><use href="#i-check"/></svg><p class="t">暴走しても、こわれません。言い直せば、やり直せます。</p></div>
+  <div class="livebar"><button class="btn" data-prompt>うまくいった頼み方をコピー</button>
+    <p class="note">配るのは「型」ではなく、わたしがうまくいったときの<b>言い方の見本</b>です。自分の言葉に変えて大丈夫。</p></div>
+  <template class="ptpl" data-title="1　うまくいった頼み方（見本）">【1　うまくいった頼み方の見本】
+型ではありません。自分の言葉に変えて大丈夫です。
+慣れないうちは、これをそのままコピーして【　】だけ書き替えてください。
+--------------------
+【中学2年生】の【数学】のプリントの写真を渡します。これを見て教えてください。
+
+・はじめに、何の単元かを3行で
+・つぎに、覚えることを5つまで
 ・最後に、つまずきやすいところを2つ
 
-やってほしくないこと
-・写真に書かれていないことを足さない
+ここだけ守ってください。
+・写真に書かれていないことは足さない
 ・読み取れないところは「写真から読み取れません」と書く
-・【中学2年生】が習っていない言葉を使わない</template>
-  <aside hidden>「暴走されそうで頼めない」への答えが、4つ目（赤いタイル）。ここを強く言う。
+・【中学2年生】が習っていない言葉は使わない
 
-ボタンを押すとコピーされるので、Zoomのチャットに貼る。オプチャにも同じものを貼る。
-この1枚が書ければ、今日のあとは全部これの応用です。</aside>
+※ちがう答えが来たら「そうじゃなくて、◯◯にして」と言えば直ります。</template>
+  <aside hidden>「暴走されそうで、どう頼んでいいか分からない」への答えがここ。
+
+3つ目（赤いタイル）がいちばん効く。「失敗しても消えません。言い直せばいい」。
+ここで肩の力が抜けると、あとが全部ラクになる。
+
+ボタンを押すとコピーされるので、Zoomのチャットとオプチャに貼る。</aside>
 </section>
 
 <!-- 7 -->
@@ -510,6 +547,48 @@ body.clean .hud,body.clean .prog{display:none}
 </section>
 
 <!-- 12 -->
+<section class="slide" data-t="小学生なら（毎週の漢字）">
+  <p class="eyebrow">小学生の場合は、同じ手順がこうなります</p>
+  <div class="gap-s"></div>
+  <h2>毎週の漢字テストを、まるごと</h2>
+  <div class="flow">
+    <div class="node"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">学校のプリント</p><p class="sb">今週の6文字</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc"><svg><use href="#i-ai"/></svg></div><p class="lb">読み方ごとに例文</p><p class="sb">習った漢字だけで</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="color:var(--coral)"><svg><use href="#i-quiz"/></svg></div><p class="lb">かなに開いて問題に</p><p class="sb">書き取りテスト</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb">50問テスト対策</p><p class="sb">たまった分から</p></div>
+  </div>
+  <div class="callout sage"><svg><use href="#i-loop"/></svg><p class="t">これ、うちは毎週 手で作っていました。<br>中学の数学と、やっていることは同じです。</p></div>
+  <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button>
+    <p class="note">教科がちがっても、紙がちがっても、頼み方は <b>1</b> のまま。話しかけて、材料を渡すだけ。</p></div>
+  <template class="ptpl" data-title="小学生の漢字（毎週のテスト対策）">【小学生の漢字テスト対策】
+学校のプリントの写真を貼ってから、この文を送ります。
+--------------------
+この写真は【小学2年生の、今週の漢字プリント】です。
+
+① まず、出ている漢字と、その読み方を全部書き出してください
+② 読み方ひとつにつき、例文を1つ作ってください。形は
+　　語（よみ）：例文
+③ 例文の条件
+・【小学2年生】までに習う漢字だけを使う。それ以外はひらがなで書く
+・どうしても必要な言葉は、漢字のうしろに（ ）でよみを付ける
+・1文は短く。言葉と言葉のあいだは、半角スペースで区切る
+・子どもの生活の場面にする（学校・家・あそび・季節）
+④ 最後に、同じ例文の「書き取り問題」を作ってください。
+　出題する語だけを ひらがなに開いて、あとは③のままにしてください
+
+やってほしくないこと
+・【小学2年生】がまだ習っていない漢字を、ふりがな無しで使わない
+・写真から読み取れない漢字は、想像で足さずに「？」と書く</template>
+  <aside hidden>ここが「同じ手順が、教科も学年も越える」の証拠。
+
+「うちは毎週、夫が手で作っていました」と正直に言う。手作りの画面と、AIが作った画面を並べて見せる。
+50問テストの話もここで。「たまった19回分から50問作って」でできる。</aside>
+</section>
+
+<!-- 13 -->
 <section class="slide" data-t="漢字テスト印刷アプリ（実物）">
   <p class="eyebrow">アンケートのご希望から作りました</p>
   <div class="gap-s"></div>
