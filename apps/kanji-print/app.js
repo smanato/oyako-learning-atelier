@@ -77,6 +77,13 @@
     var mixed = state.kind === 'mix';     // まぜるときだけ、1問ずつ やることを書く
 
     if (kind === 'read') {
+      if (useExample() && it.exampleAnswer && String(it.exampleAnswer).indexOf(it.answer) >= 0) {
+        var sent = esc(it.exampleAnswer).replace(esc(it.answer),
+          '<span class="mark">' + esc(it.answer) + '</span>');
+        return '<li><div class="q-main"><p class="q-text">' + sent + '</p>'
+          + (mixed ? '<p class="q-sub">線の漢字の 読みを</p>' : '')
+          + '</div><div class="q-line"></div></li>';
+      }
       return '<li><div class="q-main"><p class="q-text">' + esc(it.answer) + '</p>'
         + (mixed ? '<p class="q-sub">読みを ひらがなで</p>' : '')
         + '</div><div class="q-line"></div></li>';
@@ -84,7 +91,12 @@
 
     if (kind === 'choice') {
       var opts = shuffle([it.answer].concat(distractors(it, levelId, withBelow)));
-      return '<li><div class="q-main"><p class="q-text">「' + esc(it.reading) + '」</p>'
+      var head = '<p class="q-text">「' + esc(it.reading) + '」</p>';
+      if (useExample() && it.example && String(it.example).indexOf('〇〇') >= 0) {
+        head = '<p class="q-text">' + esc(it.example).replace('〇〇', '<span class="blank sm"></span>')
+          + '<span class="read-hint">（' + esc(it.reading) + '）</span></p>';
+      }
+      return '<li><div class="q-main">' + head
         + (mixed ? '<p class="q-sub">正しい漢字に ○を</p>' : '')
         + '<div class="choices"><span>' + opts.map(esc).join('</span><span>') + '</span></div>'
         + '</div></li>';
@@ -116,12 +128,38 @@
   }
 
   // ===== 紙を作る =====
+  var NOTE_EX = {
+    read: '線のついた漢字の読みを、ひらがなで書きましょう。',
+    choice: '文に合う正しい漢字を4つからえらんで、○をつけましょう。'
+  };
   var NOTE = {
     write: '（　）の読みになるように、線のところへ漢字を書きましょう。右のますに書いてもOKです。',
     read: 'つぎの漢字の読みを、ひらがなで書きましょう。',
     choice: '読みに合う正しい漢字に、○をつけましょう。',
     mix: '問題ごとに やることがちがいます。よく読んでから書きましょう。'
   };
+
+  // 例文の文言に変えてよいのは、その回の問題がほんとうに例文で出ているときだけ
+  // （中学の級は例文のデータが無いので、チェックが入っていても漢字1字で出る）
+  function usesExample(items) {
+    if (!useExample()) return false;
+    if (state.kind === 'read') {
+      return items.filter(function (it) {
+        return it.exampleAnswer && String(it.exampleAnswer).indexOf(it.answer) >= 0;
+      }).length > 0;
+    }
+    if (state.kind === 'choice') {
+      return items.filter(function (it) {
+        return it.example && String(it.example).indexOf('〇〇') >= 0;
+      }).length > 0;
+    }
+    return false;
+  }
+
+  function sheetNote(items) {
+    if (NOTE_EX[state.kind] && usesExample(items)) return NOTE_EX[state.kind];
+    return NOTE[state.kind];
+  }
 
   var KIND_LABEL = { write: '書きとり', read: '読み', choice: 'えらぶ', mix: 'まぜこぜ' };
 
@@ -156,7 +194,7 @@
 
     $('out').innerHTML =
       '<div class="sheet">' + sheetHead(title, sub, name, false)
-      + '<p class="sheet-note">' + NOTE[state.kind] + '</p>'
+      + '<p class="sheet-note">' + sheetNote(items) + '</p>'
       + '<ol class="qs">' + qs + '</ol></div>'
       + '<div class="sheet">' + sheetHead(title + '　答え', sub, name, true)
       + '<p class="sheet-note">書けていたら○。まちがえた問題は、もう一度おなじ紙でやってみましょう。</p>'
