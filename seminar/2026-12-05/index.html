@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今月のセミナー｜写真1枚から、わが子専用の復習ノートと想定問題を作る</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#eef6f4; --paper:#fffdf8; --ink:#233129; --ink-deep:#13241d; --muted:#69766f; --line:#ded8cc;
+  --sage:#4f927d; --sage-soft:#e7f4ef; --coral:#ed705e; --coral-soft:#fff0ea;
+  --sky:#397fa7; --sky-soft:#e7f3f9; --sun:#e7b84d; --sun-soft:#fff6d9;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+  --body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --k:1;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#0f1a16;color:var(--ink);font-family:var(--body);overflow:hidden;-webkit-text-size-adjust:100%}
+
+.stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;
+  transform:translate(-50%,-50%) scale(var(--k));transform-origin:center center;
+  background:var(--bg);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:76px 84px;
+  background:linear-gradient(90deg,rgba(57,127,167,.05) 1px,transparent 1px),
+             linear-gradient(180deg,rgba(79,146,125,.05) 1px,transparent 1px),
+             linear-gradient(180deg,#f4faf8 0,#fffdf8 45%,#eef7fa 100%);
+  background-size:34px 34px,34px 34px,auto}
+.slide.on{display:flex}
+
+h1{font-family:var(--display);font-size:72px;font-weight:700;line-height:1.32;color:var(--ink-deep);margin:0}
+h2{font-family:var(--display);font-size:52px;font-weight:700;line-height:1.3;color:var(--ink-deep);margin:0}
+h3{font-family:var(--display);font-size:28px;font-weight:700;line-height:1.4;color:var(--sage);margin:0}
+p{margin:0;font-size:25px;line-height:1.8}
+.eyebrow{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:3px;color:var(--coral)}
+.lead{font-size:34px;line-height:1.7;color:var(--sage);font-weight:700}
+.note{font-size:20px;line-height:1.8;color:var(--muted)}
+.spacer{flex:1;min-height:10px}
+.gap-s{height:20px}.gap-m{height:40px}.gap-l{height:64px}
+.rule{width:96px;height:6px;border-radius:3px;background:var(--sun)}
+b{color:var(--ink-deep)}
+.num{font-family:var(--display);font-size:22px;font-weight:700;color:#fff;background:var(--sage);
+  width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}
+
+/* 見出しに番号を添える */
+.head{display:flex;align-items:center;gap:20px}
+
+/* カード */
+.row{display:flex;gap:24px;align-items:stretch}
+.row.fill{flex:6;min-height:0}
+.row.fill .card{justify-content:center}
+.card{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 28px;
+  display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px rgba(37,50,43,.06)}
+.card p{font-size:21px;line-height:1.75}
+.tag{font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:2px;color:var(--coral)}
+.stat{font-family:var(--display);font-size:52px;font-weight:700;color:var(--coral);line-height:1.1}
+
+/* 声（引用） */
+.quote{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--coral);
+  border-radius:12px;padding:26px 30px;font-family:var(--display);font-size:34px;font-weight:700;
+  color:var(--ink-deep);line-height:1.5}
+
+/* 棒グラフ */
+.bar{display:flex;align-items:center;gap:22px}
+.bar .lbl{width:470px;font-size:27px;font-weight:700;color:var(--ink-deep);line-height:1.4}
+.bar .trk{flex:1;height:38px;background:#e2ece8;border-radius:19px;overflow:hidden}
+.bar .fil{height:100%;border-radius:19px;background:linear-gradient(90deg,var(--sage),#6fb49c)}
+.bar .pct{width:110px;text-align:right;font-family:var(--display);font-size:34px;font-weight:700;color:var(--coral)}
+
+/* 流れ */
+.step{display:flex;gap:20px;align-items:center}
+.step .t{font-size:30px;font-weight:700;color:var(--ink-deep);line-height:1.45}
+
+/* プロンプト */
+.promptbox{background:#1e2f28;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:12px;flex:1.1;min-height:0}
+.promptbox pre{margin:0;flex:1;min-height:0;overflow:auto;color:#e6f0ea;font-family:var(--body);font-size:20px;line-height:1.85;white-space:pre-wrap}
+.promptbox .hd{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.promptbox .hd span{font-family:var(--display);font-size:18px;font-weight:700;color:var(--sun)}
+.btn{font-family:var(--display);font-weight:700;font-size:17px;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;background:var(--sun);color:#4a3709}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--sage);border:1px solid var(--sage)}
+.btn.coral{background:var(--coral);color:#fff}
+mark{background:var(--sun-soft);color:var(--ink-deep);padding:0 .15em;border-radius:3px}
+
+/* やってみる */
+.two{display:flex;gap:24px;flex:1;min-height:0}
+.work{flex:.9;min-height:0;background:var(--sun-soft);border:1px solid #ecd9a4;border-radius:14px;
+  padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.work h3{color:#8a6a12;font-size:26px}
+.work ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.work li{font-size:21px;line-height:1.65;padding-left:32px;position:relative}
+.work li::before{content:"";position:absolute;left:0;top:.6em;width:13px;height:13px;border-radius:50%;background:var(--sun)}
+.hint{font-size:18px;color:var(--muted);line-height:1.6}
+.timer{display:flex;align-items:center;gap:16px;margin-top:auto}
+.clock{font-family:var(--display);font-size:38px;font-weight:700;color:var(--coral);min-width:130px}
+
+/* 実物 */
+.live{flex:1;min-height:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);position:relative}
+.live iframe{width:100%;height:100%;border:0;display:block}
+.live .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--paper);text-align:center;padding:30px}
+.live.ready .ph{display:none}
+.livebar{display:flex;gap:14px;align-items:center;margin-top:14px}
+
+/* 濃い背景 */
+.slide.dark{background:linear-gradient(160deg,#1f3a30 0%,#27483b 60%,#1b322a 100%)}
+.slide.dark h1,.slide.dark h2{color:#fffdf8}
+.slide.dark p{color:#d7e5dd}
+.slide.dark .lead{color:#bfe0d1}
+.slide.dark .note{color:#9fb6a9}
+.slide.dark .quote{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);border-left-color:var(--sun);color:#fffdf8}
+
+/* まわり */
+.hud{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:14px;color:#cfe0d8;z-index:20}
+.hud button{font-family:var(--display);font-size:14px;font-weight:700;color:#0f1a16;background:#cfe0d8;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;opacity:.9}
+.hud button:hover{opacity:1}
+.hud .cnt{min-width:66px;text-align:center;letter-spacing:1px}
+.prog{position:fixed;left:0;top:0;height:4px;background:var(--sun);width:0;z-index:30;transition:width .2s}
+body.clean .hud,body.clean .prog{display:none}
+
+.toc,.notes{position:fixed;z-index:40;background:#fffdf8;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4);display:none}
+.toc{left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,92vw);max-height:84vh;overflow:auto;border-radius:16px;padding:26px 30px}
+.toc.on,.notes.on{display:block}
+.toc h3{margin-bottom:12px;font-size:22px}
+.toc ol{margin:0;padding-left:1.6em;font-size:18px;line-height:2}
+.toc a{color:var(--ink);text-decoration:none;cursor:pointer}
+.toc a:hover{color:var(--coral);text-decoration:underline}
+.notes{left:0;right:0;bottom:0;max-height:38vh;overflow:auto;padding:18px 24px 22px;border-top:4px solid var(--sun);font-size:17px;line-height:1.8;white-space:pre-wrap}
+.notes .cap{font-family:var(--display);font-weight:700;color:var(--coral);font-size:15px;letter-spacing:2px;display:block;margin-bottom:6px}
+
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff;overflow:visible}
+  .stage{position:static;transform:none;width:1600px;height:900px;box-shadow:none;border-radius:0}
+  .slide{position:relative;display:flex !important;page-break-after:always;width:1600px;height:900px}
+  .hud,.prog,.toc,.notes,.btn,.livebar{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<div class="stage" id="stage">
+
+<!-- 1 -->
+<section class="slide dark" data-t="表紙">
+  <p class="eyebrow">今月のセミナー ／ 親子で学ぶ AI教育ラボ</p>
+  <div class="gap-m"></div>
+  <h1>写真1枚から、<br>わが子専用の「復習ノート」と<br>「想定問題」を作る</h1>
+  <div class="spacer"></div>
+  <div class="rule"></div>
+  <div class="gap-m"></div>
+  <p class="lead">12月5日（土）21:30〜22:30</p>
+  <p class="note">録画しています。メモを取ることより、手を動かすことを優先してください。</p>
+  <aside hidden>「今日は、家にある紙を、わが子用の教材に変えます。プリントでも、ノートでも、返ってきたテストでもかまいません。」
+
+録画が始まっているか、画面共有が見えているかを確認してから始める。</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-t="アンケートの結果">
+  <p class="eyebrow">アンケート、ありがとうございました</p>
+  <div class="gap-s"></div>
+  <h2>「見たいテーマ」は、3つに分かれました</h2>
+  <div style="display:grid;gap:26px;flex:6;align-content:center">
+    <div class="bar"><p class="lbl">受験や進路の調べものにAIを使う</p><div class="trk"><div class="fil" style="width:60%"></div></div><p class="pct">60%</p></div>
+    <div class="bar"><p class="lbl">NotebookLMで復習ノートを作る</p><div class="trk"><div class="fil" style="width:60%"></div></div><p class="pct">60%</p></div>
+    <div class="bar"><p class="lbl">写真を撮るだけで教材に変える</p><div class="trk"><div class="fil" style="width:50%"></div></div><p class="pct">50%</p></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="livebar">
+    <button class="btn ghost" data-open="https://dashboard-one-beta-35.vercel.app/seminar-survey.html">結果ページを開く</button>
+    <p class="note">お名前は出していません。アンケートは随時募集しています。</p>
+  </div>
+  <aside hidden>LINEでお知らせしたとおりの3つ。読み上げる。
+
+結果ページを開いて、名前が出ていないこと、自由記述も載せていることを見せる。</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide dark" data-t="3つは同じ話でした">
+  <p class="eyebrow">この3つ、読んでいくと</p>
+  <div class="gap-m"></div>
+  <h1>手元にある紙を、<br>AIに読ませて、<br>わが子用に作り直す</h1>
+  <div class="spacer"></div>
+  <div class="rule"></div>
+  <div class="gap-m"></div>
+  <p class="lead">入口が違うだけで、ぜんぶ同じ話でした。</p>
+  <p class="note">ばらばらにやるより1本の流れにしたほうが使えるので、今日はこの順番でまるごとやります。</p>
+  <aside hidden>今日のいちばん大事な一言。ゆっくり読む。
+
+「調べものも、復習ノートも、写真から教材にするのも、やっていることは同じでした。」</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-t="困っていたこと">
+  <p class="eyebrow">困っていることで、いちばん多かったのが</p>
+  <div class="gap-m"></div>
+  <div style="display:grid;gap:22px;flex:6;align-content:center">
+    <p class="quote">「プロンプトの書き方が分からない」</p>
+    <p class="quote">「暴走されそうで、どう頼んでいいか分からない」</p>
+  </div>
+  <div class="spacer"></div>
+  <p class="lead">なので、テーマより先に “頼み方” からやります。</p>
+  <aside hidden>2つとも声に出して読む。「同じことを書いてくださった方が何人もいました」と添える。
+
+ここで「今日はそこから始めます」とつなぐ。</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-t="今日やること">
+  <h2>今日やること</h2>
+  <div style="display:grid;gap:22px;flex:6;align-content:center">
+    <div class="step"><div class="num">1</div><p class="t">AIへの頼み方の型（暴走させない4つの書き方）</p></div>
+    <div class="step"><div class="num">2</div><p class="t">プリント・ノート・テストを、写真で読ませる</p></div>
+    <div class="step"><div class="num">3</div><p class="t">NotebookLMで復習ノートにまとめる</p></div>
+    <div class="step"><div class="num">4</div><p class="t">想定問題を作る＋間違いがないか確かめさせる</p></div>
+    <div class="step"><div class="num">5</div><p class="t">印刷できる形にして終わり</p></div>
+  </div>
+  <div class="spacer"></div>
+  <p class="note">中学の定期テストを主役にしますが、同じ手順を小学生のプリントでもお見せします。<br>2・3・4 のあとは、それぞれ手を動かす時間（5分・7分・8分）です。手元に紙を1枚ご用意ください。</p>
+  <aside hidden>LINEに書いた5行そのまま。「お知らせしたとおりの順番でやります」と言う。
+
+紙を取りに行く人がいるので、ここで少し間を置く。</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-t="1 頼み方の型">
+  <div class="head"><div class="num">1</div><h2>AIへの頼み方の型</h2></div>
+  <div class="gap-s"></div>
+  <p class="lead">この4つを書くと、暴走しません。</p>
+  <div class="gap-m"></div>
+  <div class="two">
+    <div class="promptbox">
+      <div class="hd"><span>【　】を、お子さんに合わせて書き替えます</span><button class="btn" data-copy>コピーする</button></div>
+<pre>あなたは【中学2年生】に【数学】をわかりやすく教える先生です。
+これから【テスト範囲のプリントの写真】を渡します。
+
+次の形で出してください。
+・はじめに、何の単元かを3行でまとめる
+・つぎに、覚えるべきことを箇条書きで5つまで
+・最後に、つまずきやすいところを2つ
+
+やってほしくないこと
+・写真に書かれていないことを足さない
+・読み取れないところは「写真から読み取れません」と書く
+・【中学2年生】が習っていない言葉を使わない</pre>
+    </div>
+    <div class="work" style="flex:.75">
+      <h3>この4つです</h3>
+      <ul>
+        <li><b>何者として</b>　先生なのか、親なのか</li>
+        <li><b>何を材料に</b>　これから写真を渡します</li>
+        <li><b>どんな形で</b>　3行→5つ→2つ</li>
+        <li><b>何をしないか</b>　足さない・ごまかさない</li>
+      </ul>
+      <p class="hint">替えるのは <mark>【学年】【教科】【渡すもの】【出してほしい形】</mark> の4か所だけ。あとは全部に使い回せます。</p>
+    </div>
+  </div>
+  <aside hidden>「暴走されそうで頼めない」への答えが、4つ目の「やってほしくないこと」。ここを強く言う。
+
+この1枚を書けるようになれば、今日のあとは全部これの応用です。</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-t="2 写真で読ませる">
+  <div class="head"><div class="num">2</div><h2>プリント・ノート・テストを、写真で読ませる</h2></div>
+  <div class="gap-m"></div>
+  <div class="two">
+    <div class="promptbox">
+      <div class="hd"><span>写真を貼ってから、この文を送ります</span><button class="btn" data-copy>コピーする</button></div>
+<pre>この写真は【子どもの学校のプリント】です。
+
+① 書かれている文字を、できるだけそのまま書き出してください（表は表のまま）
+② 読み取れなかったところは「？」のまま残してください。想像で埋めないでください
+③ 書き出したあと、単元ごとに見出しを付けて並べ直してください
+④ 最後に「この範囲で問われていること」を5つにまとめてください</pre>
+    </div>
+    <div class="work">
+      <h3>やってみましょう（5分）</h3>
+      <ul>
+        <li>紙を1枚えらんで、<b>真上から</b>撮る</li>
+        <li>写真を貼って、左の文を送る</li>
+        <li>できたら<b>先頭の3行</b>を見る。写真のとおりですか</li>
+        <li><b>「？」は残っていますか</b>（残っていたら正解です）</li>
+      </ul>
+      <p class="hint">写真は1枚ずつ。まとめて渡すと混ざります。<br>「想像で埋めない」がないと、それらしい嘘が混じります。</p>
+      <div class="timer"><button class="btn" data-min="5">5分はかる</button><span class="clock"></span></div>
+    </div>
+  </div>
+  <aside hidden>まず自分の画面で実演（中学のプリント → 小学生のプリントに差し替え）。
+そのあとタイマーを押して、全員で5分。自分も一緒にやる。
+
+終わったら2〜3人に聞く。うまくいかなかった画面がいちばん勉強になる。</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-t="3 復習ノートにまとめる">
+  <div class="head"><div class="num">3</div><h2>NotebookLMで復習ノートにまとめる</h2></div>
+  <div class="gap-m"></div>
+  <div class="two">
+    <div class="promptbox">
+      <div class="hd"><span>資料を入れてから、この文を送ります</span><button class="btn" data-copy>コピーする</button></div>
+<pre>入れた資料だけを使って、【中2数学・一次関数】の復習ノートを作ってください。
+
+・1ページ目：この単元で絶対に落とせないこと5つ
+・2ページ目：例題3つと、解き方の手順（式の変形を1行ずつ）
+・3ページ目：まちがえやすいパターン3つと、その見分け方
+
+条件
+・資料にない話は書かない。書けないときは「資料にありません」と書く
+・【中学2年生】が読める言葉で。むずかしい言葉には（）で言いかえを付ける</pre>
+    </div>
+    <div class="work">
+      <h3>やってみましょう（7分）</h3>
+      <ul>
+        <li>新しいノートを作って、<b>さっきの書き出しを貼る</b></li>
+        <li>左の文を送る。【　】は自分の学年・単元に</li>
+        <li>できたら<b>3ページに分かれているか</b>を見る</li>
+        <li><b>「資料にありません」</b>と書かれた項目はありますか</li>
+      </ul>
+      <p class="hint">音声解説はパソコンでは作れて、スマホのアプリでは作れないことがあります。<b>あなたの操作のせいではありません。</b></p>
+      <div class="timer"><button class="btn" data-min="7">7分はかる</button><span class="clock"></span></div>
+    </div>
+  </div>
+  <aside hidden>資料の入れ方（＋ → テキストを貼り付け）で止まる人が多い。そこだけゆっくり見せる。
+
+「資料にありません」と正直に書いてくれるのが、いちばん大事な動き。</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-t="4 想定問題を作る">
+  <div class="head"><div class="num">4</div><h2>想定問題を作る＋間違いがないか確かめさせる</h2></div>
+  <div class="gap-m"></div>
+  <div class="two">
+    <div class="promptbox">
+      <div class="hd"><span>後半の「もう一度」が、いちばん大事なところ</span><button class="btn" data-copy>コピーする</button></div>
+<pre>入れた資料だけを使って、テストの想定問題を作ってください。
+
+・全10問。かんたん3問・ふつう5問・むずかしい2問
+・1問ずつ「どの資料のどこから作ったか」を書く
+・答えと、答えにいたる手順は、問題とは別にまとめて出す
+
+作り終わったら、もう一度、自分が作った問題を資料と照らし合わせて
+① 資料にない内容が混じっていないか
+② 答えが合っているか
+を確認し、直したところを「直した点」として教えてください。</pre>
+    </div>
+    <div class="work">
+      <h3>やってみましょう（8分）</h3>
+      <ul>
+        <li>さっきのノートと<b>同じところで</b>、左の文を送る</li>
+        <li>10問が出たら、<b>最後まで待つ</b></li>
+        <li>1問ずつ<b>「どの資料から作ったか」</b>が書いてありますか</li>
+        <li><b>「直した点」が出るまで待つ</b></li>
+      </ul>
+      <p class="hint">出なかったら「自分で確認してください」ともう一度送ります。<br>むずかしい2問がまだ早ければ「2問は外して」で作り直せます。</p>
+      <div class="timer"><button class="btn" data-min="8">8分はかる</button><span class="clock"></span></div>
+    </div>
+  </div>
+  <aside hidden>待ち時間が出るので、その間にチャットの質問を拾う。
+
+アンケートの「内容が合っているか精査する方法も知りたい」への答えがここ。</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide dark" data-t="「直した点」が出たら成功">
+  <p class="eyebrow">ここまで来たら、今日のゴールです</p>
+  <div class="gap-m"></div>
+  <h1>「直した点」が出てきたら、<br>成功です</h1>
+  <div class="gap-l"></div>
+  <p class="quote">作り終わったら、もう一度、<br>資料と照らし合わせて確認してください</p>
+  <div class="spacer"></div>
+  <p class="lead">AIは、自信満々に間違えます。だから自分で確かめさせます。</p>
+  <p class="note">放っておけば、資料にない言葉や、計算が合っていない答えが、そのまま出てきます。<br>でも「確かめて」と言えば、自分で見つけて直せます。この一手間だけは省かないでください。</p>
+  <aside hidden>今日の山場。ゆっくり読む。
+
+「直した点」が出た人がいたら、その場で読み上げてもらう。生の例がいちばん効く。</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-t="5 印刷できる形にして終わり">
+  <div class="head"><div class="num">5</div><h2>印刷できる形にして終わり</h2></div>
+  <div class="gap-m"></div>
+  <div class="two">
+    <div class="promptbox" style="flex:1">
+      <div class="hd"><span>紙の形まで、指定してしまいます</span><button class="btn" data-copy>コピーする</button></div>
+<pre>この10問を、印刷して使える形にしてください。
+
+・A4たて1枚に収まる量にする
+・問題のページと、答えのページを分ける
+・いちばん上に、名前と日付を書く欄を作る
+・余白は広め、文字は大きめ（書き込めるように）</pre>
+    </div>
+    <div class="work" style="flex:1">
+      <h3>一周しました</h3>
+      <ul>
+        <li>写真 → 書き出し → ノート → 問題 → 印刷</li>
+        <li>まちがえた問題は、また <b>2</b> にもどります</li>
+        <li>同じ紙で、何回でも回せます</li>
+      </ul>
+      <p class="hint">毎回AIに頼まなくていいものは、アプリにしてしまったほうが早いです。<br>漢字テストは、次のページでお見せします。</p>
+    </div>
+  </div>
+  <aside hidden>ここまでで一周したことを確認する。
+時間が押していたら、このページは短く流してよい。</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-t="漢字テスト印刷アプリ（実物）">
+  <p class="eyebrow">アンケートのご希望から作りました</p>
+  <div class="gap-s"></div>
+  <h2>漢字テストは、アプリにしました</h2>
+  <p class="note" style="margin-top:8px">学年か漢検の級をえらぶだけ。A4の問題と答えが出て、作るたびに問題が入れかわります。小1から中3まで。</p>
+  <div class="gap-s"></div>
+  <div class="live" data-src="https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/">
+    <div class="ph"><p class="lead">押すと、ここで実物が動きます</p><button class="btn coral" data-load>ここに出す</button><p class="note">アプリの登録も、AIの契約も要りません。</p></div>
+  </div>
+  <div class="livebar"><button class="btn ghost" data-open="https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/">別のタブで開く</button></div>
+  <aside hidden>学年をえらんで「問題を作る」まで、その場でやって見せる。
+URLをZoomのチャットに貼る。</aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-t="お渡しするもの">
+  <p class="eyebrow">お渡しするもの</p>
+  <div class="gap-s"></div>
+  <h2>このあと、資料ページに置いておきます</h2>
+  <div class="gap-m"></div>
+  <div class="row fill">
+    <div class="card"><p class="stat">4枚</p><h3>今日使ったプロンプト</h3><p>頼み方の型／写真の書き出し／復習ノート／想定問題と自己チェック。【　】を書き替えるだけで使えます。</p></div>
+    <div class="card"><p class="stat">1本</p><h3>漢字テスト印刷アプリ</h3><p>小1から中3まで、A4の問題と答えが印刷できます。</p></div>
+    <div class="card"><p class="stat">録画</p><h3>今日のこの時間</h3><p>資料だけでなく、解説もそのまま残します。やりきれなかったところは、見返しながら続きができます。</p></div>
+  </div>
+  <div class="gap-m"></div>
+  <p class="note">会員サイトの「配布資料」と「使い方動画・アプリ」から開けます。URLはこのあとチャットにも貼ります。</p>
+  <aside hidden>拾えなかった質問は、アーカイブの説明欄に書く、と伝える。</aside>
+</section>
+
+<!-- 14 -->
+<section class="slide dark" data-t="終わり">
+  <p class="eyebrow">ありがとうございました</p>
+  <div class="gap-m"></div>
+  <h1>聞きたいこと、作ってほしいもの、<br>いつでも教えてください</h1>
+  <div class="gap-l"></div>
+  <p class="lead">アンケートは随時募集しています。あとからでも、何度でもどうぞ。</p>
+  <div class="livebar"><button class="btn" data-open="https://smanato.github.io/oyako-learning-atelier/survey/">アンケートを開く</button></div>
+  <div class="spacer"></div>
+  <p class="note">今週のうちに、1枚だけやってみてください。1枚やれば、あとは同じことのくり返しです。</p>
+  <aside hidden>アンケートのURLをZoomのチャットにも貼る。
+
+次にやりたいこととして挙がっているもの（エクセルの自動化／同じデザインで教材を作り続ける／AIと個人情報・お金）も、聞かれたら紹介する。</aside>
+</section>
+
+</div><!-- /stage -->
+
+<div class="hud">
+  <button data-go="-1">← もどる</button>
+  <span class="cnt" id="cnt">1 / 14</span>
+  <button id="bToc">目次</button>
+  <span style="opacity:.55">画面をクリックで次へ</span>
+</div>
+
+<div class="toc" id="toc"><h3>目次（クリックでそのページへ）</h3><ol id="tocList"></ol></div>
+<div class="notes" id="notes"><span class="cap">話すこと（この画面は画面共有にも映ります）</span><div id="notesBody"></div></div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var cnt = document.getElementById('cnt');
+  var prog = document.getElementById('prog');
+  var notes = document.getElementById('notes');
+  var notesBody = document.getElementById('notesBody');
+  var toc = document.getElementById('toc');
+
+  function fit(){
+    var k = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    document.documentElement.style.setProperty('--k', k);
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, x){ s.classList.toggle('on', x === i); });
+    cnt.textContent = (i + 1) + ' / ' + slides.length;
+    prog.style.width = ((i + 1) / slides.length * 100) + '%';
+    var a = slides[i].querySelector('aside');
+    notesBody.textContent = a ? a.textContent.trim() : '（このページのメモはありません）';
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { show(i + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(i - 1); e.preventDefault(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('on');
+    else if (e.key === 'o' || e.key === 'O') toc.classList.toggle('on');
+    else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('clean');
+    else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+    else if (e.key === 'Escape') { notes.classList.remove('on'); toc.classList.remove('on'); }
+  });
+
+  document.addEventListener('click', function(e){
+    if (e.target.closest('button') || e.target.closest('.live') || e.target.closest('.toc') || e.target.closest('.notes')) return;
+    var mid = window.innerWidth / 2;
+    show(e.clientX < mid ? i - 1 : i + 1);
+  });
+
+  var tx = null;
+  document.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 60) show(dx < 0 ? i + 1 : i - 1);
+    tx = null;
+  }, {passive:true});
+
+  document.querySelector('.hud').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.go) show(i + Number(b.dataset.go));
+    if (b.id === 'bToc') toc.classList.toggle('on');
+  });
+
+  var list = document.getElementById('tocList');
+  slides.forEach(function(s, x){
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.textContent = s.dataset.t || ('ページ ' + (x + 1));
+    a.addEventListener('click', function(){ toc.classList.remove('on'); show(x); });
+    li.appendChild(a); list.appendChild(li);
+  });
+
+  // プロンプトのコピー
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy]'); if (!b) return;
+    var pre = b.closest('.promptbox').querySelector('pre');
+    var done = function(){ var t = b.textContent; b.textContent = 'コピーしました'; setTimeout(function(){ b.textContent = t; }, 1600); };
+    function fallback(){
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { document.execCommand('copy'); done(); } catch (err) { b.textContent = '選んでCtrl+C'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(done, fallback);
+    else fallback();
+  });
+
+  // 手を動かす時間のタイマー
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-min]'); if (!b) return;
+    var out = b.closest('.timer').querySelector('.clock');
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    if (b.tid) { clearInterval(b.tid); b.tid = null; b.textContent = b.dataset.label; out.textContent = ''; return; }
+    var end = Date.now() + Number(b.dataset.min) * 60000;
+    b.textContent = 'やめる';
+    function tick(){
+      var left = Math.max(0, Math.round((end - Date.now()) / 1000));
+      var s = String(left % 60); if (s.length < 2) s = '0' + s;
+      out.textContent = Math.floor(left / 60) + ':' + s;
+      if (left === 0) { clearInterval(b.tid); b.tid = null; b.textContent = b.dataset.label; out.textContent = 'おわり！'; }
+    }
+    tick(); b.tid = setInterval(tick, 500);
+  });
+
+  // 実物を出す
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-load]');
+    if (b) {
+      var box = b.closest('.live');
+      if (!box.classList.contains('ready')) {
+        var f = document.createElement('iframe');
+        f.src = box.dataset.src;
+        box.appendChild(f);
+        box.classList.add('ready');
+      }
+      return;
+    }
+    var o = e.target.closest('[data-open]');
+    if (o) window.open(o.dataset.open, '_blank', 'noopener');
+  });
+
+  var h = Number(location.hash.replace('#', ''));
+  show(h > 0 ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>
