@@ -95,6 +95,7 @@ mark{background:var(--sun-soft);color:var(--ink-deep);padding:0 .15em;border-rad
 .work li::before{content:"";position:absolute;left:0;top:.6em;width:13px;height:13px;border-radius:50%;background:var(--sun)}
 .hint{font-size:18px;color:var(--muted);line-height:1.6}
 .timer{display:flex;align-items:center;gap:16px;margin-top:auto}
+.later{font-size:19px;color:#8a6a12;font-weight:700;line-height:1.6;margin-top:auto;padding-top:14px;border-top:1px dashed #ecd9a4}
 .clock{font-family:var(--display);font-size:38px;font-weight:700;color:var(--coral);min-width:130px}
 
 /* 実物 */
@@ -221,7 +222,7 @@ body.clean .hud,body.clean .prog{display:none}
     <div class="step"><div class="num">5</div><p class="t">印刷できる形にして終わり</p></div>
   </div>
   <div class="spacer"></div>
-  <p class="note">中学の定期テストを主役にしますが、同じ手順を小学生のプリントでもお見せします。<br>2・3・4 のあとは、それぞれ手を動かす時間（5分・7分・8分）です。手元に紙を1枚ご用意ください。</p>
+  <p class="note">中学の定期テストを主役にしますが、同じ手順を小学生のプリントでもお見せします。<br>2・3・4 は、実際の画面でそのままやってお見せします。見ているだけで大丈夫です。</p>
   <aside hidden>LINEに書いた5行そのまま。「お知らせしたとおりの順番でやります」と言う。
 
 紙を取りに行く人がいるので、ここで少し間を置く。</aside>
@@ -280,21 +281,20 @@ body.clean .hud,body.clean .prog{display:none}
 ④ 最後に「この範囲で問われていること」を5つにまとめてください</pre>
     </div>
     <div class="work">
-      <h3>やってみましょう（5分）</h3>
+      <h3>画面でやります。ここを見てください</h3>
       <ul>
-        <li>紙を1枚えらんで、<b>真上から</b>撮る</li>
-        <li>写真を貼って、左の文を送る</li>
+        <li>紙は<b>真上から</b>・1枚ずつ撮ります</li>
+        <li>写真を貼って、左の文を送ります</li>
         <li>できたら<b>先頭の3行</b>を見る。写真のとおりですか</li>
         <li><b>「？」は残っていますか</b>（残っていたら正解です）</li>
       </ul>
       <p class="hint">写真は1枚ずつ。まとめて渡すと混ざります。<br>「想像で埋めない」がないと、それらしい嘘が混じります。</p>
-      <div class="timer"><button class="btn" data-min="5">5分はかる</button><span class="clock"></span></div>
+      <p class="later">このあと、お手元の紙1枚で同じことができます。</p>
     </div>
   </div>
   <aside hidden>まず自分の画面で実演（中学のプリント → 小学生のプリントに差し替え）。
-そのあとタイマーを押して、全員で5分。自分も一緒にやる。
-
-終わったら2〜3人に聞く。うまくいかなかった画面がいちばん勉強になる。</aside>
+手を止めさせない。見てもらうだけでよい、と最初に言う。
+「あとでご自分の紙でできます」と伝えて、次へ進む。</aside>
 </section>
 
 <!-- 8 -->
@@ -315,15 +315,15 @@ body.clean .hud,body.clean .prog{display:none}
 ・【中学2年生】が読める言葉で。むずかしい言葉には（）で言いかえを付ける</pre>
     </div>
     <div class="work">
-      <h3>やってみましょう（7分）</h3>
+      <h3>画面でやります。ここを見てください</h3>
       <ul>
-        <li>新しいノートを作って、<b>さっきの書き出しを貼る</b></li>
-        <li>左の文を送る。【　】は自分の学年・単元に</li>
+        <li>新しいノートに、<b>さっきの書き出しを貼ります</b></li>
+        <li>左の文を送ります。【　】はお子さんの学年・単元に</li>
         <li>できたら<b>3ページに分かれているか</b>を見る</li>
         <li><b>「資料にありません」</b>と書かれた項目はありますか</li>
       </ul>
       <p class="hint">音声解説はパソコンでは作れて、スマホのアプリでは作れないことがあります。<b>あなたの操作のせいではありません。</b></p>
-      <div class="timer"><button class="btn" data-min="7">7分はかる</button><span class="clock"></span></div>
+      <p class="later">このあと、さっきの書き出しで同じことができます。</p>
     </div>
   </div>
   <aside hidden>資料の入れ方（＋ → テキストを貼り付け）で止まる人が多い。そこだけゆっくり見せる。
@@ -350,15 +350,15 @@ body.clean .hud,body.clean .prog{display:none}
 を確認し、直したところを「直した点」として教えてください。</pre>
     </div>
     <div class="work">
-      <h3>やってみましょう（8分）</h3>
+      <h3>画面でやります。ここを見てください</h3>
       <ul>
-        <li>さっきのノートと<b>同じところで</b>、左の文を送る</li>
-        <li>10問が出たら、<b>最後まで待つ</b></li>
+        <li>さっきのノートと<b>同じところで</b>、左の文を送ります</li>
+        <li>10問が出たら、<b>最後まで待ちます</b></li>
         <li>1問ずつ<b>「どの資料から作ったか」</b>が書いてありますか</li>
         <li><b>「直した点」が出るまで待つ</b></li>
       </ul>
       <p class="hint">出なかったら「自分で確認してください」ともう一度送ります。<br>むずかしい2問がまだ早ければ「2問は外して」で作り直せます。</p>
-      <div class="timer"><button class="btn" data-min="8">8分はかる</button><span class="clock"></span></div>
+      <p class="later">このあと、ご自分のノートで同じことができます。</p>
     </div>
   </div>
   <aside hidden>待ち時間が出るので、その間にチャットの質問を拾う。
