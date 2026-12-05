@@ -1001,12 +1001,51 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
   window.addEventListener('resize', fit);
   fit();
 
+  var noMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function countUp(el, to, ms, delay){
+    var from = 0, t0 = 0;
+    var suffix = /%/.test(el.textContent) ? '%' : '';
+    el.textContent = '0' + suffix;
+    setTimeout(function(){
+      function step(t){
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / ms);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(from + (to - from) * e) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }, delay);
+  }
+
+  function growBars(slide){
+    var bars = slide.querySelectorAll('.bar');
+    Array.prototype.forEach.call(bars, function(bar, n){
+      var fil = bar.querySelector('.fil');
+      var pct = bar.querySelector('.pct');
+      if (!fil) return;
+      var target = fil.getAttribute('data-w') || fil.style.width;
+      if (!target) return;
+      fil.setAttribute('data-w', target);
+      if (noMotion) { fil.style.width = target; return; }
+      var ms = 1050, delay = 260 + n * 190;
+      fil.style.transition = 'none';
+      fil.style.width = '0%';
+      void fil.offsetWidth;
+      fil.style.transition = 'width ' + ms + 'ms cubic-bezier(.2,.8,.25,1) ' + delay + 'ms';
+      fil.style.width = target;
+      if (pct) countUp(pct, parseFloat(target) || 0, ms, delay);
+    });
+  }
+
   function show(n){
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach(function(s, x){ s.classList.toggle('on', x === i); });
     psheet.classList.remove('on');
     cnt.textContent = (i + 1) + ' / ' + slides.length;
     prog.style.width = ((i + 1) / slides.length * 100) + '%';
+    growBars(slides[i]);
     var pops = slides[i].querySelectorAll('.pop');
     Array.prototype.forEach.call(pops, function(el, n){
       el.style.animation = 'none';
