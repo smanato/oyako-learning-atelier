@@ -75,7 +75,7 @@
 <main>
   <h1>セミナーアンケート</h1>
   <p class="lead">スマホで1分ほどで終わります。答えたいところだけで大丈夫です。<br>いただいた内容で、次の回の中身を決めます。</p>
-  <p class="deadline">📅 〆切：2026年12月1日（火）まで</p>
+  <p class="deadline">📮 随時募集しています。いつでもどうぞ。</p>
 
   <form id="form">
     <div class="panel">
@@ -151,7 +151,7 @@
 
     <div class="hp"><label>ここは空のままにしてください<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
 
-    <p class="deadline near-send">📅 〆切：2026年12月1日（火）まで</p>
+    <p class="deadline near-send">📮 随時募集しています。いつでもどうぞ。</p>
     <button type="submit" class="btn" id="send">送信する</button>
     <p class="msg" id="msg"></p>
   </form>
@@ -178,9 +178,9 @@
   var MAX_TOPICS = 3;
   var $ = function(id){ return document.getElementById(id); };
 
-  // 〆切。12月1日のうちは受け付けて、2日になったら受付終了の画面にする
-  var CLOSE_AT = new Date("2026-12-02T00:00:00+09:00").getTime();
-  function closed(){ return Date.now() >= CLOSE_AT; }
+  // 随時募集。閉じたいときは CLOSE_AT に日時を入れる（null なら、ずっと受付中）
+  var CLOSE_AT = null;
+  function closed(){ return CLOSE_AT !== null && Date.now() >= CLOSE_AT; }
   if (closed()) {
     $("form").classList.add("hidden");
     $("closed").classList.remove("hidden");
