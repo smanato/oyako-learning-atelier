@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>進行台本｜12月6日のセミナー</title>
+<style>
+:root{
+  --bg:#efeee8; --paper:#fbfaf6; --ink:#24302a; --ink-deep:#16211c; --muted:#6c7a73;
+  --line:#ddd9cf; --sage:#4a7c68; --sage-soft:#e8f0ea; --coral:#c2614f; --coral-soft:#fbeae5;
+  --sun:#b8891f; --sun-soft:#fbf1dc; --sky:#3f6f8f; --sky-soft:#e6eff5;
+  --display:"Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+  font-size:18px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 120px}
+
+/* 上のバー */
+.bar{position:sticky;top:0;z-index:50;background:rgba(239,238,232,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:900px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar b{font-family:var(--display);font-size:19px;color:var(--ink-deep);margin-right:auto}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:7px 15px;font-size:14px;text-decoration:none;cursor:pointer;font-family:var(--body)}
+.btn:hover{border-color:var(--sage);color:var(--sage)}
+.btn.go{background:var(--sage);border-color:var(--sage);color:#fff}
+.btn.go:hover{opacity:.88;color:#fff}
+
+/* 目次 */
+#toc{display:none;border-bottom:1px solid var(--line);background:var(--paper)}
+#toc.on{display:block}
+#toc .in{max-width:900px;margin:0 auto;padding:14px 20px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px}
+#toc a{color:var(--ink);text-decoration:none;font-size:15px;padding:3px 0;display:block}
+#toc a:hover{color:var(--sage)}
+#toc a i{font-style:normal;color:var(--muted);font-size:13px;margin-right:7px}
+
+h1{font-family:var(--display);font-size:34px;line-height:1.35;margin:34px 0 6px;color:var(--ink-deep)}
+.sub{color:var(--muted);font-size:16px;margin:0 0 4px}
+h2{font-family:var(--display);font-size:26px;line-height:1.4;margin:52px 0 14px;
+  padding-bottom:9px;border-bottom:2px solid var(--line);color:var(--ink-deep)}
+h3{font-size:20px;margin:30px 0 10px;color:var(--ink-deep)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:1.4em}
+li{margin:0 0 7px}
+b,strong{color:var(--ink-deep)}
+
+/* ブロック */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 18px}
+.card.now{border-color:var(--sage);box-shadow:0 6px 22px rgba(74,124,104,.1)}
+.say{background:var(--sage-soft);border-left:5px solid var(--sage);border-radius:0 12px 12px 0;
+  padding:14px 20px;margin:0 0 14px;font-size:19px;line-height:1.9;color:var(--ink-deep)}
+.say p{margin:0 0 9px}
+.say p:last-child{margin:0}
+.say::before{content:"話す";display:block;font-size:12px;letter-spacing:.14em;color:var(--sage);margin-bottom:5px}
+.warn{background:var(--coral-soft);border-left:5px solid var(--coral);border-radius:0 12px 12px 0;
+  padding:12px 20px;margin:0 0 14px;color:#7e3527}
+.warn p{margin:0 0 7px}
+.warn p:last-child{margin:0}
+.tip{background:var(--sun-soft);border-left:5px solid var(--sun);border-radius:0 12px 12px 0;
+  padding:12px 20px;margin:0 0 14px;color:#6b4f12}
+.tip p:last-child{margin:0}
+.ops{counter-reset:op;margin:0 0 14px;padding:0;list-style:none}
+.ops li{counter-increment:op;position:relative;padding-left:40px;margin:0 0 9px}
+.ops li::before{content:counter(op);position:absolute;left:0;top:2px;width:26px;height:26px;
+  border-radius:50%;background:var(--sky-soft);color:var(--sky);font-size:14px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+
+/* 見出しの時刻・スライド番号 */
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.time{font-family:var(--display);font-size:25px;color:var(--sage);letter-spacing:.02em}
+.len{font-size:14px;color:var(--muted)}
+.ttl{font-family:var(--display);font-size:24px;color:var(--ink-deep);line-height:1.35}
+.sl{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 9px;
+  border-radius:999px;background:var(--ink-deep);color:#fff;font-size:15px;text-decoration:none}
+.sl:hover{background:var(--sage);color:#fff}
+.demo{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;
+  padding:2px 12px;font-size:13px;letter-spacing:.06em}
+
+/* 表 */
+table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f3f1ea;font-size:14px;color:var(--muted);font-weight:600}
+td.t{white-space:nowrap;font-family:var(--display);color:var(--sage);font-size:17px}
+
+.pill{display:inline-block;background:#eceae2;border-radius:6px;padding:1px 8px;font-size:15px}
+hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+a{color:var(--sage)}
+.top{position:fixed;right:18px;bottom:18px;z-index:40}
+
+@media (max-width:620px){
+  body{font-size:17px}
+  h1{font-size:27px} h2{font-size:22px} .ttl{font-size:20px} .time{font-size:21px}
+  .card{padding:16px 16px} .say{font-size:18px;padding:12px 15px}
+}
+@media print{
+  .bar,#toc,.top{display:none!important}
+  body{background:#fff;font-size:12px}
+  .card,.say,.warn,.tip{break-inside:avoid}
+  h2{break-before:page}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="in">
+  <b>進行台本｜12月6日（日）21:30</b>
+  <button class="btn" id="tocBtn">目次</button>
+  <a class="btn go" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/" target="_blank" rel="noopener">スライドを開く</a>
+</div></div>
+<nav id="toc"><div class="in">
+  <a href="#prep"><i>準備</i>画面の持ち方・開くタブ</a>
+  <a href="#flow"><i>表</i>流れ（時間割）</a>
+  <a href="#s1"><i>21:30</i>1　はじまり</a>
+  <a href="#s2"><i>21:31</i>2　アンケートの結果</a>
+  <a href="#s3"><i>21:33</i>3　今日やること</a>
+  <a href="#s4"><i>21:35</i>4-6　スペースって？／今回やったこと／実物</a>
+  <a href="#s7"><i>21:40</i>7　AIは使うたびにお金がかかる</a>
+  <a href="#s8"><i>21:43</i>8　① 頼み方</a>
+  <a href="#s9"><i>21:46</i>9　② 写真1枚から</a>
+  <a href="#s10"><i>21:50</i>10　実演A・その場で作る</a>
+  <a href="#s11"><i>21:55</i>11-12　実演B・できたスペース</a>
+  <a href="#s13"><i>22:04</i>13　どこまでAIにやらせるか</a>
+  <a href="#s14"><i>22:06</i>14　④ 想定問題</a>
+  <a href="#s15"><i>22:10</i>15　実演C・ノートを直す（山場）</a>
+  <a href="#s16"><i>22:13</i>16　⑤ 印刷</a>
+  <a href="#s17"><i>22:15</i>17　毎週の漢字</a>
+  <a href="#s18"><i>22:18</i>18-19　Notebook／どっちを使う？</a>
+  <a href="#s20"><i>22:21</i>20-21　おまけ／おぼえて帰ること</a>
+  <a href="#qa"><i>22:23</i>質問</a>
+  <a href="#s22"><i>22:28</i>22-23　お渡しするもの・終わり</a>
+  <a href="#memo"><i>メモ</i>渡し方・アンケート・終わったあと・Zoom</a>
+</div></nav>
+
+<div class="wrap">
+
+<h1>今月のセミナー　進行台本</h1>
+<p class="sub">2026年12月6日（日）21:30〜22:30／Zoom・録画あり／スライド <b>23枚</b></p>
+<p class="sub">🔴 12月5日から1日延期（お子さんと寝落ち。参加者にはお詫びずみ）</p>
+
+<div class="card now">
+  <h3 style="margin-top:0">当日のゴール</h3>
+  <p>参加した人が、帰ったあと自分で「<b>写真 → 復習ノート → 想定問題 → 印刷</b>」まで回せる。</p>
+  <p style="margin:0">アーカイブで見る人（アンケートでは50%）にも分かるよう、<b>画面でやっていることは必ず声に出す</b>。</p>
+</div>
+
+<div class="warn">
+  <p><b>今日の道具は Muse ひとつだけ。</b>ChatGPT などに行ったり来たりしません（最後の Notebook だけ例外で、そこは「おまけ」と言ってから入る）。</p>
+</div>
+
+<h2 id="prep">画面の持ち方（これだけ先に決めておく）</h2>
+<p><b>Chromeのウィンドウを1つだけ共有して、あとはタブを切りかえる。</b>共有の切りかえは事故のもと。</p>
+<ol>
+  <li><b>スライド</b>　<a href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/" target="_blank" rel="noopener">seminar/2026-12-05</a></li>
+  <li><b>Muse</b>　<a href="https://muse.ai" target="_blank" rel="noopener">muse.ai</a> →「わが子専用 復習ノート」を開いた状態　<span class="pill">今日の主役</span></li>
+  <li><b>Muse（もう1枚）</b>　新しいスペースを作る実演用に、まっさらな状態で</li>
+  <li><b>Gemini Notebook</b>（漢字の資料を入れたノートブック・生成ずみ。最後に2分だけ）</li>
+  <li>予備（アンケート結果ページ）</li>
+</ol>
+<div class="warn">
+  <p><b>N の「話すこと」は画面共有にも映る。</b>見たら必ず閉じてから共有に戻る。<b>この台本は別のウィンドウ（スマホ・タブレット）で開いておくのが安全です。</b></p>
+  <p><b>Muse を出す前に、子どもの名前・手書きの答案・点数が映っていないか見る。</b></p>
+  <p>高1の紙は、<b>先生の名前の行を隠してから</b>出す。</p>
+</div>
+<ul>
+  <li>スライドは <b>F</b> で全画面。タブに戻るときは <b>Esc</b> → タブ切りかえ</li>
+  <li><b>2枚目は、クリックで吹き出しが1つずつ出ます</b>（左 → 右 → 次のページ）。話に合わせて押す</li>
+  <li>スライドのコピーボタンは参加者は押せない（画面共有なので）。<b>必ず Zoom のチャットに貼る</b></li>
+</ul>
+
+<h2 id="flow">流れ</h2>
+<table>
+<tr><th>時刻</th><th>内容</th><th>スライド</th><th></th></tr>
+<tr><td class="t">21:30</td><td>はじまり・今日のゴール</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#1" target="_blank">1</a></td><td>1分</td></tr>
+<tr><td class="t">21:31</td><td>アンケートの結果 →「3つは同じ話」</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#2" target="_blank">2</a></td><td>2分・<span class="demo">実演0</span></td></tr>
+<tr><td class="t">21:33</td><td>今日やること（5つの順番）</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#3" target="_blank">3</a></td><td>2分</td></tr>
+<tr><td class="t">21:35</td><td>スペースって？／今回やったこと／実物</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#4" target="_blank">4</a>–<a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#6" target="_blank">6</a></td><td>5分</td></tr>
+<tr><td class="t">21:40</td><td><b>AIは使うたびにお金がかかる</b></td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#7" target="_blank">7</a></td><td>3分・学びの話</td></tr>
+<tr><td class="t">21:43</td><td>① 頼み方 ── ふつうに話しかけるだけ</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#8" target="_blank">8</a></td><td>3分</td></tr>
+<tr><td class="t">21:46</td><td>② 写真1枚から、ノートになるまで</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#9" target="_blank">9</a></td><td>4分・頼み文を配る</td></tr>
+<tr><td class="t">21:50</td><td><b>ここから、実際に作ってみます</b></td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#10" target="_blank">10</a></td><td>5分・<span class="demo">実演A</span></td></tr>
+<tr><td class="t">21:55</td><td>③ できたスペースを見せる（小2・高1）</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#11" target="_blank">11</a>–<a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#12" target="_blank">12</a></td><td>9分・<span class="demo">実演B</span></td></tr>
+<tr><td class="t">22:04</td><td><b>どこまでAIにやらせるか</b></td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#13" target="_blank">13</a></td><td>2分・今日の芯</td></tr>
+<tr><td class="t">22:06</td><td>④ 想定問題（もう入っている）</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#14" target="_blank">14</a></td><td>4分</td></tr>
+<tr><td class="t">22:10</td><td><b>ノートを直す ── 自分の目で確かめる</b></td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#15" target="_blank">15</a></td><td>3分・<span class="demo">実演C</span>（山場）</td></tr>
+<tr><td class="t">22:13</td><td>⑤ 印刷できる形にして終わり</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#16" target="_blank">16</a></td><td>2分・<span class="demo">実演D</span></td></tr>
+<tr><td class="t">22:15</td><td>小学生なら（毎週の漢字）</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#17" target="_blank">17</a></td><td>3分・<span class="demo">実演E</span></td></tr>
+<tr><td class="t">22:18</td><td>Gemini Notebook／どっちを使う？</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#18" target="_blank">18</a>–<a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#19" target="_blank">19</a></td><td>3分・<span class="demo">実演F</span></td></tr>
+<tr><td class="t">22:21</td><td>おまけ／今日おぼえて帰ること</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#20" target="_blank">20</a>–<a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#21" target="_blank">21</a></td><td>2分</td></tr>
+<tr><td class="t">22:23</td><td>質問</td><td>—</td><td>5分</td></tr>
+<tr><td class="t">22:28</td><td>お渡しするもの・終わり</td><td><a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#22" target="_blank">22</a>–<a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#23" target="_blank">23</a></td><td>2分</td></tr>
+</table>
+<div class="tip">
+  <p><b>手を動かす時間は取らない。</b>そのかわり全部こちらの画面でやって見せる。各実演の終わりに一度だけ「<b>あとで、ご自分の紙で同じことができます</b>」と言う。</p>
+  <p><b>遅れたら削る順</b>＝おまけ(20) → Notebook(18) → 漢字アプリ(17) → 実演A・その場で作る(10)。<br>
+  <b>7・13・15・21 は削らない</b>（今日の「学び」の部分）。</p>
+  <p>名前が変わった話（NotebookLM → Gemini Notebook）は<b>しない</b>。前の回でやっている。</p>
+</div>
+
+<hr>
+
+<h2 id="s1">21:30　はじまり <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#1" target="_blank">1</a></h2>
+<div class="warn"><p>録画が始まっているか、画面共有が見えているかを<b>確かめてから</b>始める。</p></div>
+<div class="say">
+  <p>「今日は、家にある紙を、わが子用の教材に変えます。プリントでも、ノートでも、返ってきたテストでもかまいません」</p>
+  <p>「<b>メモは取らなくて大丈夫です。</b>使う文は、全部チャットに貼ります」</p>
+</div>
+
+<h2 id="s2">21:31　アンケートの結果 <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#2" target="_blank">2</a> <span class="demo">実演0・30秒</span></h2>
+<div class="say">
+  <p>「いちばん多かったのがこれ、次がこれ。……実はこの3つ、<b>ぜんぶ同じ話</b>でした」</p>
+  <p>「手元にある紙を、AIに読ませて、わが子用に作り直す。<b>入口が違うだけ</b>です。だから今日は、まるごと1本でやります」</p>
+</div>
+<ul>
+  <li><b>ここでクリック</b>（1回目）→ 左の吹き出し「プロンプトの書き方が分からない」</li>
+  <li><b>もう1回クリック</b>→ 右の吹き出し「暴走されそうで、頼み方がこわい」</li>
+</ul>
+<div class="say"><p>「困っていることは、この2つがいちばん多かったです。<b>なので、テーマより先に“頼み方”から始めます</b>」</p></div>
+<div class="tip"><p>結果ページを開いて、<b>名前が出ていないこと</b>・自由記述も載せていることを見せる（30秒）。長居しない。ここは入口。</p></div>
+
+<h2 id="s3">21:33　今日やること <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#3" target="_blank">3</a></h2>
+<div class="say">
+  <p>「お知らせしたとおりの順番でやります。<b>1 頼み方 → 2 写真1枚から → 3 復習ノート → 4 想定問題 → 5 印刷</b>」</p>
+  <p>「<b>今日の道具は1つだけ。Muse（ミューズ）の『スペース』です。</b>アプリを行ったり来たりしません」</p>
+  <p>「2・3・4・5 は実際の画面でそのままやります。<b>見ているだけで大丈夫です</b>」</p>
+</div>
+<div class="tip"><p>この5つの絵は、このあと右上にずっと出ている。<b>迷ったらここに戻る</b>、と伝えておく。（下をミューが歩いています。和ませる用）</p></div>
+
+<h2 id="s4">21:35　スペースって？／今回やったこと／実物 <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#4" target="_blank">4</a> <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#5" target="_blank">5</a> <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#6" target="_blank">6</a></h2>
+<h3>4　Muse の「スペース」って？（2分）</h3>
+<div class="say">
+  <p>「Muse はご存じの方も多いと思います。今日使うのは、その中の<b>『スペース』</b>という機能です」</p>
+  <p>「<b>チャットだと、毎回おなじことを打ちますよね。</b>あれが要らなくなります。話しかけて作っておくと、<b>自分専用の画面</b>になって、次からはボタンを押すだけです」</p>
+</div>
+<h3>5　今回やったこと（2分）</h3>
+<div class="say"><p>「今回は、その<b>スペースで『わが子専用の復習ノート』を作ってみました</b>。これが今日の中身です」</p></div>
+<h3>6　これが、できた画面です（1分）</h3>
+<div class="tip"><p>ここは「へえ」と思ってもらうだけのページ。細かい説明はしない。左から順に「入れるところ」「できたノート」「問題」と指で追う。</p></div>
+<div class="say">
+  <p>「文字を打って作ったのは、<b>この画面そのもの</b>です。あとはボタンだけ」</p>
+  <p>「<b>このあと、実物を動かしてお見せします</b>」</p>
+</div>
+
+<h2 id="s7">21:40　AIは使うたびにお金がかかる <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#7" target="_blank">7</a></h2>
+<div class="tip"><p><b>勉強会としての学びのパート。</b>手が動かせない人にも持って帰ってもらう。売り込みにしない。絵（左右の図）を指しながら。</p></div>
+<div class="say">
+  <p>「ここで少しだけ、しくみの話をします。<b>AIは、使うたびにお金がかかります。</b>」</p>
+  <p>「無料に見えるものも、どこかで誰かが払っています。だから『ずっと無料・登録なし』で配れるものには、<b>たいてい中にAIがいません</b>。逆に、中にAIが入っているものが月額なのは、そういう理由です」</p>
+  <p>「じゃあ、鍵をアプリの中に入れておけば？ ──  <b>公開しているページの鍵は、誰にでも取り出せます。</b>他の人に使われて、作った側に請求が来ます」</p>
+</div>
+<p><b>ここで右側を指して</b></p>
+<div class="say">
+  <p>「でも、<b>自分のアカウントの中に作る</b>なら、話がちがいます。もう持っているものを、自分の形にするだけ。追加のお金はかかりません」</p>
+  <p>「<b>だから、わが子専用の復習ノートは『自分のところ』に作ります。</b>人に渡せないのは、そのうらがえしです」</p>
+</div>
+<div class="warn"><p>のちほど出てくる<b>漢字の紙のアプリは、この左側（AIなし）</b>。だから登録も契約も要らない。<b>17枚目でそこを回収する。</b></p></div>
+
+<h2 id="s8">21:43　① 頼み方 ── ふつうに話しかけるだけ <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#8" target="_blank">8</a></h2>
+<div class="tip"><p>いちばんのつかみ。<b>正直に言う。</b></p></div>
+<div class="say">
+  <p>「お知らせには『頼み方の型』と書きましたが、白状すると、<b>わたし自身そんな書き方していません</b>。ふつうに、人に話すみたいに頼んでいます。それで通じます」</p>
+  <p>（吹き出しを読む）「学校のプリントを写真で入れたら、要点と復習問題を作ってくれるものを作りたいんだけど。──  これだけです」</p>
+  <p>「ただ、<b>これだけ言うと変わります</b>。3つあります」</p>
+</div>
+<ul>
+  <li><b>材料を渡す</b>　写真は真上から1枚ずつ（手ぶらで聞くと、作り話が混じります）</li>
+  <li><b>？ のままでいい</b>　「読めないところは ? のままにして」（埋めさせないと、嘘が止まります）</li>
+  <li><b>ちがったら</b>　「そうじゃなくて、◯◯にして」（言い直せます。何度でも）</li>
+</ul>
+<div class="say"><p>「<b>暴走しても、こわれません。言い直せば、やり直せます。</b>アンケートにあった心配は、ここで消えると思います」</p></div>
+
+<h2 id="s9">21:46　② 写真1枚から、ノートになるまで <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#9" target="_blank">9</a></h2>
+<p><b>左のカード（最初の1回だけ）を指して</b></p>
+<div class="say">
+  <p>「作るのは、<b>最初の1回だけ</b>です。うまい言い回しは要りません。<b>ほしいものを箇条書きで並べて送るだけ</b>です」</p>
+</div>
+<div class="warn"><p><b>ボタンでコピー → Zoom のチャットに貼る。</b>配布用は <span class="pill">配布_スペースを作る頼み文.txt</span></p></div>
+<p><b>ここが「AIを学ぶ」パート。頼み文の後半を見せながら。</b></p>
+<div class="say">
+  <p>「下のほうに、見慣れないことが書いてあります。『<b>長くなってもエラーにしない</b>』『<b>失敗したら1回だけやり直す</b>』『<b>大きい画像は縮めてから送る</b>』『<b>重い紙を何枚も送っても落ちない</b>』」</p>
+  <p>「これ、作りたいものの話じゃないですよね。<b>止まらないようにするための指定</b>です。最初はこれを書いていなくて、スキャンした紙を何枚も入れたときに止まりました」</p>
+  <p>「<b>印刷のところも同じです。</b>最初は印刷できませんでした。『アプリの中だと、ふつうの印刷が動かない』と分かったので、<b>PDFにして共有から出す</b>、と書き足しました」</p>
+  <p>「つまり、<b>うまくいかなかったことを、そのまま頼み文に足していく。</b>今日いちばん持って帰ってほしいのは、ここです」</p>
+</div>
+<p><b>右のカード（毎週やること）を 1〜4 と指で追う</b></p>
+<div class="say">
+  <p>「できてしまえば、毎週やるのはこの4つです。<b>写真を撮る → 入れる → ノートと問題ができる → 解いて「わかった／まだ」</b>」</p>
+  <p>「大事なのはここです。<b>写真を入れたあとは、一度も文章を打ちません。</b>打つのは最初の1回だけ。そこがこのやり方の楽なところです」</p>
+</div>
+
+<h2 id="s10">21:50　ここから、実際に作ってみます <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#10" target="_blank">10</a> <span class="demo">実演A・5分</span></h2>
+<div class="warn"><p><b>タブ3（まっさらな Muse）へ切りかえる。</b>「もう作ってあるんですが、<b>どうやって作ったのかを、いまここでやってみます</b>」と言ってから始める。</p></div>
+<ol class="ops">
+  <li><b>muse.ai</b> を開く（スマホでも、パソコンでも）</li>
+  <li><b>「スペースを作る」</b>を押す</li>
+  <li>さっきコピーした<b>頼み文を、そのまま貼って送る</b></li>
+  <li>出てきた画面を見て、<b>ちがうところを言って直す</b></li>
+</ol>
+<div class="say">
+  <p>「打ち込むのは、<b>3 の1回だけ</b>です。あとはボタンを押していくだけで、画面ができあがっていきます」</p>
+  <p>「一発で決めようとしなくて大丈夫。<b>ちがったら、言い直せばやり直せます。</b>わたしも、この画面を作るのに何回か言い直しています」</p>
+</div>
+<div class="tip"><p><b>待ち時間が出ます。</b>その間にチャットで聞く →「お手元にある、いちばん最近のプリントは何ですか？」</p></div>
+<div class="warn">
+  <p><b>Muse は18歳以上向け。</b>作った画面は、いまのところ人に渡せません（だから、子どもには<b>紙で</b>渡します）。ここで先に言っておく。</p>
+  <p><b>できあがらなくても粘らない。</b>2分待って形にならなかったら「<b>あとで続きを見せます</b>」と言って、すでに作ってある本物のスペース（タブ2）へ。</p>
+</div>
+
+<h2 id="s11">21:55　③ できたスペースを見せる <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#11" target="_blank">11</a> <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#12" target="_blank">12</a> <span class="demo">実演B・9分</span></h2>
+<p><b>タブ2（本物のスペース）へ。</b>ここが今日いちばん長い時間です。</p>
+
+<h3>① まず、トップを上から</h3>
+<div class="say"><p>「わたしが作ったものです。『わが子専用の復習ノート』」</p></div>
+<ul>
+  <li>「プリントを追加（写真・PDF）」が<b>入口</b></li>
+  <li>「今日のふくしゅう ○問」</li>
+  <li>教科のボタン／下にノートが並ぶ（進捗「わかった n/m問」）</li>
+</ul>
+
+<h3>② その場で1枚入れる（今日の目玉）</h3>
+<div class="say"><p>「いま撮った紙を、そのまま入れます」</p></div>
+<ol class="ops">
+  <li>「プリントを追加」→ 写真を選ぶ</li>
+  <li>待つ（30秒〜1分）<b>← この間にチャットを拾う</b></li>
+  <li>出てきたら ── 教科・タイトルが<b>自動で付いている</b>こと、<b>元の写真が残っている</b>ことを指す</li>
+</ol>
+
+<h3>③ 小2のノートを開く（ここがいちばん効く）</h3>
+<ul>
+  <li><b>大切な要点</b>を<b>声に出して読む</b></li>
+</ul>
+<div class="say"><p>「『2ページ目では3番と12番に×が見えます』──  <b>×が付いているところを見ています。</b>うらの注意書きも、合格点も読んでいます」</p></div>
+<ul>
+  <li>下へ → <b>復習問題16問</b>。1問ずつ「わかった」「まだ」</li>
+</ul>
+
+<h3>④ お子さんを切りかえて、高1の数学 <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#12" target="_blank">12</a></h3>
+<div class="say"><p>「<b>同じ画面</b>です。高校1年の数学を入れました」</p></div>
+<ul>
+  <li>要点 →「②は x³ と −x³ が打ち消し合う」「|3−π| は 3−π が負なのがポイント」</li>
+  <li><b>復習問題・答えも手順つき</b> →「ぜんぶ合っていました。<b>学年も教科も関係ありません</b>」</li>
+</ul>
+<div class="warn"><p>高1の紙は、<b>先生の名前の行を隠してから</b>出す。</p></div>
+
+<h3>⑤ トップに戻って</h3>
+<div class="say"><p>「『まだ』の問題が、次の日ここに集まります。<b>作って終わりにならない</b>のが、紙とちがうところです」</p></div>
+
+<h3>⑥ 聞かれる前に、先に2つ言う</h3>
+<ul>
+  <li><b>18歳以上</b>です。お子さんのアカウントは作れません。<b>親の画面で、お子さんごとに切りかえる</b>形になります</li>
+  <li><b>人に渡す「共有」はまだありません。</b>お子さんに渡すものは、このあとの⑤（印刷）で</li>
+</ul>
+
+<div class="warn">
+  <p><b>写真の取り込みが失敗したら、粘らない。</b>もう1回だけ押して、だめなら「重い紙だと、たまにこうなります」と言って、できているノートの説明へ。</p>
+  <p>「作成に失敗しました」と出たら、<b>押し直さずに一覧に戻る。</b>できていることがある。</p>
+</div>
+
+<h2 id="s13">22:04　どこまでAIにやらせるか <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#13" target="_blank">13</a></h2>
+<div class="tip"><p><b>AIと教育を学びに来ている人に、いちばん刺さるところ。</b>実演のあと、熱があるうちに。</p></div>
+<p><b>3つの箱を順に指して</b></p>
+<div class="say">
+  <p>「ここまで見ていただいて、『AIにやらせすぎでは』と思った方がいるかもしれません。<b>分けてあります</b>」</p>
+  <p>「<b>AIがやるのは</b>、読む・まとめる・問題を作る・印刷の形にする。──  <b>作業の部分です</b>」</p>
+  <p>「<b>子どもがやるのは</b>、解く・考える・『わかった／まだ』を自分で決める。──  <b>ここは代わってもらえません</b>」</p>
+  <p>「<b>親がやるのは</b>、合っているかを見る。1分です」</p>
+</div>
+<p><b>下の帯をそのまま読む（ここだけはゆっくり）</b></p>
+<div class="say">
+  <p>「<b>AIを使うと、子どもが考えなくなる ──  ではなく。考える時間を増やすために、作業のほうをAIに渡します。</b>」</p>
+  <p>「プリントを選ぶ、書き写す、丸つけをする。あれは<b>親の作業</b>であって、子どもの勉強ではないんですよね。そこを渡すと、机に向かう時間がそのまま残ります」</p>
+</div>
+<div class="tip"><p>聞かれたら →「<b>答えを先に見せない</b>のがコツです」</p></div>
+
+<h2 id="s14">22:06　④ 想定問題（もう入っている） <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#14" target="_blank">14</a></h2>
+<div class="say">
+  <p>「④の『想定問題』は、<b>ノートができた時点でもう入っています</b>。あらためて作らせる必要はありません」</p>
+  <p>「気に入らない問題があれば、ノートの下の<b>「問題を作り直す」</b>。何度でも作り直せます」</p>
+</div>
+<div class="warn"><p><b>むずかしさの設定はありません。</b>（12/6に実機で確認）「かんたん／ふつう／むずかしい」を選ぶ話は<b>しない</b>。</p></div>
+<div class="tip"><p>右に実物（復習問題16問）が出ています。<b>「わかった／まだ」で1問ずつ進む</b>ところを指す。</p></div>
+
+<h2 id="s15">22:10　ノートを直す ── 自分の目で確かめる <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#15" target="_blank">15</a> <span class="demo">実演C・3分（山場）</span></h2>
+<div class="tip"><p><b>今日の山場。ゆっくり読む。</b>アンケートの「内容が合っているか精査する方法も知りたい」への答えがここ。</p></div>
+<div class="say">
+  <p>「<b>AIは、自信満々に間違えます。</b>悪気なく、それらしい問題を作ります」</p>
+  <p>「そのまま受け取ると、プリントにない言葉や、合っていない答えに気づかないまま印刷することになります」</p>
+  <p>「でも、<b>ここには確かめる場所があります</b>」</p>
+</div>
+<p><b>タブ2（Muse）で実物を見せる</b></p>
+<ol class="ops">
+  <li>ノートを開く</li>
+  <li><b>「ノートを直す」</b>を押す</li>
+  <li><b>「プリントの書き起こし」を下までスクロールして見せる</b></li>
+</ol>
+<div class="say">
+  <p>「<b>AIが何を読んだのかが、ぜんぶ見えます。</b>ここを元の写真と見比べれば、嘘は見つかります」</p>
+  <p>「しかも、ちがっていたら<b>その場で直せます</b>。タイトルも、教科も、要点も、書き起こしも」</p>
+</div>
+<div class="tip"><p><b>生きた例</b>：教科が「<b>算数</b>」になっているのをその場で指して直す（中身は 数学I なのに）。「こういうところは、こうやって直します」</p></div>
+<p><b>スライドに戻って、しめの一文をゆっくり</b></p>
+<div class="say"><p>「<b>AIを信じるかどうかではなく、読み取った中身が見られるかどうかです。</b>」</p></div>
+
+<h2 id="s16">22:13　⑤ 印刷できる形にして終わり <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#16" target="_blank">16</a> <span class="demo">実演D・2分</span></h2>
+<div class="say"><p>「作った問題は、<b>このまま紙にできます</b>」</p></div>
+<ol class="ops">
+  <li>ノートを開いて <b>「問題を印刷」</b></li>
+  <li><b>答えの入れ方を3つから選ぶ</b>ところを見せる</li>
+  <li><b>「大切な要点も印刷する」</b>のチェックを見せる</li>
+  <li><b>「PDFを作って印刷」</b>を押す</li>
+  <li>出てきた紙に<b>なまえ・ひづけ・タイトル</b>が入っているのを指す</li>
+</ol>
+<div class="say">
+  <p>「<b>答えなし</b>（書く線つき）／<b>答えは問題の下</b>／<b>答えは最後のページ</b>。子どもに渡すなら最初のやつ、丸つけするなら最後のやつです」</p>
+  <p>「ここまでで、<b>写真1枚 → ノート → 問題 → 紙</b>がひとまわりしました」</p>
+  <p>「そして<b>解き終わった紙も、また写真に撮って取り込めます。</b>まちがえたところから、そのまま次の復習に回ります」</p>
+</div>
+<div class="warn"><p><b>印刷が出ない・固まったら、粘らない。</b>「ここは今日のおまけです」と言って、次（漢字アプリ）へ。</p></div>
+
+<h2 id="s17">22:15　小学生なら（毎週の漢字） <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#17" target="_blank">17</a> <span class="demo">実演E・3分</span></h2>
+<p><b>スライドの中のボタン</b>で動かす（タブを変えない）。</p>
+<ol class="ops">
+  <li><b>「学校の漢字を、そのまま入れる」に今週の字を貼る</b>（←ここがいちばん効く）</li>
+  <li><b>「例文の中で出す」にチェック</b> → 出しかたを「書く」「読み」「えらぶ」と変えて見せる</li>
+  <li>「問題を作る」→ 下に出る → <b>印刷</b>を押してA4のプレビューを見せる</li>
+  <li><b>ボタンでURLをコピーして、Zoomのチャットとオプチャに貼る</b></li>
+</ol>
+<div class="say">
+  <p>「うちの学校は、毎週6字ずつプリントが出ます。<b>その6字をそのまま貼るだけ</b>です。50問テストの範囲でも同じ」</p>
+  <p>「読みも、えらぶも、例文の中で出ます。<b>ただの漢字1字より、ずっと覚えます</b>」</p>
+  <p>「<b>AIの契約も、登録も要りません。</b>お子さんのタブレットからでも開けます。── さっきの『左側』の話ですね」</p>
+</div>
+<div class="tip"><p>聞かれたら「漢検の練習用ですか？」→ <b>ちがいます。学校のプリントの復習用です。</b>級は「どこまでの漢字か」の目安に置いてあるだけ。</p></div>
+
+<h2 id="s18">22:18　Gemini Notebook／どっちを使う？ <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#18" target="_blank">18</a> <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#19" target="_blank">19</a> <span class="demo">実演F・2分</span></h2>
+<div class="warn"><p><b>「おまけ」とはっきり言ってから入る。</b>Muse の話はもう終わっている。</p></div>
+<div class="say">
+  <p>「<b>今日の本題はここまでです。</b>ここからは、プリントがたまってきたとき用の話を2分だけ」</p>
+  <p>「<b>1枚のプリントには重すぎます。</b>たまってきたとき用です」</p>
+</div>
+<p><b>タブ4へ。</b>作ってあるノートブックを開いた状態から。</p>
+<ul>
+  <li>左に資料が並んでいるところ</li>
+  <li>出た答えの<b>数字のボタンをクリック</b> → <b>元の資料のその行が出る</b>ところを見せる</li>
+  <li>右の「クイズ」「レポート」が出来上がっているのを見せる（<b>その場では作らない</b>）</li>
+</ul>
+<div class="say">
+  <p>「<b>どこから書いたかが分かります。</b>ここが、ほかと違うところです」</p>
+  <p>（19枚目へ）「<b>解かせたいなら Muse、確かめたいなら Notebook。</b>両方を毎回使う必要はありません」</p>
+  <p>「アンケートで1位だった<b>進路調べ</b>は、こちら（Notebook）です。募集要項を入れて『締切はどこ？』と聞くと、原文に飛べます。それは、またの回で」</p>
+</div>
+
+<h2 id="s20">22:21　おまけ／今日おぼえて帰ること <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#20" target="_blank">20</a> <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#21" target="_blank">21</a></h2>
+<p>20枚目（Enhancer 4 Google）は<b>1分・遅れていたら飛ばす</b>。</p>
+<h3>21　今日おぼえて帰ること（1分・いちばん最後の学び）</h3>
+<p>5つを<b>1枚ずつ指しながら</b>、今日どこで出てきたかを言う。</p>
+<table>
+<tr><th></th><th>おぼえて帰ること</th><th>今日どこで出たか</th></tr>
+<tr><td>01</td><td>AIは、使うたびにお金がかかる</td><td>7枚目のしくみの話（絵の左右）</td></tr>
+<tr><td>02</td><td>AIは、自信満々に間違える</td><td>15枚目「ノートを直す」で書き起こしを見た</td></tr>
+<tr><td>03</td><td>読めないところは「？」のまま</td><td>8枚目の言い方の2つ目</td></tr>
+<tr><td>04</td><td>一言では出てこない</td><td>10枚目（その場でスペースを作った）</td></tr>
+<tr><td>05</td><td>道具は「次に何をしたいか」で選ぶ</td><td>19枚目の使い分け</td></tr>
+</table>
+<div class="say"><p>「<b>ぜんぶ、今日の画面の中で出てきたことです。</b>そして、この5つは<b>ほかのAIを使うときにも、そのまま効きます</b>」</p></div>
+
+<h2 id="qa">22:23　質問（5分）</h2>
+<div class="tip"><p>チャットを上から拾う。答えられないものは「<b>次の回で</b>」と言って、メモしておく。</p></div>
+
+<h2 id="s22">22:28　お渡しするもの・終わり <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#22" target="_blank">22</a> <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#23" target="_blank">23</a></h2>
+<div class="say">
+  <p>「会員サイトの『配布資料』と『使い方動画・アプリ』から開けます。今日チャットに貼った文は、<b>オプチャにも残しておきます</b>」</p>
+  <p>「<b>今週のうちに、1枚だけやってみてください。</b>1枚やれば、あとは同じことのくり返しです」</p>
+  <p>「聞きたいこと、作ってほしいものは、いつでも教えてください。アンケートは随時募集しています」</p>
+</div>
+<div class="tip"><p>アンケートのURLを<b>Zoomのチャットにも貼る</b>。</p></div>
+
+<hr>
+
+<h2 id="memo">メモ</h2>
+<h3>渡し方（決定ずみ）</h3>
+<ul>
+  <li>やる内容・プロンプトは<b>読み上げない。渡してコピペできるようにする</b></li>
+  <li>Zoomのチャットに貼る（その場の人向け）</li>
+  <li>セミナーをやっていることが分かるよう、<b>オプチャにも貼る</b></li>
+</ul>
+<h3>アンケートから拾って必ず触れること</h3>
+<ul>
+  <li>「プロンプトの書き方が分からない」「初期からつまづいている」 → <b>8枚目</b>で「型は要らない」</li>
+  <li>「暴走されそうでどう頼んでいいか分からない」 → <b>8枚目</b>の「暴走しても、こわれません」</li>
+  <li>「内容が合っているか精査する方法も知りたい」 → <b>15枚目「ノートを直す」</b></li>
+  <li>「NotebookLMの音声がスマホだとできない」 → 18枚目で、端末のせいではないと伝える</li>
+  <li>「アーカイブは資料だけでなく解説録画も観たい」 → 録画を必ず残す</li>
+</ul>
+<h3>今回はやらないこと（次の回の候補）</h3>
+<ul>
+  <li>エクセルの自動化（RPAみたいなこと）</li>
+  <li>同じキャラクター・デザインで教材を作り続ける方法</li>
+  <li>AIと個人情報・お金の安全な付き合い方</li>
+  <li><b>Muse のスペースの作り方（1回まるごと）</b> ← 今日の反応がよければ</li>
+</ul>
+<h3>終わったあと</h3>
+<ul>
+  <li>アーカイブ（解説録画つき）を会員サイトのライブ一覧へ</li>
+  <li>配布プロンプトをPDFにして資料へ</li>
+  <li>漢字テスト印刷アプリを会員サイトのアプリ一覧へ（文面は <span class="pill">.hold\漢字テスト印刷_セミナー後に戻す.txt</span>）</li>
+</ul>
+<h3>Zoom</h3>
+<div class="warn"><p><b>参加URLとミーティングIDは、このページには書いていません。</b>（このページは、URLを知っていれば誰でも開けるため）<br>手元の <span class="pill">進行台本.md</span> か、いつもの予約ページから開いてください。</p></div>
+<ul>
+  <li>クラウド録画は自動ON（開始と同時に録画が始まる）</li>
+  <li>待機室ON・入室時ミュート・ホストより先に入れない設定。開始したら「すべて許可」で入れる</li>
+</ul>
+
+</div>
+
+<a class="btn top" href="#">▲ 上へ</a>
+
+<script>
+  var b = document.getElementById('tocBtn'), t = document.getElementById('toc');
+  b.addEventListener('click', function(){ t.classList.toggle('on'); });
+  t.addEventListener('click', function(e){ if (e.target.tagName === 'A') t.classList.remove('on'); });
+</script>
+</body>
+</html>
