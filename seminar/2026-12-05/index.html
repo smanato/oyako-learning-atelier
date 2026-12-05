@@ -176,6 +176,17 @@ b{color:var(--ink-deep)}
 .shot img[src]:not([src=""]){position:relative;z-index:1}
 .shot figcaption{margin-top:12px;font-size:22px;color:var(--ink);font-weight:700;text-align:center}
 .shot figcaption span{display:block;font-size:19px;font-weight:400;color:var(--muted);margin-top:3px}
+/* --- 登場アニメ（1つずつ浮き上がる） --- */
+.pop{opacity:1}
+@media (prefers-reduced-motion: no-preference){
+  .slide .pop{opacity:0}
+  .slide.on .pop{animation:popUp .52s cubic-bezier(.18,.84,.32,1) both}
+}
+@keyframes popUp{
+  0%{opacity:0;transform:translateY(18px) scale(.84)}
+  58%{opacity:1;transform:translateY(-5px) scale(1.05)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
 .live{flex:6;min-height:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);position:relative}
 .live iframe{width:100%;height:100%;border:0;display:block}
 .live .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--paper);text-align:center;padding:30px}
@@ -262,15 +273,15 @@ body.clean .hud,body.clean .prog{display:none}
   <h1>写真1枚から、<br>わが子専用の「復習ノート」と<br>「想定問題」を作る</h1>
   <div class="spacer"></div>
   <div class="flow" style="flex:none">
-    <div class="node"><div class="disc"><svg><use href="#i-cam"/></svg></div></div>
-    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc"><svg><use href="#i-ai"/></svg></div></div>
-    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc"><svg><use href="#i-note"/></svg></div></div>
-    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc"><svg><use href="#i-quiz"/></svg></div></div>
-    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc"><svg><use href="#i-print"/></svg></div></div>
+    <div class="node pop"><div class="disc"><svg><use href="#i-cam"/></svg></div></div>
+    <div class="arw mid pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc"><svg><use href="#i-ai"/></svg></div></div>
+    <div class="arw mid pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc"><svg><use href="#i-note"/></svg></div></div>
+    <div class="arw mid pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc"><svg><use href="#i-quiz"/></svg></div></div>
+    <div class="arw mid pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc"><svg><use href="#i-print"/></svg></div></div>
   </div>
   <div class="spacer"></div>
   <p class="lead">12月6日（日）21:30〜22:30</p>
@@ -309,15 +320,15 @@ body.clean .hud,body.clean .prog{display:none}
 <section class="slide" data-t="今日やること">
   <h2>今日やること</h2>
   <div class="flow">
-    <div class="node"><div class="disc"><svg><use href="#i-who"/></svg></div><p class="lb">1　頼み方</p><p class="sb">ふつうに話しかけるだけ</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">2　写真1枚から</p><p class="sb">ノートになるまでの流れ</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:var(--sky)"><svg><use href="#i-note"/></svg></div><p class="lb">3　復習ノート</p><p class="sb">Muse のスペース</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:var(--coral)"><svg><use href="#i-quiz"/></svg></div><p class="lb">4　想定問題</p><p class="sb">＋自分で確かめさせる</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb">5　印刷</p><p class="sb">A4で出して終わり</p></div>
+    <div class="node pop"><div class="disc"><svg><use href="#i-who"/></svg></div><p class="lb">1　頼み方</p><p class="sb">ふつうに話しかけるだけ</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">2　写真1枚から</p><p class="sb">ノートになるまでの流れ</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc" style="color:var(--sky)"><svg><use href="#i-note"/></svg></div><p class="lb">3　復習ノート</p><p class="sb">Muse のスペース</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc" style="color:var(--coral)"><svg><use href="#i-quiz"/></svg></div><p class="lb">4　想定問題</p><p class="sb">＋自分で確かめさせる</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc" style="color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb">5　印刷</p><p class="sb">A4で出して終わり</p></div>
   </div>
   <p class="note"><b>今日は、道具は1つだけ。Muse（ミューズ）の「スペース」です。</b>アプリを行ったり来たりしません。<br>2・3・4・5 は実際の画面でそのままやります。見ているだけで大丈夫です。</p>
   <aside hidden>LINEに書いた5行そのまま。「お知らせしたとおりの順番でやります」と言う。
@@ -364,13 +375,13 @@ body.clean .hud,body.clean .prog{display:none}
   <p class="lead" style="margin-top:12px">アプリを探したのではなく、<b>自分のアカウントの中に、自分用の道具を作りました。</b><span style="font-size:26px;color:var(--muted)">（muse.ai ／ スマホでもパソコンでも開けます）</span></p>
   <div class="gap-m"></div>
   <div class="flow">
-    <div class="node"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">プリントを入れる</p><p class="sb">写真・PDF・貼り付け</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc"><svg><use href="#i-ai"/></svg></div><p class="lb">AIが読む</p><p class="sb">教科・タイトル・大切な要点</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:var(--coral)"><svg><use href="#i-quiz"/></svg></div><p class="lb">復習問題ができる</p><p class="sb">お知らせの「想定問題」はこれ</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb">A4で印刷</p><p class="sb">なまえ・ひづけ入り</p></div>
+    <div class="node pop"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">プリントを入れる</p><p class="sb">写真・PDF・貼り付け</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc"><svg><use href="#i-ai"/></svg></div><p class="lb">AIが読む</p><p class="sb">教科・タイトル・大切な要点</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc" style="color:var(--coral)"><svg><use href="#i-quiz"/></svg></div><p class="lb">復習問題ができる</p><p class="sb">お知らせの「想定問題」はこれ</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc" style="color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb">A4で印刷</p><p class="sb">なまえ・ひづけ入り</p></div>
   </div>
   <div class="gap-m"></div>
   <div class="callout sage"><svg><use href="#i-loop"/></svg><p class="t">作ったのは<b>最初の1回だけ</b>。次からは<b>写真を入れるだけ</b>で、この流れが毎回まわります。<br><span style="font-size:24px">無料です。ただし Muse は<b>18歳以上</b>のアカウント ── 親の画面で、お子さんごとに切りかえて使います。</span></p></div>
@@ -414,22 +425,22 @@ body.clean .hud,body.clean .prog{display:none}
     <div class="card">
       <p class="tag">誰にでも配るアプリ</p>
       <div class="flow" style="margin:12px 0 16px">
-        <div class="node"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">みんな</p></div>
-        <div class="arw"><svg><use href="#i-arw"/></svg></div>
-        <div class="node"><div class="disc" style="width:60px;height:60px;color:var(--sky)"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">AI</p><p class="sb" style="font-size:16px">1回ごとに料金</p></div>
-        <div class="arw"><svg><use href="#i-arw"/></svg></div>
-        <div class="node"><div class="disc" style="width:60px;height:60px;color:var(--coral)"><svg><use href="#i-x"/></svg></div><p class="lb" style="font-size:18px">作った人に<br>請求</p></div>
+        <div class="node pop"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">みんな</p></div>
+        <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+        <div class="node pop"><div class="disc" style="width:60px;height:60px;color:var(--sky)"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">AI</p><p class="sb" style="font-size:16px">1回ごとに料金</p></div>
+        <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+        <div class="node pop"><div class="disc" style="width:60px;height:60px;color:var(--coral)"><svg><use href="#i-x"/></svg></div><p class="lb" style="font-size:18px">作った人に<br>請求</p></div>
       </div>
       <p>使われるたびに<b>作った側</b>に料金。だから、こういうものは<b>有料</b>になります。<br><b>「AIの鍵（パスワードのようなもの）をアプリに入れておけば？」</b><br>── 公開しているページに入れた鍵は、<b>誰にでも取り出せます。</b></p>
     </div>
     <div class="card">
       <p class="tag">自分のところに作る</p>
       <div class="flow" style="margin:12px 0 16px">
-        <div class="node"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">あなた</p></div>
-        <div class="arw"><svg><use href="#i-arw"/></svg></div>
-        <div class="node"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">自分のAI</p><p class="sb" style="font-size:16px">もう持っている</p></div>
-        <div class="arw"><svg><use href="#i-arw"/></svg></div>
-        <div class="node"><div class="disc" style="width:60px;height:60px;color:var(--sage)"><svg><use href="#i-check"/></svg></div><p class="lb" style="font-size:18px">追加の<br>お金なし</p></div>
+        <div class="node pop"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">あなた</p></div>
+        <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+        <div class="node pop"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">自分のAI</p><p class="sb" style="font-size:16px">もう持っている</p></div>
+        <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+        <div class="node pop"><div class="disc" style="width:60px;height:60px;color:var(--sage)"><svg><use href="#i-check"/></svg></div><p class="lb" style="font-size:18px">追加の<br>お金なし</p></div>
       </div>
       <p><b>自分のアカウントの中で動く</b>ので、追加のお金がかかりません。<br>すでに持っているものを、<b>自分の形にするだけ</b>です。</p>
     </div>
@@ -688,7 +699,7 @@ Muse（muse.ai）を開いて、この文をそのまま送ります。
   <div class="gap-s"></div>
   <div class="sheets">
     <figure class="shot" style="flex:1.25"><div class="fr"><img src="img/space-print.png" alt="" onerror="this.closest('.shot').remove()"></div><figcaption>スペースの印刷画面<span>答えの入れ方を3つから選べます</span></figcaption></figure>
-    <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
+    <div class="arw mid pop"><svg><use href="#i-arw"/></svg></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:16px">
       <div class="callout sage"><svg><use href="#i-print"/></svg><p class="t">スペースの中から、そのまま <b>A4で印刷</b>できます。<br>なまえ・ひづけ・タイトル入り。</p></div>
       <div class="chips" style="margin:0">
@@ -729,13 +740,13 @@ Muse（muse.ai）を開いて、この文をそのまま送ります。
   <h2>毎週の漢字テストを、まるごと</h2>
   <div class="gap-s"></div>
   <div class="flow" style="flex:none">
-    <div class="node"><div class="disc" style="width:66px;height:66px;color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb" style="font-size:21px">学校のプリント</p><p class="sb">今週の6文字</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="width:66px;height:66px"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:21px">漢字を出してもらう</p><p class="sb">読みと例文も</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="width:66px;height:66px;color:var(--coral)"><svg><use href="#i-app"/></svg></div><p class="lb" style="font-size:21px">アプリに貼る</p><p class="sb">その字だけの紙</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="width:66px;height:66px;color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb" style="font-size:21px">印刷して渡す</p><p class="sb">50問テストも</p></div>
+    <div class="node pop"><div class="disc" style="width:66px;height:66px;color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb" style="font-size:21px">学校のプリント</p><p class="sb">今週の6文字</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc" style="width:66px;height:66px"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:21px">漢字を出してもらう</p><p class="sb">読みと例文も</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc" style="width:66px;height:66px;color:var(--coral)"><svg><use href="#i-app"/></svg></div><p class="lb" style="font-size:21px">アプリに貼る</p><p class="sb">その字だけの紙</p></div>
+    <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
+    <div class="node pop"><div class="disc" style="width:66px;height:66px;color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb" style="font-size:21px">印刷して渡す</p><p class="sb">50問テストも</p></div>
   </div>
   <div class="gap-s"></div>
   <div class="live" data-src="https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/">
@@ -977,6 +988,13 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
     psheet.classList.remove('on');
     cnt.textContent = (i + 1) + ' / ' + slides.length;
     prog.style.width = ((i + 1) / slides.length * 100) + '%';
+    var pops = slides[i].querySelectorAll('.pop');
+    Array.prototype.forEach.call(pops, function(el, n){
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+      el.style.animationDelay = (0.10 + n * 0.17).toFixed(2) + 's';
+    });
     var a = slides[i].querySelector('aside');
     notesBody.textContent = a ? a.textContent.trim() : '（このページのメモはありません）';
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
