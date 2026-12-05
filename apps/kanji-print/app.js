@@ -53,8 +53,8 @@
   }
 
   // えらぶ問題のダミー（同じ学年から、答えとちがう3つ）
-  function distractors(it, levelId, withBelow) {
-    var src = shuffle(pool(levelId, withBelow)).filter(function (x) {
+  function distractors(it, levelId, withBelow, poolArr) {
+    var src = shuffle(poolArr || pool(levelId, withBelow)).filter(function (x) {
       return x.answer !== it.answer && x.baseChar !== it.baseChar;
     });
     var len = String(it.answer).length;
@@ -71,8 +71,35 @@
     return ['write', 'read', 'choice'][i % 3];
   }
 
+  // 学校の漢字をそのまま入れてもらう（今週の6字・50問テストの範囲など）
+  function customChars() {
+    var el = $('f-chars');
+    var m = (el && el.value ? el.value : '').match(/[一-鿿々]/g);
+    if (!m) return [];
+    var seen = {}, out = [];
+    for (var i = 0; i < m.length; i++) { if (!seen[m[i]]) { seen[m[i]] = 1; out.push(m[i]); } }
+    return out;
+  }
+
+  function itemsForChars(chars) {
+    var out = [], missing = [];
+    for (var i = 0; i < chars.length; i++) {
+      var c = chars[i];
+      var cand = ALL.filter(function (it) { return it.baseChar === c && it.answer; });
+      if (!cand.length) { missing.push(c); continue; }
+      out.push(shuffle(cand)[0]);
+    }
+    return { items: out, missing: missing };
+  }
+
+  function chunk(a, n) {
+    var r = [];
+    for (var i = 0; i < a.length; i += n) r.push(a.slice(i, i + n));
+    return r;
+  }
+
   // ===== 1問ぶんのHTML =====
-  function questionHtml(it, i, levelId, withBelow) {
+  function questionHtml(it, i, levelId, withBelow, poolArr) {
     var kind = kindFor(i);
     var mixed = state.kind === 'mix';     // まぜるときだけ、1問ずつ やることを書く
 
@@ -90,7 +117,7 @@
     }
 
     if (kind === 'choice') {
-      var opts = shuffle([it.answer].concat(distractors(it, levelId, withBelow)));
+      var opts = shuffle([it.answer].concat(distractors(it, levelId, withBelow, poolArr)));
       var head = '<p class="q-text">「' + esc(it.reading) + '」</p>';
       if (useExample() && it.example && String(it.example).indexOf('〇〇') >= 0) {
         head = '<p class="q-text">' + esc(it.example).replace('〇〇', '<span class="blank sm"></span>')
@@ -174,36 +201,62 @@
     var levelId = $('f-level').value;
     var withBelow = $('f-below').checked;
     var name = $('f-name').value.trim();
-    var items = pick(levelId, withBelow, state.count);
+
+    var chars = customChars();
+    var custom = chars.length ? itemsForChars(chars) : null;
+    var items = custom ? custom.items : pick(levelId, withBelow, state.count);
+    var poolArr = custom ? ALL : pool(levelId, withBelow);
     state.items = items;
 
     if (!items.length) {
       $('out').innerHTML = '';
-      $('msg').textContent = 'この範囲の漢字が見つかりませんでした。別の学年をえらんでください。';
+      $('msg').textContent = custom
+        ? '入れていただいた漢字が、このアプリの中に見つかりませんでした。小1〜中3の漢字をお試しください。'
+        : 'この範囲の漢字が見つかりませんでした。別の学年をえらんでください。';
       $('b-print').disabled = true;
       return;
     }
 
     var lv = LEVELS.filter(function (l) { return l.id === levelId; })[0] || { label: levelId, kyu: '' };
     var title = '漢字テスト';
-    var sub = lv.label + (lv.kyu ? '（' + lv.kyu + '）' : '') + '・' + KIND_LABEL[state.kind]
-      + '・全' + items.length + '問' + (withBelow ? '／下の学年もふくむ' : '');
+    var sub = custom
+      ? '学校の漢字・' + KIND_LABEL[state.kind] + '・全' + items.length + '問'
+      : lv.label + (lv.kyu ? '（' + lv.kyu + '）' : '') + '・' + KIND_LABEL[state.kind]
+        + '・全' + items.length + '問' + (withBelow ? '／下の学年もふくむ' : '');
 
-    var qs = items.map(function (it, i) { return questionHtml(it, i, levelId, withBelow); }).join('');
-    var as = items.map(function (it, i) { return answerHtml(it, i); }).join('');
+    var qPages = chunk(items, 10);
+    var aPages = chunk(items, 20);
 
-    $('out').innerHTML =
-      '<div class="sheet">' + sheetHead(title, sub, name, false)
-      + '<p class="sheet-note">' + sheetNote(items) + '</p>'
-      + '<ol class="qs">' + qs + '</ol></div>'
-      + '<div class="sheet">' + sheetHead(title + '　答え', sub, name, true)
-      + '<p class="sheet-note">書けていたら○。まちがえた問題は、もう一度おなじ紙でやってみましょう。</p>'
-      + '<ol class="qs">' + as + '</ol></div>';
+    var qHtml = qPages.map(function (pg, pi) {
+      var s2 = sub + (qPages.length > 1 ? '　（' + (pi + 1) + '／' + qPages.length + '枚目）' : '');
+      return '<div class="sheet">' + sheetHead(title, s2, name, false)
+        + '<p class="sheet-note">' + sheetNote(items) + '</p>'
+        + '<ol class="qs" style="counter-reset:q ' + (pi * 10) + '">'
+        + pg.map(function (it, i) { return questionHtml(it, pi * 10 + i, levelId, withBelow, poolArr); }).join('')
+        + '</ol></div>';
+    }).join('');
 
+    var aHtml = aPages.map(function (pg, pi) {
+      var s2 = sub + (aPages.length > 1 ? '　（' + (pi + 1) + '／' + aPages.length + '枚目）' : '');
+      return '<div class="sheet">' + sheetHead(title + '　答え', s2, name, true)
+        + '<p class="sheet-note">書けていたら○。まちがえた問題は、もう一度おなじ紙でやってみましょう。</p>'
+        + '<ol class="qs" style="counter-reset:q ' + (pi * 20) + '">'
+        + pg.map(function (it, i) { return answerHtml(it, pi * 20 + i); }).join('')
+        + '</ol></div>';
+    }).join('');
+
+    $('out').innerHTML = qHtml + aHtml;
     $('b-print').disabled = false;
-    $('msg').textContent = items.length >= 20
-      ? 'できました。20問なので、問題は2枚＋答えの紙になります。'
-      : 'できました。下に出ています。「印刷する」でA4 2枚（問題・答え）になります。';
+
+    var pages = qPages.length + aPages.length;
+    var msg = custom
+      ? '学校の漢字 ' + items.length + '字から、' + items.length + '問つくりました。'
+      : 'できました。';
+    if (custom && custom.missing.length) {
+      msg += 'この字はまだ入っていません：' + custom.missing.join('・') + '。';
+    }
+    msg += '「印刷する」でA4 ' + pages + '枚（問題' + qPages.length + '・答え' + aPages.length + '）になります。';
+    $('msg').textContent = msg;
   }
 
   // ===== 画面の組み立て =====
@@ -266,6 +319,13 @@
     initSeg('f-kind', 'data-kind', function (v) { state.kind = v; $('kind-note').textContent = KIND_NOTE[v] || ''; });
     initSeg('f-count', 'data-count', function (v) { state.count = Number(v); });
     $('b-make').addEventListener('click', render);
+    var cf = $('f-chars');
+    if (cf) cf.addEventListener('input', function () {
+      var n = customChars().length;
+      $('chars-note').textContent = n
+        ? n + '字 入っています。この字だけで ' + n + '問つくります（上の「どこの漢字から出す？」と「問題の数」は使いません）。'
+        : '空のままなら、上でえらんだ学年から出します。';
+    });
     $('b-print').addEventListener('click', function () { window.print(); });
   }
 

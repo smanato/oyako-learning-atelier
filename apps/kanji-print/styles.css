@@ -19,7 +19,7 @@ h1{margin:2px 0 6px;font-size:27px;letter-spacing:.02em}
 .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:0 2px 10px rgba(80,60,30,.05)}
 .field{margin:0 0 18px}
 .field > label{display:block;font-weight:800;font-size:14px;margin:0 0 7px}
-select,input[type=text]{
+select,input[type=text],textarea{
   width:100%;padding:12px 13px;font-size:16px;color:inherit;background:#fff;
   border:1px solid var(--line);border-radius:12px;font-family:inherit;
 }
@@ -99,9 +99,11 @@ ol.qs > li::before{content:counter(q);flex:0 0 26px;height:26px;line-height:26px
 @media (prefers-color-scheme:dark){
   :root{--ink:#eee9e0;--sub:#a9a295;--line:#3c3830;--bg:#1e1c19;--key-soft:#243029}
   .panel{background:#272420}
-  select,input[type=text],.seg-btn{background:#1e1c19;color:#eee9e0}
+  select,input[type=text],textarea,.seg-btn{background:#1e1c19;color:#eee9e0}
   .seg-btn.on{color:#fff}
   .btn.ghost{background:#272420}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 .read-hint{font-size:12px;color:#555;margin-left:3px;white-space:nowrap}
+
+textarea{resize:vertical;line-height:1.7;font-family:inherit}
