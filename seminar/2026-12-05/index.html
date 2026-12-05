@@ -174,9 +174,14 @@ b{color:var(--ink-deep)}
 .shot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .shot .ph2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:21px;text-align:center;padding:20px;background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 10px,#f2f1ec 10px,#f2f1ec 20px)}
 .shot img[src]:not([src=""]){position:relative;z-index:1}
-.shot figcaption{margin-top:12px;font-size:22px;color:var(--ink);font-weight:700;text-align:center}
-.shot figcaption span{display:block;font-size:19px;font-weight:400;color:var(--muted);margin-top:3px}
+.shot figcaption{margin-top:9px;font-size:21px;color:var(--ink);font-weight:700;text-align:center}
+.shot figcaption span{display:block;font-size:18px;font-weight:400;color:var(--muted);margin-top:3px}
 /* --- 登場アニメ（1つずつ浮き上がる） --- */
+.museb{display:flex;align-items:center;gap:18px;justify-content:center;margin:0}
+.museb img{width:96px;height:96px;border-radius:50%;display:block;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.museb p{margin:0;font-size:27px;line-height:1.5;color:#e8efe9}
+.museb p b{color:#fff}
+.museb .sm{display:block;font-size:20px;color:#b9c9c0;margin-top:3px}
 .pop{opacity:1}
 @media (prefers-reduced-motion: no-preference){
   .slide .pop{opacity:0}
@@ -282,6 +287,11 @@ body.clean .hud,body.clean .prog{display:none}
     <div class="node pop"><div class="disc"><svg><use href="#i-quiz"/></svg></div></div>
     <div class="arw mid pop"><svg><use href="#i-arw"/></svg></div>
     <div class="node pop"><div class="disc"><svg><use href="#i-print"/></svg></div></div>
+  </div>
+  <div class="gap-m"></div>
+  <div class="museb pop">
+    <img src="img/muse-chara.png" alt="">
+    <p>今日つかうのは <b>Muse（ミューズ）</b> の「スペース」<span class="sm">話しかけて作る、自分専用の画面です</span></p>
   </div>
   <div class="spacer"></div>
   <p class="lead">12月6日（日）21:30〜22:30</p>
@@ -404,12 +414,13 @@ body.clean .hud,body.clean .prog{display:none}
   <div class="gap-s"></div>
   <div class="shots">
     <figure class="shot"><div class="fr"><div class="ph2">（ここに スペースのトップ の画面）</div><img src="img/space-top.png" alt="" onerror="this.remove()" onload="this.previousElementSibling.style.display='none'"></div><figcaption>スペースのトップ<span>プリントを追加／今日のふくしゅう／ノートが並ぶ</span></figcaption></figure>
-    <figure class="shot"><div class="fr"><div class="ph2">（ここに できたノート の画面）</div><img src="img/space-note.png" alt="" onerror="this.remove()" onload="this.previousElementSibling.style.display='none'"></div><figcaption>できたノート<span>元のプリント＋大切な要点＋復習問題</span></figcaption></figure>
+    <figure class="shot"><div class="fr"><div class="ph2">（ここに できたノート の画面）</div><img src="img/space-note.png" alt="" onerror="this.remove()" onload="this.previousElementSibling.style.display='none'"></div><figcaption>できたノート<span>元のプリント＋大切な要点</span></figcaption></figure>
+    <figure class="shot"><div class="fr"><div class="ph2">（ここに 復習問題 の画面）</div><img src="img/space-quiz.jpg" alt="" onerror="this.remove()" onload="this.previousElementSibling.style.display='none'"></div><figcaption>復習問題<span>1問ずつ「わかった／まだ」</span></figcaption></figure>
   </div>
   <p class="note" style="margin-top:14px">文字を打って作ったのは、<b>この画面そのもの</b>です。あとはボタンだけ。<b>このあと、実物を動かしてお見せします。</b></p>
   <aside hidden>🔴 ここは「へえ」と思ってもらうだけのページ。細かい説明はしない。
 
-左→右で「入れるところ」「できたノート」と指で追う。
+左→右で「入れるところ」「できたノート」「問題」と指で追う。
 「全部、わたしのアカウントの中にあります。誰にも見えていません」
 
 🔴 画面共有の前に、子どもの名前が映っていないか確かめる。</aside>
