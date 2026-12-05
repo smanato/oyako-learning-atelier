@@ -327,6 +327,21 @@
         : '空のままなら、上でえらんだ学年から出します。';
     });
     $('b-print').addEventListener('click', function () { window.print(); });
+
+    var ob = $('b-ocr');
+    if (ob) ob.addEventListener('click', function () {
+      var t = $('ocr-text').textContent;
+      function done() { ob.textContent = 'コピーしました'; setTimeout(function () { ob.textContent = 'この文をコピー'; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = t; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { }
+        document.body.removeChild(ta);
+      }
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

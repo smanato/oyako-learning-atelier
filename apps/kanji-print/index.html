@@ -58,6 +58,14 @@
       <label for="f-chars">学校の漢字を、そのまま入れる（なくてもOK）</label>
       <textarea id="f-chars" rows="2" placeholder="例：自分　帰る　算数　生活　午前　午後"></textarea>
       <p class="hint" id="chars-note">今週のプリントの漢字や、50問テストの範囲をそのまま貼ってください。<b>入れた字の数だけ問題を作ります。</b>空のままなら、上でえらんだ学年から出します。</p>
+      <div class="ocr">
+        <p class="ocr-t">プリントの写真から入れたいとき</p>
+        <p class="ocr-s">写真をAI（ChatGPT・Gemini・Muse など）に渡して、下の文をいっしょに送ってください。出てきた漢字を、上の欄に貼るだけです。</p>
+        <pre id="ocr-text">この写真は小学生の漢字プリントです。
+出てくる漢字（テストに出る字）だけを、スペース区切りで並べて出してください。
+説明や番号は要りません。読めない字は飛ばしてください。</pre>
+        <button type="button" class="btn ghost small" id="b-ocr">この文をコピー</button>
+      </div>
     </div>
 
     <div class="field">

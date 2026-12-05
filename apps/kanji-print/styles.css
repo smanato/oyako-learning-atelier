@@ -107,3 +107,11 @@ ol.qs > li::before{content:counter(q);flex:0 0 26px;height:26px;line-height:26px
 .read-hint{font-size:12px;color:#555;margin-left:3px;white-space:nowrap}
 
 textarea{resize:vertical;line-height:1.7;font-family:inherit}
+
+.ocr{margin-top:12px;padding:13px 14px;border:1px dashed var(--line);border-radius:12px;background:rgba(0,0,0,.02)}
+.ocr-t{margin:0;font-size:13.5px;font-weight:800}
+.ocr-s{margin:5px 0 9px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.ocr pre{margin:0 0 9px;padding:10px 11px;background:#fff;border:1px solid var(--line);border-radius:9px;
+  font-family:inherit;font-size:12.5px;line-height:1.75;white-space:pre-wrap}
+.btn.small{padding:7px 14px;font-size:13px}
+@media (prefers-color-scheme:dark){ .ocr{background:rgba(255,255,255,.04)} .ocr pre{background:#1e1c19;color:#eee9e0} }
