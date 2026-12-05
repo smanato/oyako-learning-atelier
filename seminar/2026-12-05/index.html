@@ -195,9 +195,9 @@ b{color:var(--ink-deep)}
 .walklane{position:relative;margin-top:auto;height:260px;overflow:hidden;flex:none}
 .walklane video{position:absolute;left:0;bottom:-8px;width:260px;height:260px;object-fit:contain;display:block;will-change:transform}
 @media (prefers-reduced-motion: no-preference){
-  .slide.on .walklane video{animation:walkby 24s linear infinite}
+  .slide.on .walklane video{animation:walkby 12s linear infinite}
 }
-@keyframes walkby{from{transform:translateX(-290px)}to{transform:translateX(1480px)}}
+@keyframes walkby{from{transform:translateX(-520px)}to{transform:translateX(1700px)}}
 /* --- クリックで1つずつ出す --- */
 .step{opacity:0;transform:translateY(16px) scale(.92);transition:opacity .34s cubic-bezier(.18,.84,.32,1),transform .34s cubic-bezier(.18,.84,.32,1)}
 .step.in{opacity:1;transform:none}
@@ -382,7 +382,7 @@ body.clean .hud,body.clean .prog{display:none}
   </div>
   <div class="gap-m"></div>
   <p class="note" style="font-size:26px;line-height:1.8"><b>今日の道具は1つだけ。Muse（ミューズ）の「スペース」です。</b>アプリを行ったり来たりしません。<br>2・3・4・5 は実際の画面でそのままやります。見ているだけで大丈夫です。</p>
-  <div class="walklane"><video src="img/muse-walk.webm?2" muted loop playsinline preload="auto"></video></div>
+  <div class="walklane"><video src="img/muse-walk2.webm" muted loop playsinline preload="auto"></video></div>
   <aside hidden>LINEに書いた5行そのまま。「お知らせしたとおりの順番でやります」と言う。
 
 この5つの絵が、このあと右上にずっと出ている。迷ったらここに戻る、と伝えておく。</aside>
@@ -1085,7 +1085,17 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
     prog.style.width = ((i + 1) / slides.length * 100) + '%';
     var vids = document.querySelectorAll('.slide video');
     Array.prototype.forEach.call(vids, function(v){
-      if (slides[i].contains(v)) { try { v.currentTime = 0; v.play(); } catch (e) {} }
+      if (slides[i].contains(v)) {
+        try {
+          if (v.closest('.walklane')) v.playbackRate = 2/3;
+          v.currentTime = 0;
+          var pr = v.play();
+          if (pr && pr.then) pr.then(function(){
+            if (!v.closest('.walklane')) return;
+            v.style.animation = 'none'; void v.offsetWidth; v.style.animation = '';
+          }).catch(function(){});
+        } catch (e) {}
+      }
       else { try { v.pause(); } catch (e) {} }
     });
     growBars(slides[i]);
