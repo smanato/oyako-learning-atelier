@@ -191,6 +191,13 @@ b{color:var(--ink-deep)}
 .shot img[src]:not([src=""]){position:relative;z-index:1}
 .shot figcaption{margin-top:9px;font-size:21px;color:var(--ink);font-weight:700;text-align:center}
 .shot figcaption span{display:block;font-size:18px;font-weight:400;color:var(--muted);margin-top:3px}
+/* --- 下を歩くミュー --- */
+.walklane{position:relative;margin-top:auto;height:200px;overflow:hidden;flex:none}
+.walklane video{position:absolute;left:0;bottom:-6px;width:200px;height:200px;object-fit:contain;display:block;will-change:transform}
+@media (prefers-reduced-motion: no-preference){
+  .slide.on .walklane video{animation:walkby 24s linear infinite}
+}
+@keyframes walkby{from{transform:translateX(-230px)}to{transform:translateX(1480px)}}
 /* --- クリックで1つずつ出す --- */
 .step{opacity:0;transform:translateY(16px) scale(.92);transition:opacity .34s cubic-bezier(.18,.84,.32,1),transform .34s cubic-bezier(.18,.84,.32,1)}
 .step.in{opacity:1;transform:none}
@@ -361,7 +368,8 @@ body.clean .hud,body.clean .prog{display:none}
 
 <section class="slide" data-t="今日やること">
   <h2>今日やること</h2>
-  <div class="flow">
+  <div class="gap-s"></div>
+  <div class="flow" style="flex:none">
     <div class="node pop"><div class="disc"><svg><use href="#i-who"/></svg></div><p class="lb">1　頼み方</p><p class="sb">ふつうに話しかけるだけ</p></div>
     <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
     <div class="node pop"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">2　写真1枚から</p><p class="sb">ノートになるまでの流れ</p></div>
@@ -373,6 +381,7 @@ body.clean .hud,body.clean .prog{display:none}
     <div class="node pop"><div class="disc" style="color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb">5　印刷</p><p class="sb">A4で出して終わり</p></div>
   </div>
   <p class="note"><b>今日は、道具は1つだけ。Muse（ミューズ）の「スペース」です。</b>アプリを行ったり来たりしません。<br>2・3・4・5 は実際の画面でそのままやります。見ているだけで大丈夫です。</p>
+  <div class="walklane"><video src="img/muse-walk.webm" muted loop playsinline preload="auto"></video></div>
   <aside hidden>LINEに書いた5行そのまま。「お知らせしたとおりの順番でやります」と言う。
 
 この5つの絵が、このあと右上にずっと出ている。迷ったらここに戻る、と伝えておく。</aside>
