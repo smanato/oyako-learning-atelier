@@ -192,12 +192,12 @@ b{color:var(--ink-deep)}
 .shot figcaption{margin-top:9px;font-size:21px;color:var(--ink);font-weight:700;text-align:center}
 .shot figcaption span{display:block;font-size:18px;font-weight:400;color:var(--muted);margin-top:3px}
 /* --- 下を歩くミュー --- */
-.walklane{position:relative;margin-top:auto;height:200px;overflow:hidden;flex:none}
-.walklane video{position:absolute;left:0;bottom:-6px;width:200px;height:200px;object-fit:contain;display:block;will-change:transform}
+.walklane{position:relative;margin-top:auto;height:260px;overflow:hidden;flex:none}
+.walklane video{position:absolute;left:0;bottom:-8px;width:260px;height:260px;object-fit:contain;display:block;will-change:transform}
 @media (prefers-reduced-motion: no-preference){
   .slide.on .walklane video{animation:walkby 24s linear infinite}
 }
-@keyframes walkby{from{transform:translateX(-230px)}to{transform:translateX(1480px)}}
+@keyframes walkby{from{transform:translateX(-290px)}to{transform:translateX(1480px)}}
 /* --- クリックで1つずつ出す --- */
 .step{opacity:0;transform:translateY(16px) scale(.92);transition:opacity .34s cubic-bezier(.18,.84,.32,1),transform .34s cubic-bezier(.18,.84,.32,1)}
 .step.in{opacity:1;transform:none}
