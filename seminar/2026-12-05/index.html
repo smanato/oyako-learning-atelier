@@ -472,13 +472,19 @@ Muse（muse.ai）を開いて、この文をそのまま送ります。
 ・ノートや問題の修正・追加・作り直しができる
 ・復習はカード形式で、「答えを見る → わかった／まだ」を記録でき、「まだ」の問題だけを集めて解き直せる
 
+・問題をA4プリントとして印刷できるようにする（なまえ・ひづけ・タイトル付き）
+・答えの出し方は3つから選べる：答えなし（書く用の罫線つき）／答えを問題の下に／答えを最後のページに
+・「大切な要点」も一緒に出せる
+・印刷はMuseアプリの中からもできるように、プリントをPDFファイルとして作り、共有シートに渡す方式にする（共有シートから「プリント」や「ファイルに保存」を選べる）。window.print()や、blobリンクを別画面で開く方式はアプリ内で動かないので使わない
+・共有が使えない環境では、同じ画面の中にPDFを表示する
+
 ・AIの読み取り結果が長くなってもエラーにしない。要点や問題文が制限より長い場合は、自動で短く整えてから保存する
 ・読み取りに失敗したら、自動で1回だけやり直す
 ・大きい画像は、送る前に自動で縮小して、データ量の上限を超えないようにする
 ・スキャンしたページなど重い画像を複数枚まとめて送っても失敗しないようにする
 --------------------
-※ 後半の4つは「エラーで止まらないように」の指定です。
-　 最初はなくても作れますが、入れておくと、スキャンした紙を何枚も入れたときに止まりにくくなります。
+※ まん中の5つは「印刷」、最後の4つは「エラーで止まらないように」の指定です。
+　 どちらも、あとから足していったものです。うまくいかなかったら、その理由を書き足していきます。
 ※ 出てきたものを見て、ちがうところは言葉で言えば直ります。</template>
   <aside hidden>**ここが今日の「作り方」。** タイトルの「写真1枚から」に答えるページ。
 
@@ -620,9 +626,14 @@ Muse（muse.ai）を開いて、この文をそのまま送ります。
     <div class="sh"><p class="cap">問題</p><div class="nm"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
     <div class="sh"><p class="cap">答え</p><div class="nm"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div></div>
     <div class="arw mid"><svg><use href="#i-arw"/></svg></div>
-    <div style="flex:1;display:flex;flex-direction:column;gap:22px">
-      <div class="callout sage"><svg><use href="#i-loop"/></svg><p class="t">まちがえた問題は、また <b>2</b> へ。<br>同じ紙で、何回でも回せます。</p></div>
-      <p class="note">A4たて1枚・問題と答えは別ページ・名前と日付の欄・余白は広め。<br>毎回AIに頼まなくていいものは、アプリにしてしまったほうが早いです。</p>
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+      <div class="callout sage"><svg><use href="#i-print"/></svg><p class="t">スペースの中から、そのまま <b>A4で印刷</b>できます。<br>なまえ・ひづけ・タイトル入り。</p></div>
+      <div class="chips" style="margin:0">
+        <span class="chip e">答えなし（書く線つき）</span>
+        <span class="chip m">答えは問題の下</span>
+        <span class="chip h">答えは最後のページ</span>
+      </div>
+      <p class="note">まちがえた問題は、また <b>2</b> へ。同じ紙で、何回でも回せます。<br>毎回AIに頼まなくていいものは、アプリにしてしまったほうが早いです。</p>
     </div>
   </div>
   <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button></div>
