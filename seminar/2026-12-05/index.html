@@ -178,7 +178,15 @@ b{color:var(--ink-deep)}
 .shot figcaption span{display:block;font-size:18px;font-weight:400;color:var(--muted);margin-top:3px}
 /* --- 登場アニメ（1つずつ浮き上がる） --- */
 .museb{display:flex;align-items:center;gap:18px;justify-content:center;margin:0}
-.museb img{width:96px;height:96px;border-radius:50%;display:block;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.museb img,.museb video{width:96px;height:96px;border-radius:50%;display:block;box-shadow:0 6px 22px rgba(0,0,0,.28);object-fit:cover}
+@media (prefers-reduced-motion: no-preference){
+  .slide.on .museb img,.slide.on .museb video{animation:floaty 3.4s ease-in-out 1.9s infinite}
+}
+@keyframes floaty{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  30%{transform:translateY(-9px) rotate(-3deg)}
+  60%{transform:translateY(-4px) rotate(3deg)}
+}
 .museb p{margin:0;font-size:27px;line-height:1.5;color:#e8efe9}
 .museb p b{color:#fff}
 .museb .sm{display:block;font-size:20px;color:#b9c9c0;margin-top:3px}
