@@ -168,6 +168,14 @@ b{color:var(--ink-deep)}
 .card p{font-size:21px;line-height:1.7;color:var(--muted);margin-top:auto}
 
 /* 実物 */
+.shots{display:flex;gap:22px;flex:6;min-height:0}
+.shot{flex:1;margin:0;display:flex;flex-direction:column;min-height:0}
+.shot .fr{flex:1;min-height:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);display:flex;align-items:center;justify-content:center;position:relative}
+.shot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.shot .ph2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:21px;text-align:center;padding:20px;background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 10px,#f2f1ec 10px,#f2f1ec 20px)}
+.shot img[src]:not([src=""]){position:relative;z-index:1}
+.shot figcaption{margin-top:12px;font-size:22px;color:var(--ink);font-weight:700;text-align:center}
+.shot figcaption span{display:block;font-size:19px;font-weight:400;color:var(--muted);margin-top:3px}
 .live{flex:6;min-height:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);position:relative}
 .live iframe{width:100%;height:100%;border:0;display:block}
 .live .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--paper);text-align:center;padding:30px}
@@ -378,6 +386,25 @@ body.clean .hud,body.clean .prog{display:none}
 </section>
 
 <!-- 4 AIは使うたびにお金がかかる -->
+<!-- 7 実物 -->
+<section class="slide" data-t="これが、できた画面です">
+  <p class="eyebrow">説明より先に、実物を</p>
+  <h2>これが、できた画面です</h2>
+  <div class="gap-s"></div>
+  <div class="shots">
+    <figure class="shot"><div class="fr"><div class="ph2">（ここに スペースのトップ の画面）<span style="font-size:17px">スクショを img/space-top.png に置くと出ます</span></div><img src="img/space-top.png" alt="" onerror="this.remove()" onload="this.previousElementSibling.style.display='none'"></div><figcaption>スペースのトップ<span>プリントを追加／今日のふくしゅう</span></figcaption></figure>
+    <figure class="shot"><div class="fr"><div class="ph2">（ここに できたノート の画面）<span style="font-size:17px">スクショを img/space-note.png に置くと出ます</span></div><img src="img/space-note.png" alt="" onerror="this.remove()" onload="this.previousElementSibling.style.display='none'"></div><figcaption>できたノート<span>元の写真＋大切な要点</span></figcaption></figure>
+    <figure class="shot"><div class="fr"><div class="ph2">（ここに 復習問題 の画面）<span style="font-size:17px">スクショを img/space-quiz.png に置くと出ます</span></div><img src="img/space-quiz.png" alt="" onerror="this.remove()" onload="this.previousElementSibling.style.display='none'"></div><figcaption>復習問題<span>わかった／まだ</span></figcaption></figure>
+  </div>
+  <p class="note" style="margin-top:14px">文字を打って作ったのは、<b>この画面そのもの</b>です。あとはボタンだけ。<b>このあと、実物を動かしてお見せします。</b></p>
+  <aside hidden>🔴 ここは「へえ」と思ってもらうだけのページ。細かい説明はしない。
+
+左から順に「入れるところ」「できたノート」「問題」と指で追う。
+「全部、わたしのアカウントの中にあります。誰にも見えていません」
+
+🔴 画面共有の前に、子どもの名前が映っていないか確かめる。</aside>
+</section>
+
 <section class="slide" data-t="AIは使うたびにお金がかかる">
   <p class="eyebrow">先に、しくみの話を少しだけ ／ AIで何か作りたい方へ</p>
   <div class="gap-s"></div>
