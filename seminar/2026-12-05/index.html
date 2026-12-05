@@ -71,6 +71,10 @@ b{color:var(--ink-deep)}
 .tile svg{width:66px;height:66px;color:var(--sage)}
 .tile .k{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:2px;color:var(--coral)}
 .tile .v{font-family:var(--display);font-size:31px;font-weight:700;color:var(--ink-deep);line-height:1.45}
+.steps{display:flex;flex-direction:column;gap:11px;margin:4px 0 0}
+.steps .st{margin:0;font-size:23px;line-height:1.6;color:var(--ink)}
+.steps .st b:first-child{display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;margin-right:9px;border-radius:50%;background:var(--sage);color:#fff;font-size:17px;vertical-align:-6px}
 .tile.hot{background:var(--coral-soft);border-color:#f7c8bd;box-shadow:0 16px 34px rgba(237,112,94,.16)}
 .tile.hot svg{color:var(--coral)}
 
@@ -269,59 +273,39 @@ body.clean .hud,body.clean .prog{display:none}
 「メモは要りません。使う文は全部チャットに貼ります」と最初に言う。</aside>
 </section>
 
-<!-- 2 -->
+<!-- 2 アンケート（1枚に） -->
 <section class="slide" data-t="アンケートの結果">
   <p class="eyebrow">アンケート、ありがとうございました</p>
   <div class="gap-s"></div>
-  <h2>見たいテーマは、この3つ</h2>
+  <h2>見たいテーマの上位3つは、<br><b>ぜんぶ同じ話</b>でした</h2>
+  <div class="gap-m"></div>
   <div class="bars">
     <div class="bar"><p class="lbl">受験や進路の調べもの</p><div class="trk"><div class="fil" style="width:60%"></div></div><p class="pct">60%</p></div>
-    <div class="bar"><p class="lbl">Gemini Notebookで復習ノート</p><div class="trk"><div class="fil" style="width:60%"></div></div><p class="pct">60%</p></div>
+    <div class="bar"><p class="lbl">AIで復習ノートを作る</p><div class="trk"><div class="fil" style="width:60%"></div></div><p class="pct">60%</p></div>
     <div class="bar"><p class="lbl">写真を撮るだけで教材に</p><div class="trk"><div class="fil" style="width:50%"></div></div><p class="pct">50%</p></div>
   </div>
-  <div class="livebar">
-    <button class="btn ghost" data-open="https://dashboard-one-beta-35.vercel.app/seminar-survey.html">結果ページを開く</button>
-    <p class="note">お名前は出していません。アンケートは随時募集しています。</p>
-  </div>
-  <aside hidden>LINEでお知らせしたとおりの3つ。読み上げる。
-
-結果ページを開いて、名前が出ていないこと、自由記述も載せていることを見せる。</aside>
-</section>
-
-<!-- 3 -->
-<section class="slide dark" data-t="3つは同じ話でした">
-  <p class="eyebrow">この3つ、読んでいくと</p>
   <div class="gap-m"></div>
-  <h1>ぜんぶ、<br>同じ話でした</h1>
-  <div class="spacer"></div>
   <div class="flow" style="flex:none">
-    <div class="node"><div class="disc" style="color:#e7b84d"><svg><use href="#i-paper"/></svg></div><p class="lb">手元にある紙</p><p class="sb">プリント・ノート・テスト</p></div>
+    <div class="node"><div class="disc" style="width:72px;height:72px;color:var(--sun)"><svg><use href="#i-paper"/></svg></div><p class="lb" style="font-size:22px">手元にある紙</p></div>
     <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:#9fd3c0"><svg><use href="#i-ai"/></svg></div><p class="lb">AIに読ませる</p><p class="sb">今日の 1〜2</p></div>
+    <div class="node"><div class="disc" style="width:72px;height:72px"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:22px">AIに読ませる</p></div>
     <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:#ed705e"><svg><use href="#i-quiz"/></svg></div><p class="lb">わが子用に作り直す</p><p class="sb">今日の 3〜5</p></div>
+    <div class="node"><div class="disc" style="width:72px;height:72px;color:var(--coral)"><svg><use href="#i-quiz"/></svg></div><p class="lb" style="font-size:22px">わが子用に作り直す</p></div>
   </div>
-  <div class="spacer"></div>
-  <p class="lead">入口が違うだけ。だから今日は、まるごと1本でやります。</p>
-  <aside hidden>今日のいちばん大事な一言。ゆっくり読む。
-
-「調べものも、復習ノートも、写真から教材にするのも、やっていることは同じでした。」</aside>
-</section>
-
-<!-- 4 -->
-<section class="slide" data-t="困っていたこと">
-  <p class="eyebrow">困っていることで、いちばん多かったのが</p>
-  <div class="bubbles">
+  <div class="gap-m"></div>
+  <div class="bubbles" style="margin:0">
     <p class="bubble">プロンプトの書き方が分からない</p>
     <p class="bubble r">暴走されそうで、どう頼んでいいか分からない</p>
   </div>
-  <p class="lead">なので、テーマより先に “頼み方” から。</p>
-  <aside hidden>2つとも声に出して読む。「同じことを書いてくださった方が何人もいました」と添える。
+  <div class="livebar"><button class="btn ghost" data-open="https://dashboard-one-beta-35.vercel.app/seminar-survey.html">結果ページを開く</button>
+    <p class="note">困っていることは、この2つがいちばん多かったです。<b>なので、テーマより先に“頼み方”から。</b></p></div>
+  <aside hidden>①上位3つを読む ②「ぜんぶ同じ話でした」── 入口が違うだけ。だから今日はまるごと1本でやる
+③下の2つを読む →「なので、テーマより先に頼み方から始めます」
 
-ここで「今日はそこから始めます」とつなぐ。</aside>
+結果ページを開いて、名前が出ていないこと・自由記述も載せていることを見せる（30秒）。
+長居しない。ここは入口。</aside>
 </section>
 
-<!-- 5 -->
 <section class="slide" data-t="今日やること">
   <h2>今日やること</h2>
   <div class="flow">
@@ -341,47 +325,76 @@ body.clean .hud,body.clean .prog{display:none}
 この5つの絵が、このあと右上にずっと出ている。迷ったらここに戻る、と伝えておく。</aside>
 </section>
 
-<!-- 6 -->
-<section class="slide" data-t="1 ふつうに話しかけるだけ">
-  <div class="head"><div class="num">1</div><h2>頼み方</h2>
-    <div class="rail"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
+<!-- 4 AIは使うたびにお金がかかる -->
+<section class="slide" data-t="AIは使うたびにお金がかかる">
+  <p class="eyebrow">先に、しくみの話を少しだけ ／ AIで何か作りたい方へ</p>
   <div class="gap-s"></div>
-  <p class="lead">正直に言うと、わたしも「型」では書いていません。</p>
-  <div class="chat">
-    <div class="turn"><div class="ava me">あなた</div>
-      <p class="say">子どもの数学のプリントなんだけど、<br>これ見て、何やってるか教えて。テストに出そうなとこも。</p></div>
-    <div class="turn ai"><div class="ava ai">AI</div>
-      <p class="say">このプリントは<b>中2・一次関数</b>の範囲です。<br>覚えることは5つ、つまずきやすいのは2つ ──</p></div>
+  <h2>AIは、使うたびにお金がかかります</h2>
+  <p class="note" style="margin-top:8px">無料に見えるものも、どこかで誰かが払っています。だから「どこに作るか」で、話がまるきり変わります。</p>
+  <div class="gap-m"></div>
+  <div class="row">
+    <div class="card">
+      <p class="tag">誰にでも配るアプリ</p>
+      <div class="flow" style="margin:12px 0 16px">
+        <div class="node"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">みんな</p></div>
+        <div class="arw"><svg><use href="#i-arw"/></svg></div>
+        <div class="node"><div class="disc" style="width:60px;height:60px;color:var(--sky)"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">AI</p><p class="sb" style="font-size:16px">1回ごとに料金</p></div>
+        <div class="arw"><svg><use href="#i-arw"/></svg></div>
+        <div class="node"><div class="disc" style="width:60px;height:60px;color:var(--coral)"><svg><use href="#i-x"/></svg></div><p class="lb" style="font-size:18px">作った人に<br>請求</p></div>
+      </div>
+      <p>使われるたびに<b>作った側</b>に料金。だから、こういうものは<b>有料</b>になります。<br><b>鍵を中に置けば？</b> ── 公開しているページの鍵は、誰にでも取り出せます。</p>
+    </div>
+    <div class="card">
+      <p class="tag">自分のところに作る</p>
+      <div class="flow" style="margin:12px 0 16px">
+        <div class="node"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">あなた</p></div>
+        <div class="arw"><svg><use href="#i-arw"/></svg></div>
+        <div class="node"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">自分のAI</p><p class="sb" style="font-size:16px">もう持っている</p></div>
+        <div class="arw"><svg><use href="#i-arw"/></svg></div>
+        <div class="node"><div class="disc" style="width:60px;height:60px;color:var(--sage)"><svg><use href="#i-check"/></svg></div><p class="lb" style="font-size:18px">追加の<br>お金なし</p></div>
+      </div>
+      <p><b>自分のアカウントの中で動く</b>ので、追加のお金がかかりません。<br>すでに持っているものを、<b>自分の形にするだけ</b>です。</p>
+    </div>
   </div>
-  <p class="lead" style="font-size:31px">話しかけるだけで、AIのほうが整えてくれます。</p>
-  <aside hidden>いちばんのつかみ。正直に言う。
+  <div class="gap-m"></div>
+  <div class="callout sage"><svg><use href="#i-check"/></svg><p class="t"><b>だから今日は、アプリを配るのではなく「ご自分のところに作る」形でお見せします。</b><br>人に渡せない（共有がない）のは、そのうらがえしです。</p></div>
+  <aside hidden>売り込みにしない。**しくみの話**として淡々と。AIで何か作りたい人には、ここがいちばん役に立つ。
 
-「お知らせには『頼み方の型』と書きましたが、白状すると、わたし自身そんな書き方していません。
-ふつうに、人に話すみたいに頼んでいます。それで通じます。」
+言い方 ──
+・AIは使うたびにお金がかかる。無料に見えるものも、どこかで誰かが払っている
+・だから「ずっと無料・登録なし」で配れるものには、たいてい中にAIがいない
+・中にAIが入っているものが月額なのは、そういう理由
+・でも、自分のアカウントの中に作るなら話がちがう。もう持っているものを使うだけ
 
-アンケートの「プロンプトの書き方が分からない」への答えがここ。
-書き方は要りません、と先に言い切ってしまう。</aside>
+あとで出てくる漢字の紙のアプリは、この**左側**（AIなし）。だから登録も契約も要らない。そこで回収する。
+アンケートの「AIと個人情報・お金の安全な付き合い方」は、この話の続き。次の回の予告に使える。</aside>
 </section>
 
-<!-- 6b -->
-<section class="slide" data-t="1 これだけ言うと変わる">
-  <div class="head"><div class="num">1</div><h2>ただ、これだけ言うと変わります</h2>
+<!-- 5 頼み方（1枚に） -->
+<section class="slide" data-t="1 ふつうに話しかけるだけ">
+  <div class="head"><div class="num">1</div><h2>頼み方 ── ふつうに話しかけるだけ</h2>
     <div class="rail"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
-  <div class="gap-m"></div>
-  <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
-    <div class="tile"><svg><use href="#i-paper"/></svg><p class="k">材料を渡す</p><p class="v">「この写真を見て」<br>「この資料だけで」</p><p class="note">手ぶらで聞くと、作り話が混じります。</p></div>
-    <div class="tile"><svg><use href="#i-q"/></svg><p class="k">？ のままでいい</p><p class="v">「読めないところは<br>？ のままにして」</p><p class="note">埋めさせないと、嘘が止まります。</p></div>
-    <div class="tile hot"><svg><use href="#i-loop"/></svg><p class="k">ちがったら</p><p class="v">「そうじゃなくて、<br>◯◯にして」</p><p class="note">言い直せます。何度でも。</p></div>
+  <p class="lead" style="margin-top:12px">正直に言うと、わたしも「型」では書いていません。</p>
+  <div class="gap-s"></div>
+  <div class="chat" style="flex:none">
+    <div class="turn"><div class="ava me">あなた</div>
+      <p class="say">子どもの数学のプリントなんだけど、これ見て、何やってるか教えて。テストに出そうなとこも。</p></div>
   </div>
-  <div class="callout"><svg><use href="#i-check"/></svg><p class="t">暴走しても、こわれません。言い直せば、やり直せます。</p></div>
+  <div class="gap-m"></div>
+  <p class="lead" style="font-size:30px">ただ、<b>これだけ言うと変わります</b>。</p>
+  <div class="gap-s"></div>
+  <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+    <div class="tile"><svg><use href="#i-paper"/></svg><p class="k">材料を渡す</p><p class="v" style="font-size:27px">「この写真を見て」</p><p class="note">手ぶらで聞くと、作り話が混じります。</p></div>
+    <div class="tile"><svg><use href="#i-q"/></svg><p class="k">？ のままでいい</p><p class="v" style="font-size:27px">「読めないところは<br>？ のままにして」</p><p class="note">埋めさせないと、嘘が止まります。</p></div>
+    <div class="tile hot"><svg><use href="#i-loop"/></svg><p class="k">ちがったら</p><p class="v" style="font-size:27px">「そうじゃなくて、<br>◯◯にして」</p><p class="note">言い直せます。何度でも。</p></div>
+  </div>
   <div class="livebar"><button class="btn" data-prompt>うまくいった頼み方をコピー</button>
-    <p class="note">配るのは「型」ではなく、わたしがうまくいったときの<b>言い方の見本</b>です。自分の言葉に変えて大丈夫。</p></div>
+    <p class="note"><b>暴走しても、こわれません。言い直せば、やり直せます。</b>配るのは「型」ではなく、言い方の見本です。</p></div>
   <template class="ptpl" data-title="1　うまくいった頼み方（見本）">【1　うまくいった頼み方の見本】
 型ではありません。自分の言葉に変えて大丈夫です。
 慣れないうちは、これをそのままコピーして【　】だけ書き替えてください。
 --------------------
 【中学2年生】の【数学】のプリントの写真を渡します。これを見て教えてください。
-
 ・はじめに、何の単元かを3行で
 ・つぎに、覚えることを5つまで
 ・最後に、つまずきやすいところを2つ
@@ -392,15 +405,14 @@ body.clean .hud,body.clean .prog{display:none}
 ・【中学2年生】が習っていない言葉は使わない
 
 ※ちがう答えが来たら「そうじゃなくて、◯◯にして」と言えば直ります。</template>
-  <aside hidden>「暴走されそうで、どう頼んでいいか分からない」への答えがここ。
+  <aside hidden>いちばんのつかみ。正直に言う。
+「お知らせには『頼み方の型』と書きましたが、白状すると、わたし自身そんな書き方していません。
+ふつうに、人に話すみたいに頼んでいます。それで通じます。」
 
-3つ目（赤いタイル）がいちばん効く。「失敗しても消えません。言い直せばいい」。
-ここで肩の力が抜けると、あとが全部ラクになる。
-
-ボタンを押すとコピーされるので、Zoomのチャットとオプチャに貼る。</aside>
+3つのうち、赤いタイル（言い直せる）がいちばん効く。ここで肩の力が抜ける。
+アンケートの2つの悩みに、ここで両方答える。</aside>
 </section>
 
-<!-- 7 -->
 <section class="slide" data-t="2 写真で読ませる">
   <div class="head"><div class="num">2</div><h2>写真で読ませる</h2>
     <div class="rail"><span>1</span><span class="on">2</span><span>3</span><span>4</span><span>5</span></div></div>
@@ -428,47 +440,52 @@ body.clean .hud,body.clean .prog{display:none}
 あとでご自分の紙でできます、と一言。</aside>
 </section>
 
-<!-- 8 -->
-<!-- しくみの話 → だから Muse -->
-<section class="slide" data-t="AIは使うたびにお金がかかる">
-  <p class="eyebrow">ここで、しくみの話を少しだけ</p>
-  <div class="gap-s"></div>
-  <h2>AIは、使うたびにお金がかかります</h2>
-  <p class="note" style="margin-top:10px">「わが子専用の道具」を、どこに作るか。ここが分かれ道です。</p>
+<!-- 7 作り方 -->
+<section class="slide" data-t="3 写真1枚から、ノートになるまで">
+  <div class="head"><div class="num">3</div><h2>写真1枚から、ノートになるまで</h2>
+    <div class="rail"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+  <p class="lead" style="margin-top:12px">やることは2つだけ。<b>最初の1回</b>と、<b>毎週のこと</b>。</p>
   <div class="gap-m"></div>
   <div class="row">
     <div class="card">
-      <p class="tag">誰にでも配れるアプリ</p>
-      <p class="v">AIは<br>入れられない</p>
-      <p>入れると、使われるたびに<b>作った側</b>にお金がかかります。<br>「じゃあ鍵を中に置けば」── <b>公開ページの鍵は、誰にでも取り出せます。</b></p>
+      <p class="tag">最初の1回だけ</p>
+      <p class="v">話しかけて、<br>作ってもらう</p>
+      <p>Muse に「わが子専用の復習ノートを作って」と頼むだけ。<br>出てきたものを見て、ちがうところを言えば直ります。<b>一言では出ません。それでいいんです。</b></p>
+      <div style="margin-top:14px"><button class="btn" data-prompt>この頼み文をコピー</button></div>
     </div>
     <div class="card">
-      <p class="tag">自分のところに作る</p>
-      <p class="v">AIが<br>そのまま使える</p>
-      <p><b>自分のアカウントの中で動く</b>ので、追加のお金がかかりません。<br>すでに持っているものを、自分の形にするだけです。</p>
+      <p class="tag">毎週やること（ここからは文章を打ちません）</p>
+      <div class="steps">
+        <p class="st"><b>1</b>　テストやプリントを<b>写真に撮る</b>（PDFでもOK）</p>
+        <p class="st"><b>2</b>　スペースの<b>「プリントを追加」</b>を押して入れる</p>
+        <p class="st"><b>3</b>　<b>復習ノートと問題</b>ができる（×の場所まで読みます）</p>
+        <p class="st"><b>4</b>　解いて「わかった／まだ」。<b>「まだ」は次の日に出てくる</b></p>
+      </div>
     </div>
   </div>
   <div class="gap-m"></div>
-  <div class="callout sage"><svg><use href="#i-check"/></svg><p class="t"><b>だから、わが子専用の復習ノートは「自分のところ」に作ります。</b><br>人に渡せない（共有がない）のは、そのうらがえしです。</p></div>
-  <aside hidden>売り込みにしない。**しくみの話**として淡々と。
+  <div class="callout sage"><svg><use href="#i-cam"/></svg><p class="t">写真を入れたあとは、<b>一度も文章を打ちません。</b>押すのはボタンだけです。</p></div>
+  <template class="ptpl" data-title="3　わが子専用の復習ノートを作ってもらう（最初の1回）">【3　最初の1回だけ：スペースを作ってもらう】
+Muse（muse.ai）を開いて、この文を送ります。
+--------------------
+「わが子専用の復習ノート」というスペースを作ってください。
 
-言い方 ──
-・AIは、使うたびにお金がかかる。無料に見えるものも、どこかで誰かが払っている
-・だから「ずっと無料・登録なし」で配れるものには、たいてい中にAIがいない
-・逆に、中にAIが入っているものが月額なのは、そういう理由
+・テストやプリントの写真（PDFも）を入れると、何の問題だったかを読み取って、ノートにしてほしい
+・×が付いているところは、どこが分かっていないのかが分かるように書いてほしい
+・そのプリントから復習問題を作って、1問ずつ「わかった」「まだ」を残せるようにしてほしい
+・「まだ」の問題が、次の日にまとめて出てくるようにしてほしい
+・教科ごとに分けて、子どもが2人いても切りかえられるようにしてほしい
 
-・でも、**自分のアカウントの中に作る**なら話がちがう。自分がもう持っているものを使うだけ
-・だから今日は、アプリを配るのではなく、**ご自分のところに作る形**でお見せします
+うちは【小学2年生】です。
+まず作ってみてください。おかしいところは、わたしが言うので直してください。</template>
+  <aside hidden>**ここが今日の「作り方」。** タイトルの「写真1枚から」に答えるページ。
 
-→ そのまま「それが、これです」でMuseへ。
+左＝最初の1回。右＝毎週のこと。
+「大変そう」と思われないよう、**毎週やることは4つだけ・文章は打たない**を強調する。
 
-あとで出てくる漢字の紙のアプリは、この左側（AIなし）。
-だから登録も契約も要らないし、お子さんのタブレットからでも開ける。そこで回収する。
-
-アンケートの「AIと個人情報・お金の安全な付き合い方」は、この話の続き。次の回の予告に使える。</aside>
+このあと、実物でこの4つをそのままなぞる。</aside>
 </section>
 
-<!-- 3 Muse のスペース（メイン） -->
 <section class="slide" data-t="3 Muse のスペースで復習ノートに">
   <div class="head"><div class="num">3</div><h2>Muse の<b>スペース</b>で復習ノートに</h2>
     <div class="rail"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
@@ -488,7 +505,6 @@ body.clean .hud,body.clean .prog{display:none}
 🔴 画面共有の前に、子どもの名前が出ているところを確かめる。</aside>
 </section>
 
-<!-- 3-2 高校生でも -->
 <section class="slide" data-t="3 小2でも高1でも、同じ画面">
   <div class="head"><div class="num">3</div><h2>小2の漢字でも、高1の数学でも</h2>
     <div class="rail"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
@@ -508,49 +524,35 @@ body.clean .hud,body.clean .prog{display:none}
 「うちの子にはまだ早い」と思われないよう、両方見せる。</aside>
 </section>
 
-<!-- 3-3 作り方 -->
-<section class="slide" data-t="3 作り方は、話しかけて直すだけ">
-  <div class="head"><div class="num">3</div><h2>作り方は、話しかけて、直していくだけ</h2>
-    <div class="rail"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+<!-- 役割分担 -->
+<section class="slide" data-t="AIにやらせること、子どもにやらせること">
+  <p class="eyebrow">ここだけは、道具の話ではありません</p>
   <div class="gap-s"></div>
-  <p class="lead">一言ではできません。わたしも何回も言い直しました。</p>
+  <h2>どこまでAIにやらせるか</h2>
   <div class="gap-m"></div>
-  <div class="chat">
-    <div class="turn"><div class="ava me">あなた</div>
-      <p class="say">子どものプリントを入れたら復習ノートになる画面がほしい。<br>まちがえた問題だけ、次の日にまた出てくるようにして。</p></div>
-    <div class="turn ai"><div class="ava ai">AI</div>
-      <p class="say">スペースを作りました。写真かPDFを入れると ──</p></div>
-    <div class="turn"><div class="ava me">あなた</div>
-      <p class="say">教科で分けたい。あと、子どもが2人いるから切りかえたい。</p></div>
+  <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+    <div class="tile"><svg><use href="#i-ai"/></svg><p class="k">AI にやらせる</p>
+      <p class="v" style="font-size:26px">読む・まとめる<br>問題を作る<br>印刷の形にする</p>
+      <p class="note">ぜんぶ「作業」です。親が夜なべでやっていたところ。</p></div>
+    <div class="tile hot"><svg><use href="#i-who"/></svg><p class="k">子ども がやる</p>
+      <p class="v" style="font-size:26px">解く・考える<br>「わかった／まだ」を<br>自分で言う</p>
+      <p class="note">ここは代わってもらいません。<b>答えを先に見せない。</b></p></div>
+    <div class="tile"><svg><use href="#i-check"/></svg><p class="k">親 がやる</p>
+      <p class="v" style="font-size:26px">合っているかを<br>見る（1分）</p>
+      <p class="note">元の紙と見比べる。これが次の <b>4</b> の話です。</p></div>
   </div>
-  <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button>
-    <p class="note">🔴 人に見せる「共有」はまだありません。お子さんに渡すものは、このあとの <b>5</b>（印刷）で。</p></div>
-  <template class="ptpl" data-title="3　わが子専用の復習ノート（Muse のスペース）">【3　復習ノートにまとめる】
-Muse（muse.ai）を開いて、この文を送ります。
---------------------
-「わが子専用の復習ノート」というスペースを作ってください。
+  <div class="gap-m"></div>
+  <div class="callout sage"><svg><use href="#i-check"/></svg><p class="t">AIを使うと、子どもが考えなくなる ── ではなく。<br><b>考える時間を増やすために、作業のほうをAIに渡します。</b></p></div>
+  <aside hidden>**今日いちばん「教育の話」をするページ。** ここは道具の説明をしない。
 
-・テストやプリントの写真（PDFも）を入れると、何の問題だったかを読み取って、ノートにしてほしい
-・×が付いているところは、どこが分かっていないのかが分かるように書いてほしい
-・そのプリントから復習問題を作って、1問ずつ「わかった」「まだ」を残せるようにしてほしい
-・「まだ」の問題が、次の日にまとめて出てくるようにしてほしい
-・教科ごとに分けて、子どもが2人いても切りかえられるようにしてほしい
+言い方 ──
+・AIにやらせているのは、ぜんぶ作業。読む・まとめる・問題を作る・印刷の形にする
+・うちが毎週、夜に手でやっていたところです
+・子どもがやることは、1つも減っていません。**むしろ解く時間が増えます**
+・だから「答えを先に見せない」。問題ができたら画面を閉じて、紙で渡す
 
-うちは【小学2年生】です。
-まず作ってみてください。おかしいところは、わたしが言うので直してください。</template>
-  <aside hidden>1 で言った「暴走しても、こわれません」の実例がここ。
-出てきたものを見て、ちがうところを言う。それだけで形になっていく。
-
-🔴 まれに「作成に失敗しました」と出るが、できていることがある。
-押し直す前に、いちど一覧に戻って確かめる（二重に作られる）。
-
-🔴 Muse は18歳以上。お子さんのアカウントは作れない。
-「一人ひとりに持たせる」はできないので、親の画面でお子さんごとに分ける形になる、と言う。</aside>
+ここで、心配している方の顔がゆるむ。急がない。</aside>
 </section>
-
-
-
-<!-- 9 -->
 <section class="slide" data-t="4 想定問題を作る">
   <div class="head"><div class="num">4</div><h2>想定問題を作る</h2>
     <div class="rail"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
@@ -592,7 +594,6 @@ Muse（muse.ai）を開いて、この文を送ります。
 アンケートの「内容が合っているか精査する方法も知りたい」への答えがここ。</aside>
 </section>
 
-<!-- 10 -->
 <section class="slide dark" data-t="「直した点」が出たら成功">
   <p class="eyebrow">ここまで来たら、今日のゴールです</p>
   <div class="gap-s"></div>
@@ -609,7 +610,6 @@ Muse（muse.ai）を開いて、この文を送ります。
 「直した点」が出た画面をその場で見せて、何が直ったかを読み上げる。生の例がいちばん効く。</aside>
 </section>
 
-<!-- 11 -->
 <section class="slide" data-t="5 印刷できる形にして終わり">
   <div class="head"><div class="num">5</div><h2>印刷できる形にして終わり</h2>
     <div class="rail"><span>1</span><span>2</span><span>3</span><span>4</span><span class="on">5</span></div></div>
@@ -637,82 +637,56 @@ Muse（muse.ai）を開いて、この文を送ります。
 時間が押していたら、このページは短く流してよい。</aside>
 </section>
 
-<!-- 12 -->
+<!-- 13 小学生なら -->
 <section class="slide" data-t="小学生なら（毎週の漢字）">
   <p class="eyebrow">小学生の場合は、同じ手順がこうなります</p>
   <div class="gap-s"></div>
   <h2>毎週の漢字テストを、まるごと</h2>
-  <div class="flow">
-    <div class="node"><div class="disc" style="color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb">学校のプリント</p><p class="sb">今週の6文字</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc"><svg><use href="#i-ai"/></svg></div><p class="lb">読み方ごとに例文</p><p class="sb">習った漢字だけで</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:var(--coral)"><svg><use href="#i-quiz"/></svg></div><p class="lb">かなに開いて問題に</p><p class="sb">書き取りテスト</p></div>
-    <div class="arw"><svg><use href="#i-arw"/></svg></div>
-    <div class="node"><div class="disc" style="color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb">50問テスト対策</p><p class="sb">たまった分から</p></div>
-  </div>
-  <div class="callout sage"><svg><use href="#i-loop"/></svg><p class="t">これ、うちは毎週 手で作っていました。<br>中学の数学と、やっていることは同じです。</p></div>
-  <div class="livebar"><button class="btn" data-prompt>チャットに貼る文をコピー</button>
-    <p class="note">教科がちがっても、紙がちがっても、頼み方は <b>1</b> のまま。話しかけて、材料を渡すだけ。</p></div>
-  <template class="ptpl" data-title="小学生の漢字（毎週のテスト対策）">【小学生の漢字テスト対策】
-学校のプリントの写真を貼ってから、この文を送ります。
---------------------
-この写真は【小学2年生の、今週の漢字プリント】です。
-
-① まず、出ている漢字と、その読み方を全部書き出してください
-② 読み方ひとつにつき、例文を1つ作ってください。形は
-　　語（よみ）：例文
-③ 例文の条件
-・【小学2年生】までに習う漢字だけを使う。それ以外はひらがなで書く
-・どうしても必要な言葉は、漢字のうしろに（ ）でよみを付ける
-・1文は短く。言葉と言葉のあいだは、半角スペースで区切る
-・子どもの生活の場面にする（学校・家・あそび・季節）
-④ 最後に、同じ例文の「書き取り問題」を作ってください。
-　出題する語だけを ひらがなに開いて、あとは③のままにしてください
-
-やってほしくないこと
-・【小学2年生】がまだ習っていない漢字を、ふりがな無しで使わない
-・写真から読み取れない漢字は、想像で足さずに「？」と書く</template>
-  <aside hidden>ここが「同じ手順が、教科も学年も越える」の証拠。
-
-「うちは毎週、夫が手で作っていました」と正直に言う。手作りの画面と、AIが作った画面を並べて見せる。
-50問テストの話もここで。「たまった19回分から50問作って」でできる。</aside>
-</section>
-
-<!-- 13 -->
-<section class="slide" data-t="漢字テスト印刷アプリ（実物）">
-  <p class="eyebrow">アンケートのご希望から作りました</p>
   <div class="gap-s"></div>
-  <h2>漢字テストは、アプリにしました</h2>
+  <div class="flow" style="flex:none">
+    <div class="node"><div class="disc" style="width:66px;height:66px;color:var(--sky)"><svg><use href="#i-cam"/></svg></div><p class="lb" style="font-size:21px">学校のプリント</p><p class="sb">今週の6文字</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="width:66px;height:66px"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:21px">漢字を出してもらう</p><p class="sb">読みと例文も</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="width:66px;height:66px;color:var(--coral)"><svg><use href="#i-app"/></svg></div><p class="lb" style="font-size:21px">アプリに貼る</p><p class="sb">その字だけの紙</p></div>
+    <div class="arw"><svg><use href="#i-arw"/></svg></div>
+    <div class="node"><div class="disc" style="width:66px;height:66px;color:var(--sun)"><svg><use href="#i-print"/></svg></div><p class="lb" style="font-size:21px">印刷して渡す</p><p class="sb">50問テストも</p></div>
+  </div>
   <div class="gap-s"></div>
   <div class="live" data-src="https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/">
     <div class="ph">
-      <svg style="width:96px;height:96px;color:var(--coral)"><use href="#i-app"/></svg>
+      <svg style="width:80px;height:80px;color:var(--coral)"><use href="#i-app"/></svg>
       <p class="lead">押すと、ここで実物が動きます</p>
       <button class="btn coral" data-load>ここに出す</button>
-      <p class="note"><b>学校の今週の漢字を、そのまま貼れます。</b>学年や漢検の級からでもOK。小1から中3まで。AIの契約も、アプリの登録も要りません。</p>
+      <p class="note"><b>学校の今週の漢字を、そのまま貼れます。</b>小1から中3まで。<b>AIの契約も、アプリの登録も要りません</b>（さっきの絵の左側です）。</p>
     </div>
   </div>
   <div class="livebar"><button class="btn ghost" data-open="https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/">別のタブで開く</button>
     <button class="btn" data-prompt>チャットに貼る文をコピー</button>
-    <p class="note">作るたびに問題が入れかわります。</p></div>
-  <template class="ptpl" data-title="漢字テスト印刷アプリのURL">【漢字テストが印刷できるアプリ】
-学校の今週の漢字を、そのまま貼れます（50問テストの範囲も）。
-学年や漢検の級からでもOK。A4の問題と答えが出ます。小1から中3まで。
-作るたびに問題が入れかわります。AIの契約も、アプリの登録も要りません。
-
+    <p class="note">これ、うちは毎週 手で作っていました。中学の数学と、やっていることは同じです。</p></div>
+  <template class="ptpl" data-title="小学生の漢字（毎週のテスト対策）">【小学生の漢字テスト対策】
+① 学校のプリントの写真を、AIに貼って、この文を送ります。
+--------------------
+この写真は【小学2年生の、今週の漢字プリント】です。
+出てくる漢字（テストに出る字）だけを、スペース区切りで並べて出してください。
+説明や番号は要りません。読めない字は飛ばしてください。
+--------------------
+② 出てきた漢字を、このアプリの「学校の漢字を、そのまま入れる」に貼ります。
+　A4の問題と答えが出ます（50問テストの範囲もそのままでOK）。
 https://smanato.github.io/oyako-learning-atelier/apps/kanji-print/</template>
   <aside hidden>見せる順 ──
 ①「学校の漢字を、そのまま入れる」に今週の字を貼る →「問題を作る」
 ②「例文の中で出す」を入れて、出しかたを 書く／読み／えらぶ と変える
 ③ 印刷プレビュー（問題の紙・答えの紙）
 
-ボタンでURLがコピーされるので、Zoomのチャットとオプチャに貼る。
+🔴 さっきのお金の絵を回収する：「このアプリは中にAIがいません。だから登録も契約も要りません」
 
 ■ 聞かれたら
 Q 漢検の練習用ですか？
 A ちがいます。**学校のプリントの復習用**です。級は「どこまでの漢字か」の目安に置いてあるだけ。
-　今週の字をそのまま貼れば、その字だけの紙が出ます。</aside>
+Q 写真をアプリに直接入れられないの？
+A 入れられません。入れるとAIが要って、使うたびにお金がかかるからです（さっきの絵の左側）。
+　だから「ご自分のAIに読ませて、出てきた字を貼る」形にしています。</aside>
 </section>
 
 <section class="slide" data-t="資料がたまったら Gemini Notebook">
@@ -757,7 +731,6 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
 ・チャットは1日50回まで。音声解説は1日3本まで</aside>
 </section>
 
-<!-- 使い分け -->
 <section class="slide" data-t="どっちを使う？">
   <p class="eyebrow">2つ出てきたので、ここで整理します</p>
   <div class="gap-s"></div>
@@ -789,7 +762,6 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
 次の回でやる「学校調べ」は Notebook の回になる、と予告してよい。</aside>
 </section>
 
-<!-- おまけ -->
 <section class="slide" data-t="おまけ Enhancer 4 Google">
   <p class="eyebrow">おまけ ／ 入れなくても、今日の手順は全部できます</p>
   <div class="gap-s"></div>
@@ -810,7 +782,6 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
 3つ目（サイトをまとめて資料に）は、学校選びの回でちゃんとやりたい、と予告しておく。</aside>
 </section>
 
-<!-- 今日おぼえて帰ること -->
 <section class="slide dark" data-t="今日おぼえて帰ること">
   <p class="eyebrow">自分でやらなくても、知っているだけで効きます</p>
   <div class="gap-s"></div>
@@ -843,7 +814,6 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
 「ぜんぶ、今日の画面の中で出てきたことです」で締める。</aside>
 </section>
 
-<!-- 13 -->
 <section class="slide" data-t="お渡しするもの">
   <p class="eyebrow">お渡しするもの</p>
   <div class="gap-s"></div>
@@ -859,7 +829,6 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
   <aside hidden>拾えなかった質問は、アーカイブの説明欄に書く、と伝える。</aside>
 </section>
 
-<!-- 14 -->
 <section class="slide dark" data-t="終わり">
   <p class="eyebrow">ありがとうございました</p>
   <div class="gap-m"></div>
@@ -873,6 +842,7 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
 
 次にやりたいこととして挙がっているもの（エクセルの自動化／同じデザインで教材を作り続ける／AIと個人情報・お金）も、聞かれたら紹介する。</aside>
 </section>
+
 
 <div class="psheet" id="psheet">
   <div class="hd"><span class="ti" id="pTitle"></span>
