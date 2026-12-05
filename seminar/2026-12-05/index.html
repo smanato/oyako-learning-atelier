@@ -203,7 +203,7 @@ b{color:var(--ink-deep)}
 .tlabel{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:160px}
 .tlabel svg{width:74px;height:74px;color:var(--coral)}
 .tlabel p{margin:0;font-family:var(--display);font-size:35px;font-weight:700;color:var(--coral);white-space:nowrap;letter-spacing:.04em}
-.troubles .bubbles{flex:none;width:880px;margin:0}
+.troubles .bubbles{flex:none;width:1010px;margin:0}
 /* ピンクのマーカー */
 .mk{background-image:linear-gradient(transparent 56%, rgba(233,118,152,.52) 56%);
   background-repeat:no-repeat;background-size:0% 100%;padding:0 2px}
@@ -368,13 +368,15 @@ body.clean .hud,body.clean .prog{display:none}
   <p class="lead">手元にある紙を、AIに読ませて、わが子用に作り直す ── <b>入口が違うだけでした。</b></p>
   <div class="troubles">
     <div class="tlabel"><svg><use href="#i-who"/></svg><p>困りごと</p></div>
-    <div class="bubbles" style="gap:14px;flex:none">
-      <p class="bubble step" style="font-size:27px;padding:16px 26px"><span class="mk">プロンプトの書き方が分からない</span></p>
-      <p class="bubble r step" style="font-size:27px;padding:16px 26px"><span class="mk">暴走されそうで、頼み方がこわい</span></p>
+    <div class="bubbles" style="gap:10px;flex:none">
+      <p class="bubble step" style="font-size:24px;padding:11px 22px"><span class="mk">プロンプトの入力の仕方が、初期からつまずいている</span></p>
+      <p class="bubble r step" style="font-size:24px;padding:11px 22px"><span class="mk">もうひと段階 使いこなしたいけど、どう使っていいか分からない</span></p>
+      <p class="bubble step" style="font-size:24px;padding:11px 22px"><span class="mk">暴走されそうで、どう頼んでいいか分からない</span></p>
+      <p class="bubble r step" style="font-size:24px;padding:11px 22px"><span class="mk">子どもの勉強に使いたいけど、なかなか上手くいかない</span></p>
     </div>
   </div>
   <div class="livebar"><button class="btn ghost" data-open="https://dashboard-one-beta-35.vercel.app/seminar-survey.html">結果ページを開く</button>
-    <p class="note">困っていることは、この2つがいちばん多かったです。<b>なので、テーマより先に“頼み方”から。</b></p></div>
+    <p class="note">困っていることは、<b>ほとんどが“頼み方”</b>でした。<b>なので、テーマより先にそこから。</b></p></div>
   <aside hidden>①上位3つを読む ②「ぜんぶ同じ話でした」── 入口が違うだけ。だから今日はまるごと1本でやる
 ③下の2つを読む →「なので、テーマより先に頼み方から始めます」
 
