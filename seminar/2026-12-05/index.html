@@ -194,10 +194,10 @@ b{color:var(--ink-deep)}
 /* --- 登場アニメ（1つずつ浮き上がる） --- */
 .chara{position:absolute;pointer-events:none;z-index:2}
 .chara video{display:block;width:100%;height:100%;object-fit:cover}
-.chara.blend video{mix-blend-mode:darken}
-.chara.round video{border-radius:50%;box-shadow:0 10px 28px rgba(0,0,0,.32)}
+.chara video{filter:drop-shadow(0 10px 22px rgba(30,45,38,.22))}
 .museb{display:flex;align-items:center;gap:18px;justify-content:center;margin:0}
-.museb img,.museb video{width:96px;height:96px;border-radius:50%;display:block;box-shadow:0 6px 22px rgba(0,0,0,.28);object-fit:cover}
+.museb img{width:96px;height:96px;border-radius:50%;display:block;box-shadow:0 6px 22px rgba(0,0,0,.28);object-fit:cover}
+.museb video{width:124px;height:124px;display:block;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))}
 @media (prefers-reduced-motion: no-preference){
   .slide.on .museb img,.slide.on .museb video{animation:floaty 3.4s ease-in-out 1.9s infinite}
 }
@@ -317,7 +317,7 @@ body.clean .hud,body.clean .prog{display:none}
   </div>
   <div class="gap-m"></div>
   <div class="museb pop">
-    <video src="img/muse-hello.mp4" muted loop playsinline autoplay preload="auto"></video>
+    <video src="img/muse-hello.webm" muted loop playsinline autoplay preload="auto"></video>
     <p>今日つかうのは <b>Muse（ミューズ）</b> の「スペース」<span class="sm">話しかけて作る、自分専用の画面です</span></p>
   </div>
   <div class="spacer"></div>
@@ -645,7 +645,7 @@ Muse（muse.ai）を開いて、この文をそのまま送ります。
 
 <!-- 役割分担 -->
 <section class="slide" data-t="AIにやらせること、子どもにやらせること">
-  <div class="chara blend" style="right:56px;top:34px;width:176px;height:176px"><video src="img/muse-point.mp4" muted loop playsinline preload="auto"></video></div>
+  <div class="chara" style="right:44px;top:22px;width:196px;height:196px"><video src="img/muse-point.webm" muted loop playsinline preload="auto"></video></div>
   <p class="eyebrow">ここだけは、道具の話ではありません</p>
   <div class="gap-s"></div>
   <h2>どこまでAIにやらせるか</h2>
@@ -969,7 +969,7 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
 </section>
 
 <section class="slide dark" data-t="終わり">
-  <div class="chara round" style="right:84px;bottom:76px;width:188px;height:188px"><video src="img/muse-bye.mp4" muted loop playsinline preload="auto"></video></div>
+  <div class="chara" style="right:72px;bottom:56px;width:210px;height:210px"><video src="img/muse-bye.webm" muted loop playsinline preload="auto"></video></div>
   <p class="eyebrow">ありがとうございました</p>
   <div class="gap-m"></div>
   <h1>今週のうちに、<br>1枚だけやってみてください</h1>
