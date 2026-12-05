@@ -199,11 +199,11 @@ b{color:var(--ink-deep)}
 }
 @keyframes walkby{from{transform:translateX(-350px)}to{transform:translateX(1545px)}}
 /* --- 困りごと（2枚目） --- */
-.troubles{display:flex;align-items:center;gap:30px;margin:10px 0 0}
-.tlabel{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:150px}
-.tlabel svg{width:64px;height:64px;color:var(--coral)}
-.tlabel p{margin:0;font-family:var(--display);font-size:31px;font-weight:700;color:var(--coral);white-space:nowrap;letter-spacing:.04em}
-.troubles .bubbles{flex:1;margin:0}
+.troubles{display:flex;align-items:center;justify-content:center;gap:26px;margin:10px 0 0}
+.tlabel{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:160px}
+.tlabel svg{width:74px;height:74px;color:var(--coral)}
+.tlabel p{margin:0;font-family:var(--display);font-size:35px;font-weight:700;color:var(--coral);white-space:nowrap;letter-spacing:.04em}
+.troubles .bubbles{flex:none;width:880px;margin:0}
 /* ピンクのマーカー */
 .mk{background-image:linear-gradient(transparent 56%, rgba(233,118,152,.52) 56%);
   background-repeat:no-repeat;background-size:0% 100%;padding:0 2px}
@@ -369,8 +369,8 @@ body.clean .hud,body.clean .prog{display:none}
   <div class="troubles">
     <div class="tlabel"><svg><use href="#i-who"/></svg><p>困りごと</p></div>
     <div class="bubbles" style="gap:14px;flex:none">
-      <p class="bubble step" style="font-size:27px;padding:16px 26px;margin-left:90px"><span class="mk">プロンプトの書き方が分からない</span></p>
-      <p class="bubble r step" style="font-size:27px;padding:16px 26px;margin-right:150px"><span class="mk">暴走されそうで、頼み方がこわい</span></p>
+      <p class="bubble step" style="font-size:27px;padding:16px 26px"><span class="mk">プロンプトの書き方が分からない</span></p>
+      <p class="bubble r step" style="font-size:27px;padding:16px 26px"><span class="mk">暴走されそうで、頼み方がこわい</span></p>
     </div>
   </div>
   <div class="livebar"><button class="btn ghost" data-open="https://dashboard-one-beta-35.vercel.app/seminar-survey.html">結果ページを開く</button>
