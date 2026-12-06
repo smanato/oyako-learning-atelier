@@ -73,6 +73,8 @@ b{color:var(--ink-deep)}
 /* 7枚目の小さい丸。アイコンもそろえて縮める（はみ出すとホバーで線が消える） */
 .disc.sm{width:60px;height:60px;box-shadow:0 8px 18px rgba(37,50,43,.09)}
 .disc.sm svg{width:32px;height:32px}
+/* 丸の中のアイコンは、必ず丸の色に従う（7枚目は .card svg に色を奪われていた） */
+.flow .disc svg{color:inherit}
 .node .lb{font-family:var(--display);font-size:26px;font-weight:700;color:var(--ink-deep);line-height:1.4}
 .node .sb{font-size:18px;color:var(--muted);line-height:1.55}
 .arw{flex:none;color:var(--sun);display:flex;align-items:center;margin-bottom:62px}
