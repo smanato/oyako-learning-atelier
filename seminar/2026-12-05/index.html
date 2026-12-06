@@ -224,6 +224,9 @@ b{color:var(--ink-deep)}
 .chara{position:absolute;pointer-events:none;z-index:2}
 .chara video{display:block;width:100%;height:100%;object-fit:cover}
 .chara video{filter:drop-shadow(0 10px 22px rgba(30,45,38,.22))}
+/* iPhone・iPadのSafariはWebMの透過に対応していない（四角が出る）のでミューを出さない。
+   飾りなので中身は変わらない。Android・パソコンのChrome/Edge/Firefoxは今までどおり。 */
+.no-alpha-video .chara,.no-alpha-video .walklane{display:none}
 .museb{display:flex;align-items:center;gap:18px;justify-content:center;margin:0}
 .museb img{width:96px;height:96px;border-radius:50%;display:block;box-shadow:0 6px 22px rgba(0,0,0,.28);object-fit:cover}
 .museb video{width:124px;height:124px;display:block;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))}
@@ -1092,6 +1095,17 @@ A 分けます。ノートブックは「まとめて1つの答えを出す箱�
 <div class="notes" id="notes"><span class="cap">話すこと（この画面は画面共有にも映ります）</span><div id="notesBody"></div></div>
 
 <script>
+  // WebMの透過が使えないブラウザ（SafariとiOSの全ブラウザ）では、ミューを出さない
+  try {
+    var _ua = navigator.userAgent;
+    if (/AppleWebKit/.test(_ua) && !/Chrome|Chromium|Edg\/|OPR\//.test(_ua)) {
+      document.documentElement.classList.add('no-alpha-video');
+      Array.prototype.forEach.call(
+        document.querySelectorAll('.chara video,.walklane video,.museb video'),
+        function (v) { v.removeAttribute('src'); try { v.load(); } catch (e) {} v.remove(); }
+      );
+    }
+  } catch (e) {}
 (function(){
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var i = 0;
