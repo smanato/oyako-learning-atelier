@@ -57,10 +57,9 @@ b{color:var(--ink-deep)}
   .flow .node .disc{transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s}
   .flow .node .lb,.flow .node .sb{transition:color .2s}
   .flow .node:hover{transform:translateY(-8px)}
-  .flow .node:hover .disc{background:var(--sage)!important;color:#fff!important;border-color:var(--sage)!important;box-shadow:0 14px 30px rgba(74,124,104,.32)}
-  .flow .node:hover .lb{color:var(--sage)}
-  .slide.dark .flow .node:hover .disc{background:#7fd0ab!important;color:#10281e!important;border-color:#7fd0ab!important;box-shadow:0 14px 30px rgba(0,0,0,.4)}
-  .slide.dark .flow .node:hover .lb{color:#bff0d8}
+  /* 色は変えない（7枚目の赤い✗が緑になって意味が反転するため）。浮き上がりと影だけ */
+  .flow .node:hover .disc{box-shadow:0 14px 30px rgba(30,45,38,.22)}
+  .slide.dark .flow .node:hover .disc{box-shadow:0 14px 30px rgba(0,0,0,.45)}
   .tiles .tile{transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
   .tiles .tile:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(30,45,38,.16)}
   .row .card{transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
