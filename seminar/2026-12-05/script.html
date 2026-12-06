@@ -70,6 +70,19 @@ b,strong{color:var(--ink-deep)}
   border-radius:50%;background:var(--sky-soft);color:var(--sky);font-size:14px;font-weight:700;
   display:flex;align-items:center;justify-content:center}
 
+/* 雑談ネタ */
+.news{background:var(--sky-soft);border-left:5px solid var(--sky);border-radius:0 12px 12px 0;
+  padding:13px 20px;margin:0 0 14px;color:#23404f}
+.news::before{content:"雑談ネタ";display:block;font-size:12px;letter-spacing:.14em;color:var(--sky);margin-bottom:5px}
+.news p{margin:0 0 8px}
+.news p:last-child{margin:0}
+.src{display:block;font-size:13px;color:var(--muted);line-height:1.65}
+.mine{background:#f5efe3;border-left:5px solid #a98a4b;border-radius:0 12px 12px 0;
+  padding:13px 20px;margin:0 0 14px;color:#584826}
+.mine::before{content:"わたしの話";display:block;font-size:12px;letter-spacing:.14em;color:#a98a4b;margin-bottom:5px}
+.mine p{margin:0 0 8px}
+.mine p:last-child{margin:0}
+
 /* 見出しの時刻・スライド番号 */
 .head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
 .time{font-family:var(--display);font-size:25px;color:var(--sage);letter-spacing:.02em}
@@ -115,6 +128,7 @@ a{color:var(--sage)}
 <nav id="toc"><div class="in">
   <a href="#prep"><i>準備</i>画面の持ち方・開くタブ</a>
   <a href="#flow"><i>表</i>流れ（時間割）</a>
+  <a href="#news"><i>小ネタ</i>雑談ネタ一覧（12月のニュース・わたしの話）</a>
   <a href="#s1"><i>21:30</i>1　はじまり</a>
   <a href="#s2"><i>21:31</i>2　アンケートの結果</a>
   <a href="#s3"><i>21:33</i>3　今日やること</a>
@@ -197,9 +211,31 @@ a{color:var(--sage)}
 <div class="tip">
   <p><b>手を動かす時間は取らない。</b>そのかわり全部こちらの画面でやって見せる。各実演の終わりに一度だけ「<b>あとで、ご自分の紙で同じことができます</b>」と言う。</p>
   <p><b>遅れたら削る順</b>＝おまけ(20) → Notebook(18) → 漢字アプリ(17) → 実演A・その場で作る(10)。<br>
-  <b>7・13・15・21 は削らない</b>（今日の「学び」の部分）。</p>
+  <b>7・13・15・21 は削らない</b>（今日の「学び」の部分）。<br>
+  <b>いちばん先に削るのは雑談ネタ</b>（青い箱）。1つも話さなくても中身は成立する。</p>
   <p>名前が変わった話（NotebookLM → Gemini Notebook）は<b>しない</b>。前の回でやっている。</p>
 </div>
+
+<h2 id="news">雑談ネタ一覧（飽きさせない用）</h2>
+<div class="tip">
+  <p><b>1つ30〜60秒。</b>言い切って、すぐ本題に戻る。<b>押していたら、全部飛ばしてよい。</b></p>
+  <p>どれも<b>そのページの話につながる</b>ように置いてあります。思い出せなければ、<b>青い箱をそのまま読み上げるだけ</b>で成立します。<br>
+  青い箱＝12月のAIニュース／茶色の箱＝わたし自身の話。</p>
+</div>
+<table>
+<tr><th>置き場所</th><th>ネタ</th><th>つなぎ方（ひとこと）</th></tr>
+<tr><td class="t">21:30 <a class="sl" href="#s1">1</a></td><td>東京都の調査：子どものAI利用が全学年で去年超え／低学年のほうが高校生より多い</td><td>「うちの子だけ、の話ではもうない」</td></tr>
+<tr><td class="t">21:30 <a class="sl" href="#s1">1</a></td><td><b>わたしの話</b>：Museに出遅れた</td><td>「出遅れた人が最初にやったこと、の話です」</td></tr>
+<tr><td class="t">21:31 <a class="sl" href="#s2">2</a></td><td>文科省は「一律に禁止も義務づけもしない」</td><td>「だから各家庭が決めるところが残っている」</td></tr>
+<tr><td class="t">21:40 <a class="sl" href="#s7">7</a></td><td>Muse専用の小さい機械（299ドル・カメラ2つ）が発売／AIの行き止まりは計算のお金</td><td>「紙を撮ってAIに渡す、が専用機になる時代」</td></tr>
+<tr><td class="t">21:50 <a class="sl" href="#s10">10</a></td><td><b>待ち時間の埋めネタ3つ</b>：ChatGPTのdots／Gemini 4 Live／ファミリーリンク</td><td>作っている間に1つだけ</td></tr>
+<tr><td class="t">22:04 <a class="sl" href="#s13">13</a></td><td>米国の裁判官が、法廷でAIに頼りきった弁護士を叱責</td><td>「使うな、ではなく“全部まかせるな”」</td></tr>
+<tr><td class="t">22:10 <a class="sl" href="#s15">15</a></td><td>InstagramがAI投稿を取り締まり／YouTubeが完全AI曲を収益から外す</td><td>「出す前に、人が一度見る」＝今やっていること</td></tr>
+<tr><td class="t">22:15 <a class="sl" href="#s17">17</a></td><td><b>わたしの話</b>：漢字アプリは選ぶところを1つに減らした</td><td>「選ぶところが多いと、結局やらない」</td></tr>
+<tr><td class="t">22:18 <a class="sl" href="#s18">18</a></td><td>Gemini 4 Live（待ち時間で話したら飛ばす）</td><td>「紙1枚からは、まだスペースのほう」</td></tr>
+<tr><td class="t">22:21 <a class="sl" href="#s20">21</a></td><td>Character.AIが破産、利用者データ売却の見通しと報道</td><td>「サービスは消える。紙にしたものは残る」＝印刷の回収</td></tr>
+</table>
+<div class="warn"><p>数字と日付は<b>言えるときだけ言う</b>。思い出せないときは「先月」「先週」で十分です。<b>うろ覚えの数字は言わない。</b></p></div>
 
 <hr>
 
@@ -208,6 +244,16 @@ a{color:var(--sage)}
 <div class="say">
   <p>「今日は、家にある紙を、わが子用の教材に変えます。プリントでも、ノートでも、返ってきたテストでもかまいません」</p>
   <p>「<b>メモは取らなくて大丈夫です。</b>使う文は、全部チャットに貼ります」</p>
+</div>
+<div class="news">
+  <p>「始める前に、先月のニュースを1つだけ。東京都の調査で、<b>子どもが生成AIを使った経験が、全学年で去年を上回りました。17歳だと86.4%</b>です」</p>
+  <p>「しかも別の都の調査では、<b>小学校低学年のほうが、高校生より使っている</b>。低学年55.8%、高校生52.2%でした」</p>
+  <p>「もう、<b>うちの子だけ早い・遅い、という話ではない</b>んですね。なので今日は、使わせるかどうかではなく、<b>親のほうがどう使うか</b>をやります」</p>
+  <p class="src">出典：東京都「とうきょう こども アンケート」2026年調査（2026年11月20日・教育家庭新聞）／東京都「家庭における青少年のスマートフォン等の利用等に関する調査」2025年度（都内の小中高生の保護者2,000人・2026年4月公表）</p>
+</div>
+<div class="mine">
+  <p>「正直に言うと、<b>わたしはMuseに出遅れました。</b>まわりがみんな使い始めてから、慌てて触りました」</p>
+  <p>「だから今日は、<b>出遅れた人が最初に何をやったか</b>の話です。むずかしいことはしていません」</p>
 </div>
 
 <h2 id="s2">21:31　アンケートの結果 <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#2" target="_blank">2</a> <span class="demo">実演0・30秒</span></h2>
@@ -221,6 +267,11 @@ a{color:var(--sage)}
 </ul>
 <div class="say"><p>「困っていることは、この2つがいちばん多かったです。<b>なので、テーマより先に“頼み方”から始めます</b>」</p></div>
 <div class="tip"><p>結果ページを開いて、<b>名前が出ていないこと</b>・自由記述も載せていることを見せる（30秒）。長居しない。ここは入口。</p></div>
+<div class="news">
+  <p>「ちなみに学校のほうは、国が<b>『一律に禁止もしないし、義務づけもしない』</b>と決めています。文科省のガイドラインです」</p>
+  <p>「つまり、<b>各家庭が決めるところが、まるごと残っている</b>。みなさんが困っているのは、当たり前なんです」</p>
+  <p class="src">出典：文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン（Ver.2.0）」令和6年12月26日公表</p>
+</div>
 
 <h2 id="s3">21:33　今日やること <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#3" target="_blank">3</a></h2>
 <div class="say">
@@ -256,6 +307,12 @@ a{color:var(--sage)}
 <div class="say">
   <p>「でも、<b>自分のアカウントの中に作る</b>なら、話がちがいます。もう持っているものを、自分の形にするだけ。追加のお金はかかりません」</p>
   <p>「<b>だから、わが子専用の復習ノートは『自分のところ』に作ります。</b>人に渡せないのは、そのうらがえしです」</p>
+</div>
+<div class="news">
+  <p>「ちょうど先週、Museを作っているMetaが、<b>Muse専用の小さい機械</b>を売り出しました。手のひらサイズで、画面が2インチ、<b>カメラが2つ</b>。299ドル、3万円台です」</p>
+  <p>「<b>カメラが2つ</b>、なんですよ。今日やる『紙を撮ってAIに渡す』が、専用の機械が出るくらい当たり前になってきた、ということです」</p>
+  <p>「それでも、<b>使うたびのお金は消えません。</b>“いまAIでいちばんの行き止まりは、計算にかかるお金だ”という記事も先週出ていました。無料のものに中身のAIがいないのは、そういう理由です」</p>
+  <p class="src">出典：Meta公式「Meet Muse Charm」2026年12月3日（米国の成人のみ・299ドル）／TechCrunch 2026年12月1日・12月4日</p>
 </div>
 <div class="warn"><p>のちほど出てくる<b>漢字の紙のアプリは、この左側（AIなし）</b>。だから登録も契約も要らない。<b>17枚目でそこを回収する。</b></p></div>
 
@@ -305,6 +362,13 @@ a{color:var(--sage)}
   <p>「一発で決めようとしなくて大丈夫。<b>ちがったら、言い直せばやり直せます。</b>わたしも、この画面を作るのに何回か言い直しています」</p>
 </div>
 <div class="tip"><p><b>待ち時間が出ます。</b>その間にチャットで聞く →「お手元にある、いちばん最近のプリントは何ですか？」</p></div>
+<div class="news">
+  <p><b>待ち時間が長引いたら、この3つのうち1つだけ。</b>（各30秒・言い切って画面に戻る）</p>
+  <p>① 「先週、ChatGPTに <b>dots</b> という“自分の代わりに動く係”が、有料プランの人に配られました。AIが<b>答える人から、やる人に変わってきて</b>います」</p>
+  <p>② 「Googleも <b>Gemini 4 Live</b> を出しました。<b>画面を見せながら話しかける</b>使い方です。その場で通訳する機能も一緒に出ました」</p>
+  <p>③ 「Googleは<b>ペアレンタルコントロールをAIに聞いて設定できる</b>仕組みも出しました。13歳未満のお子さんだと、ファミリーリンクで管理するGeminiが現実的な選択肢になります」</p>
+  <p class="src">出典：OpenAI公式 2026年12月2日（dots／Plus向け）／Google公式ブログ 2026年12月2日（Gemini 4 Live）・12月1日（Ask Family Link）</p>
+</div>
 <div class="warn">
   <p><b>Muse は18歳以上向け。</b>作った画面は、いまのところ人に渡せません（だから、子どもには<b>紙で</b>渡します）。ここで先に言っておく。</p>
   <p><b>できあがらなくても粘らない。</b>2分待って形にならなかったら「<b>あとで続きを見せます</b>」と言って、すでに作ってある本物のスペース（タブ2）へ。</p>
@@ -374,6 +438,11 @@ a{color:var(--sage)}
   <p>「<b>AIを使うと、子どもが考えなくなる ──  ではなく。考える時間を増やすために、作業のほうをAIに渡します。</b>」</p>
   <p>「プリントを選ぶ、書き写す、丸つけをする。あれは<b>親の作業</b>であって、子どもの勉強ではないんですよね。そこを渡すと、机に向かう時間がそのまま残ります」</p>
 </div>
+<div class="news">
+  <p>「先週、こんなニュースがありました。<b>アメリカの裁判官が、法廷でAIに“ほぼ全面的に頼りきった”弁護士を叱った</b>。── 叱り方が大事で、<b>使うな、ではなく、全部をまかせるな</b>でした」</p>
+  <p>「子どもの勉強も、まったく同じです。<b>用意するところまでは、AI。考えるところは、渡さない。</b>」</p>
+  <p class="src">出典：TechCrunch 2026年12月1日</p>
+</div>
 <div class="tip"><p>聞かれたら →「<b>答えを先に見せない</b>のがコツです」</p></div>
 
 <h2 id="s14">22:06　④ 想定問題（もう入っている） <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#14" target="_blank">14</a></h2>
@@ -404,6 +473,11 @@ a{color:var(--sage)}
 <div class="tip"><p><b>生きた例</b>：教科が「<b>算数</b>」になっているのをその場で指して直す（中身は 数学I なのに）。「こういうところは、こうやって直します」</p></div>
 <p><b>スライドに戻って、しめの一文をゆっくり</b></p>
 <div class="say"><p>「<b>AIを信じるかどうかではなく、読み取った中身が見られるかどうかです。</b>」</p></div>
+<div class="news">
+  <p>「世の中も、同じ向きに動いています。先週、Instagramが<b>AIで作ったと書いていない“本物そっくりの投稿”の取り締まり</b>を始めました。YouTubeは<b>完全にAIだけで作った曲を、収益の分配から外す</b>と発表しました」</p>
+  <p>「どちらも言っているのは1つです。<b>AIが作ったものを、そのまま出さない。</b>出す前に、人が一度見る。── 今やったのは、それと同じことです」</p>
+  <p class="src">出典：TechCrunch 2026年12月2日（Instagram）・12月5日（YouTube）</p>
+</div>
 
 <h2 id="s16">22:13　⑤ 印刷できる形にして終わり <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#16" target="_blank">16</a> <span class="demo">実演D・2分</span></h2>
 <div class="say"><p>「作った問題は、<b>このまま紙にできます</b>」</p></div>
@@ -434,10 +508,19 @@ a{color:var(--sage)}
   <p>「読みも、えらぶも、例文の中で出ます。<b>ただの漢字1字より、ずっと覚えます</b>」</p>
   <p>「<b>AIの契約も、登録も要りません。</b>お子さんのタブレットからでも開けます。── さっきの『左側』の話ですね」</p>
 </div>
+<div class="mine">
+  <p>「これ、<b>今週あわてて作りました。</b>最初はもっと色々選べるようにしていたんですが、<b>選ぶところを『学年か級』の1つだけに減らしました</b>」</p>
+  <p>「選ぶところが多いと、<b>結局やらない</b>んですよね。自分がそうだったので。だから<b>小1・小2は例文を出さない</b>ほうを、こちらで最初から選んだ状態にしてあります」</p>
+</div>
 <div class="tip"><p>聞かれたら「漢検の練習用ですか？」→ <b>ちがいます。学校のプリントの復習用です。</b>級は「どこまでの漢字か」の目安に置いてあるだけ。</p></div>
 
 <h2 id="s18">22:18　Gemini Notebook／どっちを使う？ <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#18" target="_blank">18</a> <a class="sl" href="https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/#19" target="_blank">19</a> <span class="demo">実演F・2分</span></h2>
 <div class="warn"><p><b>「おまけ」とはっきり言ってから入る。</b>Muse の話はもう終わっている。</p></div>
+<div class="news">
+  <p>「Googleのほうも、先週 <b>Gemini 4 Live</b> が出たばかりです。画面を見せながら話しかけられるものですね」</p>
+  <p>「ただ、<b>今日の『紙1枚から』には、まだスペースのほうが向いています。</b>Notebookは、<b>資料がたまってから</b>です」</p>
+  <p class="src">出典：Google公式ブログ 2026年12月2日。🔴<b>実演Aの待ち時間で②を話していたら、ここは飛ばす。</b></p>
+</div>
 <div class="say">
   <p>「<b>今日の本題はここまでです。</b>ここからは、プリントがたまってきたとき用の話を2分だけ」</p>
   <p>「<b>1枚のプリントには重すぎます。</b>たまってきたとき用です」</p>
@@ -467,6 +550,11 @@ a{color:var(--sage)}
 <tr><td>05</td><td>道具は「次に何をしたいか」で選ぶ</td><td>19枚目の使い分け</td></tr>
 </table>
 <div class="say"><p>「<b>ぜんぶ、今日の画面の中で出てきたことです。</b>そして、この5つは<b>ほかのAIを使うときにも、そのまま効きます</b>」</p></div>
+<div class="news">
+  <p>「最後にもう1つだけ。先週、子どもによく使われていた <b>Character.AI</b> という会社が<b>破産して、利用者のデータを売る見通し</b>だと報じられました」</p>
+  <p>「だから今日、最後に<b>印刷</b>を入れてあります。<b>サービスは、無くなることがあります。紙にしたものは、残ります。</b>」</p>
+  <p class="src">出典：TechCrunch 2026年12月1日（報道ベース。<b>断定しない</b>・「と報じられました」で止める）</p>
+</div>
 
 <h2 id="qa">22:23　質問（5分）</h2>
 <div class="tip"><p>チャットを上から拾う。答えられないものは「<b>次の回で</b>」と言って、メモしておく。</p></div>
