@@ -57,9 +57,10 @@ b{color:var(--ink-deep)}
   .flow .node .disc{transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s}
   .flow .node .lb,.flow .node .sb{transition:color .2s}
   .flow .node:hover{transform:translateY(-8px)}
-  /* 色は変えない（7枚目の赤い✗が緑になって意味が反転するため）。浮き上がりと影だけ */
-  .flow .node:hover .disc{box-shadow:0 14px 30px rgba(30,45,38,.22)}
-  .slide.dark .flow .node:hover .disc{box-shadow:0 14px 30px rgba(0,0,0,.45)}
+  .flow .node:hover .disc{background:var(--sage)!important;color:#fff!important;border-color:var(--sage)!important;box-shadow:0 14px 30px rgba(74,124,104,.32)}
+  .flow .node:hover .lb{color:var(--sage)}
+  .slide.dark .flow .node:hover .disc{background:#7fd0ab!important;color:#10281e!important;border-color:#7fd0ab!important;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .slide.dark .flow .node:hover .lb{color:#bff0d8}
   .tiles .tile{transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
   .tiles .tile:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(30,45,38,.16)}
   .row .card{transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
@@ -69,6 +70,9 @@ b{color:var(--ink-deep)}
 .disc{width:152px;height:152px;border-radius:50%;background:var(--paper);border:2px solid var(--line);
   display:flex;align-items:center;justify-content:center;color:var(--sage);box-shadow:0 14px 30px rgba(37,50,43,.09)}
 .disc svg{width:78px;height:78px}
+/* 7枚目の小さい丸。アイコンもそろえて縮める（はみ出すとホバーで線が消える） */
+.disc.sm{width:60px;height:60px;box-shadow:0 8px 18px rgba(37,50,43,.09)}
+.disc.sm svg{width:32px;height:32px}
 .node .lb{font-family:var(--display);font-size:26px;font-weight:700;color:var(--ink-deep);line-height:1.4}
 .node .sb{font-size:18px;color:var(--muted);line-height:1.55}
 .arw{flex:none;color:var(--sun);display:flex;align-items:center;margin-bottom:62px}
@@ -495,22 +499,22 @@ body.clean .hud,body.clean .prog{display:none}
     <div class="card">
       <p class="tag">誰にでも配るアプリ</p>
       <div class="flow" style="margin:12px 0 16px">
-        <div class="node pop"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">みんな</p></div>
+        <div class="node pop"><div class="disc sm"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">みんな</p></div>
         <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
-        <div class="node pop"><div class="disc" style="width:60px;height:60px;color:var(--sky)"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">AI</p><p class="sb" style="font-size:16px">1回ごとに料金</p></div>
+        <div class="node pop"><div class="disc sm" style="color:var(--sky)"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">AI</p><p class="sb" style="font-size:16px">1回ごとに料金</p></div>
         <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
-        <div class="node pop"><div class="disc" style="width:60px;height:60px;color:var(--coral)"><svg><use href="#i-x"/></svg></div><p class="lb" style="font-size:18px">作った人に<br>請求</p></div>
+        <div class="node pop"><div class="disc sm" style="color:var(--coral)"><svg><use href="#i-x"/></svg></div><p class="lb" style="font-size:18px">作った人に<br>請求</p></div>
       </div>
       <p>使われるたびに<b>作った側</b>に料金。だから、こういうものは<b>有料</b>になります。<br><b>「AIの鍵（パスワードのようなもの）をアプリに入れておけば？」</b><br>── 公開しているページに入れた鍵は、<b>誰にでも取り出せます。</b></p>
     </div>
     <div class="card">
       <p class="tag">自分のところに作る</p>
       <div class="flow" style="margin:12px 0 16px">
-        <div class="node pop"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">あなた</p></div>
+        <div class="node pop"><div class="disc sm"><svg><use href="#i-who"/></svg></div><p class="lb" style="font-size:18px">あなた</p></div>
         <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
-        <div class="node pop"><div class="disc" style="width:60px;height:60px"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">自分のAI</p><p class="sb" style="font-size:16px">もう持っている</p></div>
+        <div class="node pop"><div class="disc sm"><svg><use href="#i-ai"/></svg></div><p class="lb" style="font-size:18px">自分のAI</p><p class="sb" style="font-size:16px">もう持っている</p></div>
         <div class="arw pop"><svg><use href="#i-arw"/></svg></div>
-        <div class="node pop"><div class="disc" style="width:60px;height:60px;color:var(--sage)"><svg><use href="#i-check"/></svg></div><p class="lb" style="font-size:18px">追加の<br>お金なし</p></div>
+        <div class="node pop"><div class="disc sm" style="color:var(--sage)"><svg><use href="#i-check"/></svg></div><p class="lb" style="font-size:18px">追加の<br>お金なし</p></div>
       </div>
       <p><b>自分のアカウントの中で動く</b>ので、追加のお金がかかりません。<br>すでに持っているものを、<b>自分の形にするだけ</b>です。</p>
     </div>
