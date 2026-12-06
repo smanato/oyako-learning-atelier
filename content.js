@@ -1585,7 +1585,7 @@ AIに頼む文面
     {
       title: "写真1枚から、わが子専用の「復習ノート」と「想定問題」を作る",
       date: "2026-12-06",
-      description: "家にある紙（プリント・ノート・返ってきたテスト）を写真に撮るだけで、わが子専用の「復習ノート」と「想定問題」を作る回です。使う道具は Muse（ミューズ）ひとつだけ。AIへの頼み方、一度だけ作る「スペース」、写真からノートにするところ、できた問題を直す・確かめさせる言い方、スペースの中から印刷するところまでを実際の画面でお見せしました。おまけで小学生の漢字（毎週のテスト対策）と Gemini Notebook も。倍速・字幕付きで、当日参加できなかった方もじっくり振り返れます。",
+      description: "家にある紙（プリント・ノート・返ってきたテスト）を写真に撮るだけで、わが子専用の「復習ノート」と「想定問題」を作る回です。使う道具は Muse（ミューズ）ひとつだけ。AIへの頼み方、一度だけ作る「スペース」、写真からノートにするところ、できた問題を直す・確かめさせる言い方、スペースの中から印刷するところまでを実際の画面でお見せしました。おまけで小学生の漢字（毎週のテスト対策）と Gemini Notebook も。",
       youtubeId: "knjHDGtYLCk",
       material: {
         url: "https://smanato.github.io/oyako-learning-atelier/seminar/2026-12-05/",
@@ -1597,7 +1597,7 @@ AIに頼む文面
     {
       title: "九九アプリと模試の解き直しアプリのつくりかた",
       date: "2026-11-07",
-      description: "わが子の「できた！」をAIとつくる、をテーマに、2つのアプリをその場で作った回です。九九アプリを作って公開するところまでと、間違えた問題を次の練習に変える「模試の解き直しアプリ」。プログラミングの知識がなくても、AIに頼むだけでここまで作れます。倍速・字幕付きで、当日参加できなかった方もじっくり振り返れます。",
+      description: "わが子の「できた！」をAIとつくる、をテーマに、2つのアプリをその場で作った回です。九九アプリを作って公開するところまでと、間違えた問題を次の練習に変える「模試の解き直しアプリ」。プログラミングの知識がなくても、AIに頼むだけでここまで作れます。",
       youtubeId: "45fGJPsWaW4",
       material: {
         url: "https://drive.google.com/file/d/1Ehn1jjUydK2FMQdQ4XvUElnJeCP5mmzv/view",
@@ -1609,7 +1609,7 @@ AIに頼む文面
     {
       title: "無料でここまで？最新AI、Museの使い方",
       date: "2026-10-28",
-      description: "Metaの新しいAI「Muse」の始め方と使い方を、実際の画面で紹介したセミナーです。登録から最初のお願いの仕方、Museで作ったフラッシュカード（画像・印刷用PDF・スマホアプリ）まで、ぜんぶ無料でできることをお見せしました。倍速・字幕付きで、当日参加できなかった方もじっくり振り返れます。",
+      description: "Metaの新しいAI「Muse」の始め方と使い方を、実際の画面で紹介したセミナーです。登録から最初のお願いの仕方、Museで作ったフラッシュカード（画像・印刷用PDF・スマホアプリ）まで、ぜんぶ無料でできることをお見せしました。",
       youtubeId: "-WmC34y7SdU",
       material: {
         url: "https://drive.google.com/file/d/1TAC5TQKzTOFN1jmnu1V9nKBnR_O9-8Vr/view",
@@ -1621,21 +1621,21 @@ AIに頼む文面
     {
       title: "Codexの基本操作セミナー",
       date: "2026-10-07",
-      description: "OpenAIのDevDayで発表された新しい機能にふれながら、Codexの基本操作を実際の画面で一緒に確認した夜のセミナーです。倍速・字幕付きで、当日参加できなかった方もじっくり振り返れます。",
+      description: "OpenAIのDevDayで発表された新しい機能にふれながら、Codexの基本操作を実際の画面で一緒に確認した夜のセミナーです。",
       youtubeId: "IYGSklAyu3Y",
       tags: "zoom アーカイブ ライブ 録画 Codex コーデックス 基本操作 使い方 DevDay dots ChatGPT アプリ開発 夜セミナー"
     },
     {
       title: "ランチグルコン～ハッカソンWebアプリのつくりかた～",
       date: "2026-10-07",
-      description: "ハッカソンで最優秀賞をとったWebアプリ「ごはん執事」を例に、ChatGPTとClaude Codeで作って、使いながら改善していく流れを実際の画面で紹介したランチグルコンです。倍速・字幕付きで、当日参加できなかった方もじっくり振り返れます。",
+      description: "ハッカソンで最優秀賞をとったWebアプリ「ごはん執事」を例に、ChatGPTとClaude Codeで作って、使いながら改善していく流れを実際の画面で紹介したランチグルコンです。",
       youtubeId: "Alo5sbjf_xo",
       tags: "zoom アーカイブ ライブ 録画 ランチグルコン グルコン ハッカソン Webアプリ アプリ開発 ごはん執事 Claude Code ChatGPT"
     },
     {
       title: "教育×AI 第4回アーカイブ",
       date: "2026-08-29",
-      description: "「AI教育のためのChatGPT講座」。子どもの学習はChat、親の準備はWork。ChatGPTの使い分け、モデルの選び方、保護者コントロールの設定までを、実際の画面を見ながらお話しした回です。倍速・字幕付きで、当日参加できなかった方もじっくり振り返れます。",
+      description: "「AI教育のためのChatGPT講座」。子どもの学習はChat、親の準備はWork。ChatGPTの使い分け、モデルの選び方、保護者コントロールの設定までを、実際の画面を見ながらお話しした回です。",
       youtubeId: "tnMtEM3OOxk",
       material: {
         url: "https://drive.google.com/file/d/1kYFM19iMAHbPoRB2LRtZtFlA4XHUMOVn/view",
@@ -1646,7 +1646,7 @@ AIに頼む文面
     },
     {
       title: "教育×AI 第3回アーカイブ",
-      description: "「AIで伸びる子、考えなくなる子」をテーマに、AIを使って伸びる子と考えなくなる子の分かれ目を整理した第3回の録画です。倍速・字幕付きで、当日参加できなかった方もじっくり振り返れます。",
+      description: "「AIで伸びる子、考えなくなる子」をテーマに、AIを使って伸びる子と考えなくなる子の分かれ目を整理した第3回の録画です。",
       youtubeId: "8oNPKthz3_U",
       material: {
         url: "https://drive.google.com/file/d/1iqOBdc2uAmS2U37qDblx55HaVYM1B_yI/view",
@@ -1658,7 +1658,7 @@ AIに頼む文面
     {
       title: "教育×AI 第2回アーカイブ",
       date: "2026-06-15",
-      description: "親子学習アトリエ第2回のZoomセミナーアーカイブです。家庭学習でのAI活用をさらに深掘りしました。倍速・字幕付きで、当日参加できなかった方もじっくり振り返れます。",
+      description: "親子学習アトリエ第2回のZoomセミナーアーカイブです。家庭学習でのAI活用をさらに深掘りしました。",
       youtubeId: "TN4HRCdnVGg",
       material: {
         url: "https://drive.google.com/file/d/1rKtsYG7XNq7LMveTc07D5iFgSNPqaAI5/view",
@@ -1670,7 +1670,7 @@ AIに頼む文面
     {
       title: "教育×AI 第1回アーカイブ",
       date: "2026-05-25",
-      description: "「生成AIは1種類ではない」をテーマに、家庭学習でのAI使い分けを整理した初回Zoomライブの録画です。倍速・字幕付きで、当日参加できなかった方もじっくり振り返れます。",
+      description: "「生成AIは1種類ではない」をテーマに、家庭学習でのAI使い分けを整理した初回Zoomライブの録画です。",
       youtubeId: "Kocm4rh4hCo",
       material: {
         url: "https://drive.google.com/file/d/168Y0XjpIKzNHwIXWNo6cFOEh3Go_Ui1m/view",
